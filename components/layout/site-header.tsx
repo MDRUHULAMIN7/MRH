@@ -93,10 +93,11 @@ export function SiteHeader() {
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,padding,backdrop-filter] duration-300",
         onHomeHero
           ? "border-transparent bg-transparent py-3 text-paper"
-          : "border-white/10 bg-carbon/90 py-0 text-paper shadow-[0_10px_35px_rgb(0_0_0/.18)] backdrop-blur-xl",
+          : "border-white/10 bg-carbon/90 py-0 text-paper shadow-[0_10px_35px_rgb(0_0_0/.18)]",
+        !menuOpen && !onHomeHero && "backdrop-blur-xl",
       )}
     >
-      <div className="site-container flex h-[var(--header-height)] items-center justify-between gap-5">
+      <div className="site-container flex h-(--header-height) items-center justify-between gap-5">
         <Link
           className="group flex min-w-0 items-center gap-3"
           href="/"
@@ -172,7 +173,7 @@ export function SiteHeader() {
         <div
           ref={panelRef}
           aria-modal="true"
-          className="fixed inset-0 top-[var(--header-height)] z-[-1] overflow-y-auto bg-carbon px-[var(--page-gutter)] pb-10 pt-10 text-paper lg:hidden"
+          className="fixed left-0 top-(--header-height) z-40 h-[calc(100dvh-var(--header-height))] w-screen overflow-y-auto bg-carbon px-(--page-gutter) pb-10 pt-10 text-paper lg:hidden"
           id="mobile-navigation"
           role="dialog"
         >
@@ -195,7 +196,7 @@ export function SiteHeader() {
               return (
                 <Link
                   aria-current={active ? "page" : undefined}
-                  className="group flex items-center justify-between border-t border-white/12 py-5 font-heading text-[clamp(2rem,10vw,4.5rem)] font-bold leading-none tracking-[-0.05em]"
+                  className="group flex items-center justify-between border-t border-white/12 py-5 font-heading text-[clamp(2rem,10vw,4.5rem)] font-bold leading-none tracking-tighter"
                   data-menu-item
                   href={item.href}
                   key={item.href}

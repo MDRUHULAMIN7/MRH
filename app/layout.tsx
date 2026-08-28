@@ -88,7 +88,10 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${headingFont.variable} ${bodyFont.variable}`}>
+      <body
+        suppressHydrationWarning
+        className={`${headingFont.variable} ${bodyFont.variable}`}
+      >
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
