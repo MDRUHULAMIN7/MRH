@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-carbon: #0b0d0f;
+  --color-graphite: #171b20;
+  --color-steel: #a7adb4;
+  --color-paper: #f3f0e8;
+  --color-canvas: #e9e5dc;
+  --color-amber: #e7a52b;
+  --color-amber-deep: #80500a;
+  --font-heading: var(--font-manrope);
+  --font-body: var(--font-inter);
+  --breakpoint-3xl: 120rem;
+  --shadow-hard: 10px 10px 0 rgb(11 13 15 / 0.12);
+}
+
+:root {
+  --header-height: 5.25rem;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --max-width: 90rem;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-carbon);
+  font-family: var(--font-inter), Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-carbon);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 4px;
+}
+
+img {
+  max-width: 100%;
+}
+
+.site-container {
+  width: min(100% - (var(--page-gutter) * 2), var(--max-width));
+  margin-inline: auto;
+}
+
+.display-heading {
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgb(167 173 180 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(167 173 180 / 0.09) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(rgb(243 240 232 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 240 232 / 0.06) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+.noise-overlay::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.label-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-amber) 0 5rem,
+    rgb(11 13 15 / 0.18) 5rem
+  );
+}
+
+.clip-angle {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 2rem),
+    calc(100% - 2rem) 100%,
+    0 100%
+  );
+}
+
+.clip-angle-reverse {
+  clip-path: polygon(2rem 0, 100% 0, 100% 100%, 0 100%, 0 2rem);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field-control {
+  min-height: 3.25rem;
+  width: 100%;
+  border: 1px solid rgb(11 13 15 / 0.25);
+  border-radius: 0;
+  background: rgb(255 255 255 / 0.68);
+  padding: 0.85rem 1rem;
+  color: var(--color-carbon);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.field-control:hover {
+  border-color: rgb(11 13 15 / 0.55);
+}
+
+.field-control:focus {
+  border-color: var(--color-amber-deep);
+  background: white;
+  box-shadow: 0 0 0 3px rgb(231 165 43 / 0.15);
+  outline: none;
+}
+
+.field-control[aria-invalid="true"] {
+  border-color: #a93f32;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  transform: translateY(-180%);
+  background: var(--color-amber);
+  padding: 0.75rem 1rem;
+  color: var(--color-carbon);
+  font-weight: 800;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+details.faq-item::details-content {
+  display: grid;
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 260ms ease,
+    content-visibility 260ms ease allow-discrete;
+}
+
+details.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 4.5rem;
+  }
+
+  .blueprint-grid,
+  .blueprint-grid-dark {
+    background-size: 2rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
