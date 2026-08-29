@@ -104,7 +104,14 @@ export function SiteFooter() {
               : `${siteConfig.copyrightStartYear}–${year}`}{" "}
             {siteConfig.name}. All rights reserved.
           </p>
-          <p>Contractor / Supplier / Auctioneer</p>
+          <a
+            className="transition-colors hover:text-amber"
+            href="https://codeclubitsolutions.com"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Developed By CodeClub IT Solutions
+          </a>
         </div>
       </Container>
     </footer>

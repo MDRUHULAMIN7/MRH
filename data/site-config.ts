@@ -55,7 +55,12 @@ export const siteConfig = {
     hours: "Saturday–Thursday, 9:00 AM–6:00 PM",
     // TODO: confirm the service-level expectation before publishing.
     responseTime: "We aim to respond within one business day.",
-    whatsapp: null,
+    // TODO: confirm that the public mobile number is enabled for WhatsApp before launch.
+    whatsapp: {
+      display: "+880 1711-270825",
+      href: "https://wa.me/8801711270825",
+      confirmed: false,
+    } satisfies ContactValue,
   },
   socials: [] as const,
   contentStatus: "Demo contact details — confirm with client before launch.",

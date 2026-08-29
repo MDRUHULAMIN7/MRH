@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
@@ -25,12 +24,11 @@ export function CompanyIntroduction() {
             </p>
             <LinkButton className="mt-8" href="/about" variant="outline">
               Learn About MRH
-              <ArrowUpRight aria-hidden="true" className="size-4" />
             </LinkButton>
           </Reveal>
 
           <Reveal className="lg:col-span-7" delay={0.12}>
-            <div className="clip-angle relative aspect-[4/3] overflow-hidden bg-graphite sm:aspect-[16/10]">
+            <div className="clip-angle relative aspect-4/3 overflow-hidden bg-graphite sm:aspect-16/10">
               <Image
                 alt="Civil infrastructure serving a local river community"
                 className="object-cover saturate-[.82]"
@@ -40,7 +38,7 @@ export function CompanyIntroduction() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-carbon/70 via-transparent to-transparent"
+                className="absolute inset-0 bg-linear-to-t from-carbon/70 via-transparent to-transparent"
               />
               <p className="label-mono absolute bottom-5 left-5 border-l-2 border-amber pl-3 text-paper sm:bottom-7 sm:left-7">
                 Bangladesh-based delivery

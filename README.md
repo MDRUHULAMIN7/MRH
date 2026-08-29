@@ -21,7 +21,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the confirmed production origin before launch (see
 
 ## Demo content requiring confirmation
 
-All company/contact values live in `data/site-config.ts`. Phone, landline, email, address, working hours and response-time copy came from or were inferred from the earlier demo and are marked with `TODO: confirm with client` comments. Unverified social and WhatsApp links are intentionally omitted. Government license names, registration numbers, awards and client relationships are not claimed.
+All company/contact values live in `data/site-config.ts`. Phone, landline, email, address, working hours and response-time copy came from or were inferred from the earlier demo and are marked with `TODO: confirm with client` comments. The Home quick-contact launcher currently uses the same demo mobile number for WhatsApp and must be confirmed with the client before launch. Unverified social links are intentionally omitted. Government license names, registration numbers, awards and client relationships are not claimed.
 
 The leadership portrait shown by the reference appeared to be a generic worker image and was not used as Rakib Hasan. The website uses a neutral monogram treatment until a client-approved portrait is supplied.
 

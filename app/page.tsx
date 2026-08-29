@@ -9,6 +9,7 @@ import { LeadershipNote } from "@/components/sections/leadership-note";
 import { CredentialsBand } from "@/components/sections/credentials-band";
 import { FinalCta } from "@/components/ui/final-cta";
 import { HowWeWork } from "@/components/sections/how-we-work";
+import { ContactLauncher } from "@/components/ui/contact-launcher";
 
 export const metadata: Metadata = {
   title: "Contractor, Supplier & Auctioneer in Bangladesh",
@@ -30,6 +31,7 @@ export default function HomePage() {
       <CredentialsBand />
       <LeadershipNote />
       <FinalCta />
+      <ContactLauncher />
     </>
   );
 }

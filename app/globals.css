@@ -103,6 +103,22 @@ img {
   object-position: var(--hero-position-mobile, center);
 }
 
+.contact-launcher-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transform-origin: bottom right;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+@starting-style {
+  .contact-launcher-panel {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
 .noise-overlay::after {
   position: absolute;
   inset: 0;
