@@ -28,6 +28,16 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
+
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen || !panelRef.current) return;
 
     const panel = panelRef.current;
@@ -157,71 +167,86 @@ export function SiteHeader() {
           aria-label={
             menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
-          className="grid size-12 place-items-center border border-white/20 text-paper transition-colors hover:border-amber hover:text-amber lg:hidden"
+          className="group grid size-12 cursor-pointer place-items-center border border-white/20 text-paper transition-colors hover:border-amber hover:text-amber lg:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
         >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          <span aria-hidden="true" className="relative size-6">
+            <Menu
+              className={cn(
+                "absolute inset-0 size-6 transition-[opacity,transform] duration-300 ease-out",
+                menuOpen
+                  ? "rotate-90 scale-50 opacity-0"
+                  : "rotate-0 scale-100 opacity-100",
+              )}
+            />
+            <X
+              className={cn(
+                "absolute inset-0 size-6 transition-[opacity,transform] duration-300 ease-out",
+                menuOpen
+                  ? "rotate-0 scale-100 opacity-100"
+                  : "-rotate-90 scale-50 opacity-0",
+              )}
+            />
+          </span>
         </button>
       </div>
 
-      {menuOpen ? (
+      <div
+        ref={panelRef}
+        aria-hidden={!menuOpen}
+        aria-modal={menuOpen ? "true" : undefined}
+        className="mobile-navigation-panel fixed left-0 top-(--header-height) z-40 h-[calc(100dvh-var(--header-height))] w-screen overflow-y-auto bg-carbon px-(--page-gutter) pb-10 pt-4 text-paper lg:hidden"
+        data-open={menuOpen}
+        id="mobile-navigation"
+        inert={!menuOpen}
+        role="dialog"
+      >
         <div
-          ref={panelRef}
-          aria-modal="true"
-          className="fixed left-0 top-(--header-height) z-40 h-[calc(100dvh-var(--header-height))] w-screen overflow-y-auto bg-carbon px-(--page-gutter) pb-10 pt-4 text-paper lg:hidden"
-          id="mobile-navigation"
-          role="dialog"
+          aria-hidden="true"
+          className="blueprint-grid-dark absolute inset-0"
+        />
+        <nav
+          aria-label="Mobile navigation"
+          className="relative flex min-h-full flex-col"
         >
-          <div
-            aria-hidden="true"
-            className="blueprint-grid-dark absolute inset-0"
-          />
-          <nav
-            aria-label="Mobile navigation"
-            className="relative flex min-h-full flex-col"
-          >
-            {siteConfig.navigation.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              return (
-                <Link
-                  aria-current={active ? "page" : undefined}
-                  className="group flex items-center justify-between border-t border-white/12 py-5 font-heading text-[clamp(2rem,10vw,4.5rem)] font-bold leading-none tracking-tighter"
-                  data-menu-item
-                  href={item.href}
-                  key={item.href}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <span className={cn(active ? "text-amber" : "text-paper")}>
-                    {item.label}
-                  </span>
-                  <span className="label-mono text-steel group-hover:text-amber">
-                    0{siteConfig.navigation.indexOf(item) + 1}
-                  </span>
-                </Link>
-              );
-            })}
-            <div
-              className="mt-auto border-t border-white/12 pt-7"
-              data-menu-item
-            >
+          {siteConfig.navigation.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            return (
               <Link
-                className="flex min-h-14 items-center justify-center bg-amber px-6 font-bold text-carbon"
-                href="/contact"
+                aria-current={active ? "page" : undefined}
+                className="group flex items-center justify-between border-t border-white/12 py-5 font-heading text-[clamp(2rem,10vw,4.5rem)] font-bold leading-none tracking-tighter"
+                data-menu-item
+                href={item.href}
+                key={item.href}
                 onClick={() => setMenuOpen(false)}
               >
-                Request a Quotation
+                <span className={cn(active ? "text-amber" : "text-paper")}>
+                  {item.label}
+                </span>
+                <span className="label-mono text-steel group-hover:text-amber">
+                  0{siteConfig.navigation.indexOf(item) + 1}
+                </span>
               </Link>
-              <p className="mt-5 max-w-sm text-sm leading-6 text-steel">
-                {siteConfig.summary}
-              </p>
-            </div>
-          </nav>
-        </div>
-      ) : null}
+            );
+          })}
+          <div className="mt-auto border-t border-white/12 pt-7" data-menu-item>
+            <Link
+              className="flex min-h-14 items-center justify-center bg-amber px-6 font-bold text-carbon"
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+            >
+              Request a Quotation
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-steel">
+              {siteConfig.summary}
+            </p>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

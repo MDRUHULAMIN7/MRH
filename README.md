@@ -30,11 +30,13 @@ The leadership portrait shown by the reference appeared to be a generic worker i
 The AVIF files in `public/media/` are cohesive temporary presentation assets and must not be represented as completed MRH projects. The following images are used across content sections:
 
 - `construction-demo.avif` — active concrete construction delivery
+- `construction-site-hero-v2.avif` — wide construction hero visual with a dedicated portrait mobile version
 - `infrastructure-demo.avif` — Bangladesh bridge and approach-road capability
 - `procurement-demo.avif` — institutional supply and inspection workflow
+- `procurement-warehouse-hero-v2.avif` — wide procurement hero visual with a separate mobile crop
 - `auction-demo.avif` — organized industrial assets prepared for inspection and disposal
 
-The `hero-*-mobile.avif` files are optimized portrait crops for the automatic Home hero. They avoid sending desktop-resolution backgrounds to mobile devices. The auction visual and its mobile crop were created with OpenAI's built-in image generation tool; all temporary images require client approval or replacement with verified company photography before launch.
+The mobile hero AVIF files are optimized portrait versions or crops for the automatic Home hero. They avoid sending desktop-resolution backgrounds to mobile devices. The construction, auction and procurement hero visuals and their mobile versions were created with OpenAI's built-in image generation tool; all temporary images require client approval or replacement with verified company photography before launch.
 
 Replace them with verified MRH project photography before production publishing. Image prompts intentionally requested no logos, readable signage, project claims or watermarks.
 

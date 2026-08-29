@@ -28,6 +28,27 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
+  scrollbar-color: var(--color-amber) var(--color-graphite);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-graphite);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 0.2rem solid var(--color-graphite);
+  border-radius: 999px;
+  background: var(--color-amber);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-paper);
 }
 
 body {
@@ -101,6 +122,26 @@ img {
 
 .hero-slide-image {
   object-position: var(--hero-position-mobile, center);
+}
+
+.mobile-navigation-panel {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(100%, 0, 0);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease,
+    visibility 0s linear 480ms;
+  will-change: transform, opacity;
+}
+
+.mobile-navigation-panel[data-open="true"] {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0s;
 }
 
 .contact-launcher-panel {
@@ -309,5 +350,10 @@ details.faq-item[open]::details-content {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .mobile-navigation-panel {
+    transition: none !important;
+    will-change: auto;
   }
 }

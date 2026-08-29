@@ -27,12 +27,12 @@ export const heroSlides = [
     description:
       "Reliable construction and civil works delivered through careful planning, responsible site management and quality-focused execution.",
     image: {
-      desktop: "/media/construction-demo.avif",
-      mobile: "/media/hero-construction-mobile.avif",
-      alt: "Engineers reviewing plans at an active civil construction site",
+      desktop: "/media/construction-site-hero-v2.avif",
+      mobile: "/media/construction-site-hero-mobile-v2.avif",
+      alt: "Site engineers reviewing building plans at an active civil construction project",
       position: {
-        mobile: "66% center",
-        tablet: "58% center",
+        mobile: "60% center",
+        tablet: "70% center",
         desktop: "center center",
       },
     },
@@ -53,12 +53,12 @@ export const heroSlides = [
     description:
       "Specification-conscious sourcing, dependable vendor coordination and timely delivery for government, institutional and commercial requirements.",
     image: {
-      desktop: "/media/procurement-demo.avif",
-      mobile: "/media/hero-procurement-mobile.avif",
+      desktop: "/media/procurement-warehouse-hero-v2.avif",
+      mobile: "/media/procurement-warehouse-hero-mobile-v2.avif",
       alt: "Procurement professionals inspecting construction materials in an organized warehouse",
       position: {
-        mobile: "65% center",
-        tablet: "62% center",
+        mobile: "52% center",
+        tablet: "68% center",
         desktop: "center center",
       },
     },
