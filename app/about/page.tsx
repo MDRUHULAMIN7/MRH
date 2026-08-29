@@ -29,20 +29,20 @@ const principles = [
   {
     label: "Mission",
     number: "01",
-    title: "Make complex delivery feel controlled.",
-    text: "Coordinate resources, partners and field activity with clarity—so clients can move from requirement to dependable outcome.",
+    title: "Deliver every requirement responsibly.",
+    text: "Coordinate people, materials and field activity clearly so clients receive a dependable result.",
   },
   {
     label: "Vision",
     number: "02",
-    title: "Be the practical partner institutions trust.",
-    text: "Grow through consistent execution, responsible conduct and relationships built on visible commitments rather than noise.",
+    title: "Be a trusted delivery partner in Bangladesh.",
+    text: "Grow through consistent work, responsible conduct and long-term client relationships.",
   },
   {
     label: "Values",
     number: "03",
     title: "Discipline. Transparency. Responsibility.",
-    text: "Listen carefully, plan honestly, communicate directly and take ownership of the work through completion.",
+    text: "Listen carefully, plan honestly, communicate clearly and take responsibility through completion.",
   },
 ] as const;
 
@@ -107,11 +107,11 @@ export default function AboutPage() {
     <>
       <PageHero
         coordinate="23.8103° N / 90.4125° E"
-        description="A multidisciplinary Bangladesh enterprise built around practical execution: contracting, sourcing, auction coordination and project support."
+        description="A Bangladesh-based contractor, supplier and auctioneer serving government, institutional and commercial requirements."
         eyebrow="About MRH"
         image="/media/construction-demo.avif"
         imageAlt="Construction engineers coordinating at an active project site"
-        title="Built on responsibility. Moving with purpose."
+        title="Responsible Work. Dependable Delivery."
       />
 
       <section className="bg-paper py-20 md:py-28 lg:py-36">
@@ -119,28 +119,28 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
             <div className="lg:sticky lg:top-32 lg:self-start">
               <p className="label-mono mb-5 flex items-center gap-3 text-amber-deep">
-                <span className="h-px w-8 bg-current" /> Who we are
+                <span className="h-px w-8 bg-current" /> About MRH
               </p>
               <h2 className="display-heading text-[clamp(2.5rem,5.2vw,5.4rem)] leading-[0.96]">
-                A hands-on partner for work that cannot drift.
+                A practical partner from requirement to handover.
               </h2>
             </div>
             <div className="max-w-3xl">
               <p className="text-pretty font-heading text-2xl font-semibold leading-[1.35] tracking-[-0.035em] md:text-3xl">
                 M/s Md. Rakib Hasan brings construction, infrastructure,
                 procurement, auctioneering and project support into a single
-                delivery mindset.
+                responsible delivery team.
               </p>
               <div className="mt-9 grid gap-6 border-t border-carbon/18 pt-9 text-base leading-7 text-graphite/72 sm:grid-cols-2">
                 <p>
-                  Our role is to reduce uncertainty: understand the requirement,
-                  organize the right resources, coordinate the work and maintain
-                  clear visibility through completion.
+                  We understand the requirement, organize the right resources,
+                  coordinate the work and keep clients informed through
+                  completion.
                 </p>
                 <p>
-                  We serve clients who value responsiveness, disciplined
-                  execution and practical accountability—particularly across
-                  institutional, government and commercial environments.
+                  We support government, institutional and commercial clients
+                  who value reliable communication, responsible execution and
+                  clear accountability.
                 </p>
               </div>
               <dl className="mt-12 grid gap-px bg-carbon/15 sm:grid-cols-3">
@@ -177,21 +177,20 @@ export default function AboutPage() {
                 </span>
               </div>
               <p className="label-mono absolute bottom-6 left-6 border-l border-amber pl-4 text-steel">
-                Portrait pending / client asset
+                Founder / M/s Md. Rakib Hasan
               </p>
             </div>
             <div>
               <p className="label-mono mb-6 text-amber-deep">
-                Founder perspective
+                Founder&apos;s Message
               </p>
               <h2 className="display-heading text-[clamp(2.5rem,5vw,5rem)] leading-[0.97]">
-                Trust is earned in the details people can see.
+                Our commitment is clear from the start.
               </h2>
               <blockquote className="mt-8 border-l-2 border-amber pl-6 text-pretty text-xl leading-8 text-graphite/76 md:text-2xl md:leading-9">
-                “We approach every assignment by listening first, planning
-                honestly and staying close to the work. Our ambition is simple:
-                deliver responsibly and build relationships that continue beyond
-                handover.”
+                “We believe long-term business relationships are built through
+                responsibility, clear communication and keeping our commitments
+                from the first discussion to final delivery.”
               </blockquote>
               <p className="mt-7 font-heading text-lg font-bold">Rakib Hasan</p>
               <p className="mt-1 text-sm text-graphite/60">
@@ -205,10 +204,10 @@ export default function AboutPage() {
       <section className="bg-carbon py-20 text-paper md:py-28 lg:py-36">
         <Container>
           <SectionHeading
-            description="One cohesive standard guides decisions from the first conversation through the last handover item."
-            eyebrow="Our direction"
+            description="Our mission, vision and values guide how we plan, communicate and deliver every requirement."
+            eyebrow="Our Direction"
             theme="dark"
-            title="Why we work. Where we’re going. How we behave."
+            title="Mission, Vision & Values"
           />
           <div className="mt-14 divide-y divide-white/14 border-y border-white/14 md:mt-20">
             {principles.map((principle) => (
@@ -238,9 +237,9 @@ export default function AboutPage() {
         <Container>
           <SectionHeading
             align="split"
-            description="The reference material does not provide verified dates. The narrative phases below are intentionally date-free until the client confirms the company chronology."
-            eyebrow="Company journey"
-            title="Capability built one responsible step at a time."
+            description="Our business has grown by strengthening practical capabilities, delivery systems and trusted working relationships."
+            eyebrow="Our Journey"
+            title="Growing through responsible service."
           />
           <ol className="relative mt-16 border-l border-carbon/20 md:mt-20 md:grid md:grid-cols-4 md:border-l-0 md:border-t">
             {journey.map((item, index) => (
@@ -256,7 +255,7 @@ export default function AboutPage() {
                 <p className="mt-4 text-sm leading-6 text-graphite/65">
                   {item.text}
                 </p>
-                <p className="label-mono mt-6 text-graphite/40">
+                <p className="label-mono mt-6 text-graphite/70">
                   Phase 0{index + 1}
                 </p>
               </li>
@@ -270,8 +269,8 @@ export default function AboutPage() {
           <SectionHeading
             align="split"
             description="Six connected disciplines keep decisions and delivery aligned throughout an assignment."
-            eyebrow="How we work"
-            title="From requirement to responsible handover."
+            eyebrow="How We Work"
+            title="Clear coordination from planning to handover."
           />
           <div className="mt-14 grid gap-px bg-carbon/15 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
             {workflow.map(({ Icon, title, text }, index) => (
@@ -312,10 +311,10 @@ export default function AboutPage() {
             />
             <div>
               <p className="label-mono text-amber-deep">
-                Quality, safety & responsibility
+                Quality & Responsibility
               </p>
               <h2 className="display-heading mt-5 text-[clamp(2.4rem,4.5vw,4.7rem)] leading-[0.98]">
-                Standards are actions, not statements.
+                Quality and safety guide our daily work.
               </h2>
               <ul className="mt-9 divide-y divide-carbon/15 border-y border-carbon/15">
                 {[
@@ -338,13 +337,12 @@ export default function AboutPage() {
               </ul>
               <div className="mt-9 border-l-2 border-amber bg-canvas p-6">
                 <p className="font-heading text-lg font-bold">
-                  Government & institutional readiness
+                  Business Credentials
                 </p>
                 <p className="mt-3 text-sm leading-6 text-graphite/67">
-                  MRH is positioned to support documentation-conscious,
-                  schedule-driven institutional work. Specific enlistments,
-                  licenses and registrations remain intentionally unpublished
-                  until verified by the client.
+                  MRH supports documentation-conscious and schedule-driven
+                  government, institutional and corporate requirements. Verified
+                  credentials can be provided as applicable to an inquiry.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -371,7 +369,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <FinalCta title="Build the next chapter with us." />
+      <FinalCta title="Discuss your next requirement with MRH." />
     </>
   );
 }

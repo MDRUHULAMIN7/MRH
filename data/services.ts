@@ -27,11 +27,11 @@ export const services: readonly Service[] = [
   {
     id: "construction",
     number: "01",
-    title: "Construction",
-    shortTitle: "Construction",
-    outcome: "Well-coordinated sites and durable built outcomes.",
+    title: "Construction & Civil Works",
+    shortTitle: "Construction & Civil Works",
+    outcome: "Responsible site coordination and durable civil work.",
     description:
-      "From pre-construction planning through handover, we coordinate people, materials and field activity around clear quality and delivery priorities.",
+      "We manage civil and construction requirements from site preparation to handover, with clear planning, responsible supervision and attention to quality.",
     capabilities: [
       "Site mobilization",
       "Civil and structural works",
@@ -54,9 +54,9 @@ export const services: readonly Service[] = [
     number: "02",
     title: "Infrastructure Development",
     shortTitle: "Infrastructure",
-    outcome: "Practical infrastructure shaped for long-term use.",
+    outcome: "Practical infrastructure planned for reliable long-term use.",
     description:
-      "We support civil infrastructure delivery with field coordination, resource planning and a disciplined approach to safety, quality and schedule.",
+      "We support infrastructure work through careful field coordination, resource planning and attention to safety, quality and agreed schedules.",
     capabilities: [
       "Road and access works",
       "Drainage and utilities",
@@ -69,7 +69,7 @@ export const services: readonly Service[] = [
       "Resource coordination",
       "Completion documentation",
     ],
-    sectors: ["Public works", "Transport", "Institutional"],
+    sectors: ["Government", "Infrastructure", "Local Development"],
     image: "/media/infrastructure-demo.avif",
     imageAlt: "Bridge and approach road crossing a river landscape",
     Icon: Route,
@@ -79,9 +79,9 @@ export const services: readonly Service[] = [
     number: "03",
     title: "Supply & Procurement",
     shortTitle: "Supply",
-    outcome: "The right goods, verified and delivered where needed.",
+    outcome: "Specification-conscious goods delivered where and when needed.",
     description:
-      "We organize sourcing, vendor coordination, inspection and delivery so procurement teams gain better visibility and dependable fulfilment.",
+      "We coordinate sourcing, vendors, inspection and delivery so procurement teams receive the right materials with better visibility and fewer delays.",
     capabilities: [
       "Vendor sourcing",
       "Specification matching",
@@ -94,7 +94,7 @@ export const services: readonly Service[] = [
       "Delivery coordination",
       "Receiving records",
     ],
-    sectors: ["Government", "Corporate", "Projects"],
+    sectors: ["Government", "Institutional", "Commercial"],
     image: "/media/procurement-demo.avif",
     imageAlt: "Procurement professionals inspecting materials in a warehouse",
     Icon: PackageCheck,
@@ -102,11 +102,11 @@ export const services: readonly Service[] = [
   {
     id: "auctioneering",
     number: "04",
-    title: "Auctioneering",
-    shortTitle: "Auctioneering",
-    outcome: "Orderly disposal processes with transparent coordination.",
+    title: "Auctioneering & Asset Disposal",
+    shortTitle: "Auctioneering & Asset Disposal",
+    outcome: "Transparent, orderly support for auction and asset disposal.",
     description:
-      "We support structured auction activity through asset organization, participant coordination and clear process communication.",
+      "We support professional auction and asset disposal activity through organized lots, clear communication, site coordination and responsible close-out.",
     capabilities: [
       "Asset lot coordination",
       "Bidder communication",
@@ -120,8 +120,9 @@ export const services: readonly Service[] = [
       "Close-out records",
     ],
     sectors: ["Institutional", "Industrial", "Commercial"],
-    image: "/media/procurement-demo.avif",
-    imageAlt: "Organized industrial materials prepared for inspection",
+    image: "/media/auction-demo.avif",
+    imageAlt:
+      "Organized industrial assets prepared for inspection and disposal",
     Icon: Gavel,
   },
   {
@@ -129,9 +130,9 @@ export const services: readonly Service[] = [
     number: "05",
     title: "Event & Project Support",
     shortTitle: "Project Support",
-    outcome: "Responsive coordination for time-sensitive programs.",
+    outcome: "Dependable logistics for time-sensitive events and projects.",
     description:
-      "We align vendors, materials, logistics and field teams for institutional events and project-critical support requirements.",
+      "We coordinate vendors, materials, temporary facilities and field support for institutional events and project-critical requirements.",
     capabilities: [
       "Event logistics",
       "Temporary infrastructure",
@@ -144,7 +145,7 @@ export const services: readonly Service[] = [
       "Site setup",
       "Close-out support",
     ],
-    sectors: ["Events", "Institutions", "Public programs"],
+    sectors: ["Government", "Institutional", "Commercial"],
     image: "/media/construction-demo.avif",
     imageAlt: "Coordinated field team reviewing a delivery plan",
     Icon: CalendarCheck2,
@@ -154,9 +155,9 @@ export const services: readonly Service[] = [
     number: "06",
     title: "CSR & Community Initiatives",
     shortTitle: "CSR",
-    outcome: "Practical support directed toward community needs.",
+    outcome: "Responsible support for practical community needs.",
     description:
-      "We help organize community-focused initiatives with careful planning, responsible sourcing and respectful local coordination.",
+      "We help organize community initiatives through careful planning, responsible sourcing and respectful coordination with local stakeholders.",
     capabilities: [
       "Needs coordination",
       "Relief logistics",
@@ -169,7 +170,7 @@ export const services: readonly Service[] = [
       "Field support",
       "Completion summaries",
     ],
-    sectors: ["Communities", "Institutions", "CSR programs"],
+    sectors: ["Local Development", "Institutional", "CSR Programs"],
     image: "/media/infrastructure-demo.avif",
     imageAlt: "Connected transport infrastructure serving a river community",
     Icon: HandHeart,

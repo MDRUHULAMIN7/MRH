@@ -40,20 +40,20 @@ export default function ContactPage() {
     <>
       <PageHero
         coordinate="Response target / 01 business day"
-        description="Share the requirement, location and timing. We’ll begin with a direct conversation about scope, coordination and the practical next step."
+        description="Share your service requirement, project location and expected timing. Our team will respond with a practical next step."
         eyebrow="Contact MRH"
         image="/media/infrastructure-demo.avif"
         imageAlt="Infrastructure connection across a Bangladesh river landscape"
-        title="Start a Conversation."
+        title="Request a Quotation."
       />
 
       <section className="bg-paper py-20 md:py-28 lg:py-32">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 xl:gap-24">
             <aside className="lg:sticky lg:top-32 lg:self-start">
-              <p className="label-mono text-amber-deep">Direct contact</p>
+              <p className="label-mono text-amber-deep">Contact Details</p>
               <h2 className="display-heading mt-5 text-[clamp(2.5rem,5vw,5rem)] leading-[0.97]">
-                A dependable start begins with a clear brief.
+                Speak directly with the MRH team.
               </h2>
               <p className="mt-6 max-w-lg text-base leading-7 text-graphite/68">
                 {siteConfig.contact.responseTime}
@@ -73,7 +73,7 @@ export default function ContactPage() {
                       className="mt-0.5 size-5 shrink-0 text-amber-deep"
                     />
                     <span className="min-w-0">
-                      <span className="label-mono block text-graphite/48">
+                      <span className="label-mono block text-graphite/70">
                         {label}
                       </span>
                       <span className="mt-1 block break-words text-sm font-semibold leading-6">
@@ -88,17 +88,13 @@ export default function ContactPage() {
                     className="mt-0.5 size-5 shrink-0 text-amber-deep"
                   />
                   <div>
-                    <p className="label-mono text-graphite/48">Working hours</p>
+                    <p className="label-mono text-graphite/70">Working hours</p>
                     <p className="mt-1 text-sm font-semibold leading-6">
                       {siteConfig.contact.hours}
                     </p>
                   </div>
                 </div>
               </div>
-
-              <p className="mt-6 border-l-2 border-amber bg-canvas p-4 text-xs leading-5 text-graphite/60">
-                {siteConfig.contentStatus}
-              </p>
             </aside>
 
             <Suspense
@@ -122,7 +118,7 @@ export default function ContactPage() {
         />
         <Container className="relative grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
           <div>
-            <p className="label-mono text-amber">Office location / Demo</p>
+            <p className="label-mono text-amber">Office Location</p>
             <h2 className="display-heading mt-5 max-w-3xl text-[clamp(2.5rem,5vw,5.3rem)] leading-[0.95]">
               Meet us in Mohakhali, Dhaka.
             </h2>
@@ -167,14 +163,13 @@ export default function ContactPage() {
             <div className="relative flex h-full min-h-64 flex-col justify-between">
               <Navigation aria-hidden="true" className="size-8 text-amber" />
               <div>
-                <p className="label-mono text-steel">Approximate coordinate</p>
+                <p className="label-mono text-steel">Mohakhali DOHS / Dhaka</p>
                 <p className="mt-2 font-heading text-2xl font-bold">
                   23.78286° N<br />
                   90.39544° E
                 </p>
                 <p className="mt-4 text-xs leading-5 text-steel">
-                  Location shown from reference demo. Confirm exact office pin
-                  before launch.
+                  Use the directions link for the current office location.
                 </p>
               </div>
             </div>

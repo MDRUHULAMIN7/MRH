@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/sections/home-hero";
 import { ProofStrip } from "@/components/sections/proof-strip";
+import { CompanyIntroduction } from "@/components/sections/company-introduction";
 import { ServicesShowcase } from "@/components/sections/services-showcase";
 import { WhyMrh } from "@/components/sections/why-mrh";
 import { CapabilityStories } from "@/components/sections/capability-stories";
 import { LeadershipNote } from "@/components/sections/leadership-note";
 import { CredentialsBand } from "@/components/sections/credentials-band";
 import { FinalCta } from "@/components/ui/final-cta";
+import { HowWeWork } from "@/components/sections/how-we-work";
 
 export const metadata: Metadata = {
   title: "Contractor, Supplier & Auctioneer in Bangladesh",
@@ -20,11 +22,13 @@ export default function HomePage() {
     <>
       <HomeHero />
       <ProofStrip />
+      <CompanyIntroduction />
       <ServicesShowcase />
-      <WhyMrh />
       <CapabilityStories />
-      <LeadershipNote />
+      <WhyMrh />
+      <HowWeWork />
       <CredentialsBand />
+      <LeadershipNote />
       <FinalCta />
     </>
   );

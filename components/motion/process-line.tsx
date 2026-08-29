@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { getGsap } from "@/lib/gsap";
 
 const stages = [
-  "Understand",
-  "Plan",
-  "Mobilize",
-  "Deliver",
-  "Support",
+  "Requirement Discussion",
+  "Site Review & Planning",
+  "Quotation & Approval",
+  "Mobilization & Execution",
+  "Inspection & Handover",
 ] as const;
 
 export function ProcessLine() {
@@ -81,7 +81,7 @@ export function ProcessLine() {
               {index + 1}
             </span>
             <p className="font-heading text-lg font-bold text-paper">{stage}</p>
-            <p className="label-mono mt-2 text-steel">Phase / 0{index + 1}</p>
+            <p className="label-mono mt-2 text-steel">Step / 0{index + 1}</p>
           </li>
         ))}
       </ol>

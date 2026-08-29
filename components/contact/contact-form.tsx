@@ -117,12 +117,12 @@ export function ContactForm() {
     >
       <div className="mb-9 flex flex-col gap-3 border-b border-carbon/15 pb-7 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="label-mono text-amber-deep">Project inquiry / Demo</p>
+          <p className="label-mono text-amber-deep">Quotation Inquiry</p>
           <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] md:text-3xl">
-            Tell us what needs to move.
+            Tell us what you require.
           </h2>
         </div>
-        <p className="text-xs text-graphite/52">
+        <p className="text-xs text-graphite/72">
           Fields marked * are required.
         </p>
       </div>
@@ -145,7 +145,7 @@ export function ContactForm() {
         </div>
         <div>
           <label className="field-label" htmlFor="organization">
-            Company / organization
+            Organization
           </label>
           <input
             {...register("organization")}
@@ -175,7 +175,7 @@ export function ContactForm() {
             className="field-control"
             id="phone"
             inputMode="tel"
-            placeholder="+880 1XXX-XXXXXX"
+            placeholder="+880 17XX-XXXXXX"
             type="tel"
           />
           <FieldError id="phone-error" message={errors.phone?.message} />
@@ -219,7 +219,7 @@ export function ContactForm() {
         </div>
         <div>
           <label className="field-label" htmlFor="location">
-            Project / delivery location *
+            Project Location *
           </label>
           <input
             {...register("location")}
@@ -236,7 +236,7 @@ export function ContactForm() {
 
       <div className="mt-6">
         <label className="field-label" htmlFor="summary">
-          Project summary *
+          Requirement / Message *
         </label>
         <textarea
           {...register("summary")}
@@ -244,10 +244,10 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.summary)}
           className="field-control min-h-36 resize-y"
           id="summary"
-          placeholder="Briefly describe the requirement, timeline and any useful specifications."
+          placeholder="Describe the requirement, expected timing and any useful specifications."
           rows={6}
         />
-        <p className="mt-2 text-xs text-graphite/50" id="summary-hint">
+        <p className="mt-2 text-xs text-graphite/72" id="summary-hint">
           Please do not include confidential or sensitive information.
         </p>
         <FieldError id="summary-error" message={errors.summary?.message} />
@@ -324,12 +324,12 @@ export function ContactForm() {
               Preparing inquiry…
             </span>
           ) : (
-            "Send inquiry"
+            "Request a Quotation"
           )}
         </Button>
         <p
           className={cn(
-            "mt-4 text-xs text-graphite/50",
+            "mt-4 text-xs text-graphite/72",
             isSubmitting && "sr-only",
           )}
           aria-live="polite"

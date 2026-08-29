@@ -5,7 +5,7 @@ import { LinkButton } from "@/components/ui/button";
 
 export function LeadershipNote() {
   return (
-    <section className="overflow-hidden bg-paper py-20 md:py-28 lg:py-36">
+    <section className="overflow-hidden bg-paper py-16 md:py-20 lg:py-24">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-center lg:gap-20">
           <div className="clip-angle-reverse blueprint-grid relative aspect-[4/5] overflow-hidden bg-graphite text-amber">
@@ -16,21 +16,20 @@ export function LeadershipNote() {
               </div>
             </div>
             <div className="absolute inset-x-6 bottom-6 border-t border-white/20 pt-4">
-              <p className="label-mono text-steel">Leadership portrait</p>
-              <p className="mt-2 text-xs text-paper/70">
-                Pending client-approved asset
-              </p>
+              <p className="label-mono text-steel">Founder / Leadership</p>
+              <p className="mt-2 text-xs text-paper/70">M/s Md. Rakib Hasan</p>
             </div>
           </div>
 
           <div>
             <p className="label-mono mb-6 flex items-center gap-3 text-amber-deep">
-              <span className="h-px w-8 bg-current" /> Leadership note
+              <span className="h-px w-8 bg-current" /> Founder&apos;s Message
             </p>
             <Quote aria-hidden="true" className="size-10 stroke-1 text-amber" />
             <blockquote className="display-heading mt-6 max-w-4xl text-[clamp(2rem,4.4vw,4.6rem)] leading-[1.02]">
-              Every assignment begins with listening carefully—and succeeds by
-              keeping our commitments visible from planning through handover.
+              We believe long-term business relationships are built through
+              responsibility, clear communication and keeping our commitments
+              from the first discussion to final delivery.
             </blockquote>
             <div className="mt-9 border-l-2 border-amber pl-5">
               <p className="font-heading text-lg font-bold">Rakib Hasan</p>
@@ -39,7 +38,7 @@ export function LeadershipNote() {
               </p>
             </div>
             <LinkButton className="mt-9" href="/about" variant="outline">
-              Read our story
+              About MRH
             </LinkButton>
           </div>
         </div>

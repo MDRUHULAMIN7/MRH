@@ -93,6 +93,16 @@ img {
   background-size: 3rem 3rem;
 }
 
+.home-hero-height {
+  height: 100vh;
+  min-height: 40rem;
+  max-height: 55rem;
+}
+
+.hero-slide-image {
+  object-position: var(--hero-position-mobile, center);
+}
+
 .noise-overlay::after {
   position: absolute;
   inset: 0;
@@ -214,6 +224,60 @@ details.faq-item[open]::details-content {
   .blueprint-grid,
   .blueprint-grid-dark {
     background-size: 2rem 2rem;
+  }
+}
+
+@supports (height: 100svh) {
+  .home-hero-height {
+    height: 100svh;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-hero-height {
+    height: 92vh;
+    min-height: 43.75rem;
+    max-height: 56.25rem;
+  }
+
+  .hero-slide-image {
+    object-position: var(--hero-position-tablet, center);
+  }
+
+  @supports (height: 100svh) {
+    .home-hero-height {
+      height: 92svh;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-height {
+    height: clamp(43.75rem, 92vh, 56.25rem);
+    min-height: 0;
+  }
+
+  .hero-slide-image {
+    object-position: var(--hero-position-desktop, center);
+  }
+
+  @supports (height: 100svh) {
+    .home-hero-height {
+      height: clamp(43.75rem, 92svh, 56.25rem);
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .home-hero-height {
+    height: min(88vh, 53.75rem);
+    min-height: 45rem;
+  }
+
+  @supports (height: 100svh) {
+    .home-hero-height {
+      height: min(88svh, 53.75rem);
+    }
   }
 }
 

@@ -1,21 +1,33 @@
 import { Container } from "@/components/ui/container";
 
 const proof = [
-  { key: "Delivery", value: "End-to-end", detail: "From brief to handover" },
-  { key: "Focus", value: "Institutional", detail: "Government-ready mindset" },
   {
-    key: "Execution",
-    value: "Quality-led",
-    detail: "Controlled field delivery",
+    key: "01",
+    value: "Government & Institutional Focus",
+    detail: "Requirements handled with care",
   },
-  { key: "Support", value: "Responsive", detail: "Clear communication" },
+  {
+    key: "02",
+    value: "Reliable Local Sourcing",
+    detail: "Materials coordinated responsibly",
+  },
+  {
+    key: "03",
+    value: "Transparent Coordination",
+    detail: "Clear updates and responsibilities",
+  },
+  {
+    key: "04",
+    value: "Quality-Focused Delivery",
+    detail: "Inspection-minded execution",
+  },
 ] as const;
 
 export function ProofStrip() {
   return (
     <section className="border-b border-carbon/15 bg-canvas" id="capabilities">
       <Container>
-        <h2 className="sr-only">Delivery capabilities</h2>
+        <h2 className="sr-only">Our service commitments</h2>
         <dl className="grid md:grid-cols-2 xl:grid-cols-4">
           {proof.map((item) => (
             <div
@@ -23,7 +35,7 @@ export function ProofStrip() {
               key={item.key}
             >
               <dt className="label-mono text-amber-deep">{item.key}</dt>
-              <dd className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em] transition-transform group-hover:translate-x-1">
+              <dd className="mt-3 max-w-[17rem] font-heading text-xl font-bold leading-tight tracking-[-0.035em] transition-transform group-hover:translate-x-1">
                 {item.value}
               </dd>
               <dd className="mt-1 text-sm text-graphite/72">{item.detail}</dd>

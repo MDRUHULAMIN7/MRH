@@ -8,13 +8,13 @@ import { Reveal } from "@/components/motion/reveal";
 
 export function ServicesShowcase() {
   return (
-    <section className="bg-paper py-20 md:py-28 lg:py-36">
+    <section className="bg-paper pb-16 pt-8 md:pb-20 md:pt-8 lg:pb-24 lg:pt-8">
       <Container>
         <SectionHeading
           align="split"
-          description="Six connected capabilities give project owners one practical partner for building, sourcing, coordination and responsible close-out."
-          eyebrow="Core capabilities"
-          title="Breadth, without losing control."
+          description="From civil works and infrastructure to procurement, auctions and project support, our services are coordinated around your practical requirements."
+          eyebrow="What We Do"
+          title="Our Services"
         />
 
         <div className="mt-14 border-t border-carbon/20 md:mt-20">

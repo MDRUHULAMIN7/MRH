@@ -4,42 +4,47 @@ import {
   MessageSquareText,
   ShieldCheck,
   TimerReset,
+  UserRoundCheck,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { ProcessLine } from "@/components/motion/process-line";
 
 const strengths = [
   {
     Icon: Compass,
-    title: "Disciplined planning",
-    text: "Clear work fronts, resource needs and responsibilities before mobilization.",
+    title: "Responsible planning",
+    text: "Work scope, resources and responsibilities are reviewed before mobilization.",
   },
   {
     Icon: Check,
     title: "Dependable sourcing",
-    text: "Specification-conscious procurement and coordinated delivery to the point of use.",
+    text: "Materials are matched to specifications and coordinated to the point of use.",
   },
   {
     Icon: MessageSquareText,
-    title: "Transparent coordination",
-    text: "Practical reporting and direct communication across owners, vendors and field teams.",
+    title: "Clear communication",
+    text: "Owners, vendors and field teams receive practical updates throughout delivery.",
   },
   {
     Icon: ShieldCheck,
-    title: "Safety & quality focus",
-    text: "Controlled execution built around inspection, responsible work practices and close-out.",
+    title: "Quality and safety awareness",
+    text: "Execution is guided by responsible work practices, inspection and careful close-out.",
   },
   {
     Icon: TimerReset,
-    title: "On-time execution",
-    text: "Decisions and resources aligned to maintain momentum against agreed priorities.",
+    title: "Timely coordination",
+    text: "Decisions, materials and field resources are aligned with agreed priorities.",
+  },
+  {
+    Icon: UserRoundCheck,
+    title: "One accountable contact",
+    text: "Clients have a clear point of contact from the first discussion to handover.",
   },
 ] as const;
 
 export function WhyMrh() {
   return (
-    <section className="relative overflow-hidden bg-carbon py-20 text-paper md:py-28 lg:py-36">
+    <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
       <div
         aria-hidden="true"
         className="blueprint-grid-dark absolute inset-0"
@@ -47,13 +52,13 @@ export function WhyMrh() {
       <Container className="relative">
         <SectionHeading
           align="split"
-          description="Capability matters. Control matters more. Our operating approach keeps the brief, supply chain and field execution connected."
-          eyebrow="Why clients choose MRH"
+          description="Clients choose MRH for practical coordination, dependable communication and responsible attention to every delivery stage."
+          eyebrow="Client Benefits"
           theme="dark"
-          title="Momentum comes from disciplined execution."
+          title="Why Choose Us"
         />
 
-        <div className="mt-16 grid gap-px border border-white/12 bg-white/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-5">
+        <div className="mt-16 grid gap-px border border-white/12 bg-white/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {strengths.map(({ Icon, title, text }) => (
             <article
               className="bg-carbon p-6 transition-colors hover:bg-graphite md:p-7"
@@ -69,16 +74,6 @@ export function WhyMrh() {
               <p className="mt-4 text-sm leading-6 text-steel">{text}</p>
             </article>
           ))}
-        </div>
-
-        <div className="mt-16 border-t border-white/12 pt-12 lg:mt-24">
-          <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <h3 className="font-heading text-2xl font-bold tracking-[-0.04em] md:text-3xl">
-              One accountable delivery line.
-            </h3>
-            <p className="label-mono text-steel">MRH Method / 01—05</p>
-          </div>
-          <ProcessLine />
         </div>
       </Container>
     </section>

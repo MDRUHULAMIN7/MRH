@@ -99,6 +99,7 @@ export function SiteHeader() {
     >
       <div className="site-container flex h-(--header-height) items-center justify-between gap-5">
         <Link
+          aria-label={`${siteConfig.name} home`}
           className="group flex min-w-0 items-center gap-3"
           href="/"
           onClick={() => setMenuOpen(false)}
@@ -106,13 +107,8 @@ export function SiteHeader() {
           <span className="grid size-10 shrink-0 place-items-center border border-amber bg-amber font-heading text-sm font-extrabold text-carbon transition-colors group-hover:bg-paper">
             {siteConfig.shortName}
           </span>
-          <span className="min-w-0">
-            <span className="block truncate font-heading text-sm font-bold tracking-[-0.02em] sm:text-base">
-              {siteConfig.name}
-            </span>
-            <span className="label-mono mt-0.5 hidden text-[0.53rem] text-steel sm:block">
-              {siteConfig.descriptor}
-            </span>
+          <span className="truncate font-heading text-sm font-bold tracking-[-0.02em] sm:text-base">
+            {siteConfig.name}
           </span>
         </Link>
 
@@ -150,7 +146,7 @@ export function SiteHeader() {
             className="ml-4 inline-flex min-h-11 items-center border border-amber bg-amber px-5 text-sm font-extrabold text-carbon transition-colors hover:border-paper hover:bg-paper"
             href="/contact"
           >
-            Request a Quote
+            Request a Quotation
           </Link>
         </nav>
 
@@ -173,7 +169,7 @@ export function SiteHeader() {
         <div
           ref={panelRef}
           aria-modal="true"
-          className="fixed left-0 top-(--header-height) z-40 h-[calc(100dvh-var(--header-height))] w-screen overflow-y-auto bg-carbon px-(--page-gutter) pb-10 pt-10 text-paper lg:hidden"
+          className="fixed left-0 top-(--header-height) z-40 h-[calc(100dvh-var(--header-height))] w-screen overflow-y-auto bg-carbon px-(--page-gutter) pb-10 pt-4 text-paper lg:hidden"
           id="mobile-navigation"
           role="dialog"
         >
@@ -185,9 +181,6 @@ export function SiteHeader() {
             aria-label="Mobile navigation"
             className="relative flex min-h-full flex-col"
           >
-            <p className="label-mono mb-7 text-amber" data-menu-item>
-              Navigation / 01—04
-            </p>
             {siteConfig.navigation.map((item) => {
               const active =
                 item.href === "/"
@@ -220,7 +213,7 @@ export function SiteHeader() {
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
               >
-                Request a Quote
+                Request a Quotation
               </Link>
               <p className="mt-5 max-w-sm text-sm leading-6 text-steel">
                 {siteConfig.summary}

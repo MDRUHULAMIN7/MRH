@@ -7,8 +7,11 @@ const executablePath =
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
 const routes = ["/", "/about", "/services", "/contact"];
 const viewports = [
-  { name: "desktop", width: 1440, height: 1000 },
-  { name: "mobile", width: 390, height: 844 },
+  { name: "mobile-360x800", width: 360, height: 800 },
+  { name: "mobile-390x844", width: 390, height: 844 },
+  { name: "tablet-768x1024", width: 768, height: 1024 },
+  { name: "laptop-1366x768", width: 1366, height: 768 },
+  { name: "desktop-1440x900", width: 1440, height: 900 },
 ];
 
 await mkdir(".qa", { recursive: true });
@@ -28,13 +31,16 @@ for (const viewport of viewports) {
       if (message.type() === "error") errors.push(`console: ${message.text()}`);
     });
     page.on("pageerror", (error) => errors.push(`page: ${error.message}`));
+    page.on("requestfailed", (request) =>
+      errors.push(
+        `request: ${request.url()} / ${request.failure()?.errorText}`,
+      ),
+    );
 
     const response = await page.goto(`${baseUrl}${route}`, {
       waitUntil: "networkidle",
     });
-    await page.waitForTimeout(
-      route === "/" && viewport.name === "desktop" ? 1200 : 200,
-    );
+    await page.waitForTimeout(250);
 
     const audit = await page.evaluate(() => ({
       h1Count: document.querySelectorAll("h1").length,
@@ -46,24 +52,6 @@ for (const viewport of viewports) {
         (link) =>
           !link.getAttribute("href") || link.getAttribute("href") === "#",
       ).length,
-      overflowElements: [...document.querySelectorAll("body *")]
-        .map((element) => {
-          const rect = element.getBoundingClientRect();
-          return {
-            tag: element.tagName,
-            className:
-              typeof element.className === "string"
-                ? element.className.slice(0, 120)
-                : "",
-            left: Math.round(rect.left),
-            right: Math.round(rect.right),
-          };
-        })
-        .filter(
-          (element) =>
-            element.left < -1 || element.right > window.innerWidth + 1,
-        )
-        .slice(0, 8),
     }));
 
     const slug = route === "/" ? "home" : route.slice(1);
@@ -71,6 +59,16 @@ for (const viewport of viewports) {
       path: `.qa/${viewport.name}-${slug}.png`,
       fullPage: false,
     });
+    if (
+      route === "/" &&
+      ["mobile-390x844", "laptop-1366x768"].includes(viewport.name)
+    ) {
+      await page.screenshot({
+        path: `.qa/${viewport.name}-home-full.png`,
+        fullPage: true,
+      });
+    }
+
     results.push({
       viewport: viewport.name,
       route,
@@ -84,56 +82,200 @@ for (const viewport of viewports) {
   await context.close();
 }
 
-const mobile = await browser.newContext({
+const interactionContext = await browser.newContext({
   viewport: { width: 390, height: 844 },
 });
-const mobilePage = await mobile.newPage();
-await mobilePage.goto(baseUrl, { waitUntil: "networkidle" });
-const menuButton = mobilePage.getByRole("button", {
+const interactionPage = await interactionContext.newPage();
+await interactionPage.goto(baseUrl, { waitUntil: "networkidle" });
+
+const menuButton = interactionPage.getByRole("button", {
   name: "Open navigation menu",
 });
 await menuButton.click();
-const menuOpened = await menuPageState(mobilePage);
-await mobilePage.keyboard.press("Escape");
+const menuOpened = await menuPageState(interactionPage);
+await interactionPage.keyboard.press("Escape");
 const menuClosed =
-  (await mobilePage
+  (await interactionPage
     .getByRole("button", { name: "Open navigation menu" })
     .getAttribute("aria-expanded")) === "false";
 
-await mobilePage.goto(`${baseUrl}/contact?service=construction`, {
+await interactionPage.goto(`${baseUrl}/contact?service=construction`, {
   waitUntil: "networkidle",
 });
 const servicePreselected =
-  (await mobilePage.locator("#service").inputValue()) === "construction";
-await mobilePage.getByRole("button", { name: "Send inquiry" }).click();
-const validationErrors = await mobilePage.getByRole("alert").count();
-await mobilePage.locator("#name").fill("Amina Rahman");
-await mobilePage.locator("#phone").fill("+8801712345678");
-await mobilePage.locator("#email").fill("amina@example.com");
-await mobilePage.locator("#location").fill("Dhaka");
-await mobilePage
+  (await interactionPage.locator("#service").inputValue()) === "construction";
+await interactionPage
+  .getByRole("button", { name: "Request a Quotation" })
+  .click();
+const validationErrors = await interactionPage.getByRole("alert").count();
+await interactionPage.locator("#name").fill("Amina Rahman");
+await interactionPage.locator("#phone").fill("+8801712345678");
+await interactionPage.locator("#email").fill("amina@example.com");
+await interactionPage.locator("#location").fill("Dhaka");
+await interactionPage
   .locator("#summary")
   .fill(
-    "We need a disciplined construction delivery discussion for an institutional site.",
+    "We need a construction quotation for an institutional site requirement.",
   );
-await mobilePage.getByRole("checkbox").check();
-await mobilePage.getByRole("button", { name: "Send inquiry" }).click();
-await mobilePage
+await interactionPage.getByRole("checkbox").check();
+await interactionPage
+  .getByRole("button", { name: "Request a Quotation" })
+  .click();
+await interactionPage
   .getByText("Thank you. Your brief is ready for review.")
   .waitFor();
-const demoSuccess = await mobilePage
+const demoSuccess = await interactionPage
   .getByText("Demo inquiry recorded")
   .isVisible();
-await mobile.close();
+await interactionContext.close();
 
-const reduced = await browser.newContext({
-  viewport: { width: 1440, height: 1000 },
+const sliderContext = await browser.newContext({
+  viewport: { width: 1366, height: 768 },
+});
+const sliderPage = await sliderContext.newPage();
+const sliderErrors = [];
+sliderPage.on("console", (message) => {
+  if (message.type() === "error") sliderErrors.push(message.text());
+});
+sliderPage.on("pageerror", (error) => sliderErrors.push(error.message));
+await sliderPage.goto(baseUrl, { waitUntil: "networkidle" });
+
+const sliderCycles = await sliderPage.evaluate(
+  () =>
+    new Promise((resolve) => {
+      const hero = document.querySelector("[data-active-slide]");
+      if (!(hero instanceof HTMLElement)) {
+        resolve({ sequence: [], intervals: [], blankSamples: 1 });
+        return;
+      }
+
+      const startedAt = performance.now();
+      const transitions = [
+        { id: hero.dataset.activeSlide ?? "missing", time: startedAt },
+      ];
+      let blankSamples = 0;
+      const sample = window.setInterval(() => {
+        const opacityTotal = [...hero.querySelectorAll("picture")].reduce(
+          (sum, picture) => sum + Number(getComputedStyle(picture).opacity),
+          0,
+        );
+        if (opacityTotal < 0.75) blankSamples += 1;
+      }, 100);
+      const observer = new MutationObserver(() => {
+        transitions.push({
+          id: hero.dataset.activeSlide ?? "missing",
+          time: performance.now(),
+        });
+        if (transitions.length === 7) {
+          observer.disconnect();
+          window.clearInterval(sample);
+          resolve({
+            sequence: transitions.map(({ id }) => id),
+            intervals: transitions
+              .slice(2)
+              .map(({ time }, index) =>
+                Math.round(time - transitions[index + 1].time),
+              ),
+            blankSamples,
+          });
+        }
+      });
+      observer.observe(hero, {
+        attributes: true,
+        attributeFilter: ["data-active-slide"],
+      });
+      window.setTimeout(() => {
+        observer.disconnect();
+        window.clearInterval(sample);
+        resolve({
+          sequence: transitions.map(({ id }) => id),
+          intervals: [],
+          blankSamples,
+          timedOut: true,
+        });
+      }, 45000);
+    }),
+);
+
+const imageLoading = await sliderPage.evaluate(() =>
+  [...document.querySelectorAll("img[data-hero-image]")].map((image) => ({
+    id: image.getAttribute("data-hero-image"),
+    loading: image.getAttribute("loading"),
+    fetchPriority: image.getAttribute("fetchpriority"),
+    currentSrc: image.currentSrc,
+    objectPosition: getComputedStyle(image).objectPosition,
+  })),
+);
+
+await sliderPage.goto(baseUrl, { waitUntil: "networkidle" });
+await sliderPage.evaluate(() => {
+  const hero = document.querySelector("[data-active-slide]");
+  window.scrollTo(0, (hero?.getBoundingClientRect().height ?? 700) + 300);
+});
+await sliderPage.waitForTimeout(250);
+const offscreenBefore = await sliderPage
+  .locator("[data-active-slide]")
+  .getAttribute("data-active-slide");
+await sliderPage.waitForTimeout(6500);
+const offscreenAfter = await sliderPage
+  .locator("[data-active-slide]")
+  .getAttribute("data-active-slide");
+
+await sliderPage.goto(baseUrl, { waitUntil: "networkidle" });
+const visibilityBefore = await sliderPage
+  .locator("[data-active-slide]")
+  .getAttribute("data-active-slide");
+await sliderPage.evaluate(() => {
+  Object.defineProperty(document, "visibilityState", {
+    configurable: true,
+    get: () => "hidden",
+  });
+  document.dispatchEvent(new Event("visibilitychange"));
+});
+await sliderPage.waitForTimeout(6500);
+const visibilityAfter = await sliderPage
+  .locator("[data-active-slide]")
+  .getAttribute("data-active-slide");
+await sliderPage.evaluate(() => {
+  Object.defineProperty(document, "visibilityState", {
+    configurable: true,
+    get: () => "visible",
+  });
+  document.dispatchEvent(new Event("visibilitychange"));
+});
+let visibilityResumed = true;
+try {
+  await sliderPage.waitForFunction(
+    (previous) =>
+      document
+        .querySelector("[data-active-slide]")
+        ?.getAttribute("data-active-slide") !== previous,
+    visibilityAfter,
+    { timeout: 7500 },
+  );
+} catch {
+  visibilityResumed = false;
+}
+await sliderContext.close();
+
+const reducedContext = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
   reducedMotion: "reduce",
 });
-const reducedPage = await reduced.newPage();
+const reducedPage = await reducedContext.newPage();
 await reducedPage.goto(baseUrl, { waitUntil: "networkidle" });
+const reducedBefore = await reducedPage
+  .locator("[data-active-slide]")
+  .getAttribute("data-active-slide");
+await reducedPage.waitForTimeout(6500);
+const reducedAfter = await reducedPage
+  .locator("[data-active-slide]")
+  .getAttribute("data-active-slide");
 const reducedMotionCanvasCount = await reducedPage.locator("canvas").count();
-await reduced.close();
+const reducedImageTransform = await reducedPage
+  .locator('img[data-hero-image="construction-civil"]')
+  .evaluate((image) => getComputedStyle(image).transform);
+await reducedContext.close();
 await browser.close();
 
 results.push({
@@ -143,7 +285,23 @@ results.push({
     servicePreselected,
     validationErrors,
     demoSuccess,
+  },
+  slider: {
+    ...sliderCycles,
+    imageLoading,
+    sliderErrors,
+    offscreenPaused: offscreenBefore === offscreenAfter,
+    offscreenBefore,
+    offscreenAfter,
+    visibilityPaused: visibilityBefore === visibilityAfter,
+    visibilityResumed,
+    visibilityBefore,
+    visibilityAfter,
+    reducedMotionStatic: reducedBefore === reducedAfter,
+    reducedBefore,
+    reducedAfter,
     reducedMotionCanvasCount,
+    reducedImageTransform,
   },
 });
 

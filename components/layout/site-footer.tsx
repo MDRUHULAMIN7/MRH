@@ -104,7 +104,7 @@ export function SiteFooter() {
               : `${siteConfig.copyrightStartYear}–${year}`}{" "}
             {siteConfig.name}. All rights reserved.
           </p>
-          <p>{siteConfig.contentStatus}</p>
+          <p>Contractor / Supplier / Auctioneer</p>
         </div>
       </Container>
     </footer>

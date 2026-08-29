@@ -9,11 +9,11 @@ type FinalCtaProps = {
 };
 
 export function FinalCta({
-  title = "Let’s discuss your next project.",
-  description = "Tell us what needs to be built, sourced, coordinated or delivered. We’ll start with a practical conversation.",
+  title = "Request a quotation for your next requirement.",
+  description = "Tell us what needs to be built, supplied, coordinated or delivered. Our team will respond with a practical next step.",
 }: FinalCtaProps) {
   return (
-    <section className="relative overflow-hidden bg-amber py-20 md:py-28">
+    <section className="relative overflow-hidden bg-amber py-14 md:py-20">
       <div
         aria-hidden="true"
         className="blueprint-grid absolute inset-0 opacity-50"
@@ -21,7 +21,7 @@ export function FinalCta({
       <Container className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto]">
         <div>
           <p className="label-mono mb-6 flex items-center gap-3 text-carbon/70">
-            <span className="h-px w-8 bg-current" /> Ready to move
+            <span className="h-px w-8 bg-current" /> Ready to Discuss
           </p>
           <h2 className="display-heading max-w-4xl text-[clamp(2.7rem,7vw,6.6rem)] leading-[0.9] text-carbon">
             {title}
@@ -32,7 +32,7 @@ export function FinalCta({
         </div>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row lg:flex-col">
           <LinkButton className="min-w-48" href="/contact" variant="light">
-            Request a Quote
+            Request a Quotation
           </LinkButton>
           <a
             className="inline-flex min-h-12 items-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-carbon hover:text-paper"

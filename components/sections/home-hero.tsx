@@ -1,77 +1,305 @@
-import { ArrowDown, CheckCircle2 } from "lucide-react";
-import { HeroVisual } from "@/components/three/hero-visual";
-import { Container } from "@/components/ui/container";
-import { LinkButton } from "@/components/ui/button";
+"use client";
 
-const trustItems = [
-  "Institutional focus",
-  "End-to-end coordination",
-  "Responsive delivery",
-  "Quality commitment",
-] as const;
+import gsap from "gsap";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
+import { heroSlides } from "@/data/hero-slides";
+import { getGsap } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
+
+const SLIDE_DURATION = 6;
+
+type HeroImageStyle = CSSProperties & {
+  "--hero-position-mobile": string;
+  "--hero-position-tablet": string;
+  "--hero-position-desktop": string;
+};
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function HighlightedHeadline({
+  headline,
+  highlight,
+}: {
+  readonly headline: string;
+  readonly highlight: string;
+}) {
+  const highlightStart = headline.indexOf(highlight);
+  if (highlightStart < 0) return headline;
+
+  return (
+    <>
+      {headline.slice(0, highlightStart)}
+      <span className="text-amber">{highlight}</span>
+      {headline.slice(highlightStart + highlight.length)}
+    </>
+  );
+}
 
 export function HomeHero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const imageRefs = useRef<Array<HTMLImageElement | null>>([]);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const canPlayRef = useRef(true);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    () => true,
+  );
+  const displayIndex = reducedMotion ? 0 : activeIndex;
+  const activeSlide = heroSlides[displayIndex];
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    let inView = true;
+    let pageVisible = document.visibilityState === "visible";
+
+    const syncPlayback = () => {
+      canPlayRef.current = inView && pageVisible;
+      if (canPlayRef.current) timelineRef.current?.resume();
+      else timelineRef.current?.pause();
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayback();
+      },
+      { threshold: 0.08 },
+    );
+    const onVisibilityChange = () => {
+      pageVisible = document.visibilityState === "visible";
+      syncPlayback();
+    };
+
+    observer.observe(hero);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const content = contentRef.current;
+    const image = imageRefs.current[displayIndex];
+    const progress = progressRef.current;
+    if (!hero || !content || !image || !progress) return;
+
+    const { gsap: motion } = getGsap();
+    const context = motion.context(() => {
+      const copyItems = content.querySelectorAll("[data-hero-copy]");
+
+      if (reducedMotion) {
+        motion.set(image, { scale: 1 });
+        motion.set(copyItems, { autoAlpha: 1, y: 0 });
+        motion.set(progress, { scaleX: 0 });
+        return;
+      }
+
+      const timeline = motion.timeline({
+        paused: true,
+        onComplete: () => {
+          setActiveIndex((current) => (current + 1) % heroSlides.length);
+        },
+      });
+
+      timeline
+        .fromTo(
+          image,
+          { scale: 1 },
+          { scale: 1.04, duration: SLIDE_DURATION, ease: "none" },
+          0,
+        )
+        .fromTo(
+          progress,
+          { scaleX: 0 },
+          { scaleX: 1, duration: SLIDE_DURATION, ease: "none" },
+          0,
+        )
+        .fromTo(
+          copyItems,
+          { autoAlpha: 0, y: 22 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72,
+            stagger: 0.075,
+            ease: "power2.out",
+          },
+          0.16,
+        );
+
+      timelineRef.current = timeline;
+      if (canPlayRef.current) timeline.play();
+    }, hero);
+
+    return () => {
+      timelineRef.current = null;
+      context.revert();
+    };
+  }, [displayIndex, reducedMotion]);
+
   return (
-    <section className="noise-overlay relative flex min-h-[min(58rem,100svh)] items-end overflow-hidden bg-carbon pb-10 pt-32 text-paper md:pb-12 lg:pt-40">
-      <div
-        aria-hidden="true"
-        className="blueprint-grid-dark absolute inset-0"
+    <section
+      ref={heroRef}
+      aria-label="Featured services"
+      aria-live="off"
+      aria-roledescription="automatic slideshow"
+      className="home-hero-height noise-overlay relative isolate flex items-center overflow-hidden bg-carbon text-paper"
+      data-active-slide={activeSlide.id}
+      role="region"
+    >
+      <link
+        as="image"
+        href={heroSlides[0].image.mobile}
+        media="(max-width: 767px)"
+        rel="preload"
+        type="image/avif"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-0 w-full bg-[radial-gradient(circle_at_75%_45%,rgb(231_165_43/.11),transparent_42%)] lg:w-[66%]"
+      <link
+        as="image"
+        href={heroSlides[0].image.desktop}
+        media="(min-width: 768px)"
+        rel="preload"
+        type="image/avif"
       />
-      <div className="absolute inset-y-0 right-0 w-full opacity-45 lg:w-[60%] lg:opacity-100">
-        <HeroVisual />
+
+      <div aria-hidden="true" className="absolute inset-0">
+        {heroSlides.map((slide, index) => {
+          const isActive = index === displayIndex;
+          const imageStyle: HeroImageStyle = {
+            "--hero-position-mobile": slide.image.position.mobile,
+            "--hero-position-tablet": slide.image.position.tablet,
+            "--hero-position-desktop": slide.image.position.desktop,
+          };
+
+          return (
+            <picture
+              className={cn(
+                "absolute inset-0 transition-opacity duration-[1200ms] ease-in-out",
+                isActive ? "z-10 opacity-100" : "z-0 opacity-0",
+              )}
+              key={slide.id}
+            >
+              <source
+                media="(max-width: 767px)"
+                srcSet={slide.image.mobile}
+                type="image/avif"
+              />
+              <img
+                ref={(node) => {
+                  imageRefs.current[index] = node;
+                }}
+                alt=""
+                className="hero-slide-image size-full object-cover will-change-transform"
+                data-hero-image={slide.id}
+                decoding={index === 0 ? "sync" : "async"}
+                fetchPriority={index === 0 ? "high" : "low"}
+                height={1024}
+                loading={index === 0 ? "eager" : "lazy"}
+                src={slide.image.desktop}
+                style={imageStyle}
+                width={1536}
+              />
+            </picture>
+          );
+        })}
       </div>
 
-      <Container className="relative z-10">
-        <div className="max-w-5xl lg:max-w-[58%]">
-          <p className="label-mono mb-6 flex items-center gap-3 text-amber">
-            <span className="h-px w-8 bg-current" /> Contractor • Supplier •
-            Auctioneer
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-20 bg-[linear-gradient(90deg,rgb(11_13_15/.94)_0%,rgb(11_13_15/.78)_38%,rgb(11_13_15/.34)_68%,rgb(11_13_15/.12)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-20 bg-[linear-gradient(0deg,rgb(11_13_15/.82)_0%,transparent_36%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="blueprint-grid-dark absolute inset-0 z-20 opacity-35"
+      />
+
+      <div className="site-container relative z-30 flex h-full items-center pb-24 pt-28 sm:pt-32 md:pb-28 lg:pt-36">
+        <div ref={contentRef} className="max-w-[54rem]">
+          <p
+            className="label-mono mb-4 flex items-center gap-3 text-amber sm:mb-5"
+            data-hero-copy
+          >
+            <span aria-hidden="true" className="h-px w-8 bg-current" />
+            {activeSlide.eyebrow}
           </p>
-          <h1 className="display-heading text-[clamp(3.45rem,9vw,8.4rem)] leading-[0.82] text-paper">
-            We Build What <span className="text-amber">Progress</span> Depends
-            On.
+          <h1
+            className="display-heading max-w-[19ch] text-[clamp(2.45rem,10.6vw,3.7rem)] leading-[0.94] text-paper sm:max-w-[17ch] md:text-[clamp(4rem,7.2vw,5rem)] lg:text-[clamp(4.35rem,6vw,5.8rem)]"
+            data-hero-copy
+          >
+            <HighlightedHeadline
+              headline={activeSlide.headline}
+              highlight={activeSlide.highlight}
+            />
           </h1>
-          <p className="mt-7 max-w-2xl text-pretty text-base leading-7 text-paper/72 sm:text-lg md:mt-9 md:text-xl md:leading-8">
-            Reliable construction, infrastructure, procurement and auction
-            solutions—delivered with discipline from planning to handover.
+          <p
+            className="mt-5 max-w-2xl text-pretty text-[0.94rem] leading-6 text-paper/82 sm:text-base md:mt-7 md:text-lg md:leading-8"
+            data-hero-copy
+          >
+            {activeSlide.description}
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-10">
-            <LinkButton href="/contact">Request a Quote</LinkButton>
-            <LinkButton href="/services" variant="outline">
-              Explore Services
-            </LinkButton>
+          <div
+            className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8"
+            data-hero-copy
+          >
+            <Link
+              className="group inline-flex min-h-12 items-center justify-center gap-3 border border-amber bg-amber px-5 py-3 text-sm font-bold text-carbon transition-colors hover:border-paper hover:bg-paper sm:justify-start"
+              href={activeSlide.primaryCta.href}
+            >
+              {activeSlide.primaryCta.label}
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+            <Link
+              className="group inline-flex min-h-12 items-center justify-center gap-3 border border-paper/70 bg-carbon/18 px-5 py-3 text-sm font-bold text-paper backdrop-blur-[2px] transition-colors hover:border-amber hover:bg-amber hover:text-carbon sm:justify-start"
+              href={activeSlide.secondaryCta.href}
+            >
+              {activeSlide.secondaryCta.label}
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
           </div>
         </div>
+      </div>
 
-        <div className="mt-14 grid border-y border-white/14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-          {trustItems.map((item) => (
-            <div
-              className="flex items-center gap-3 border-white/14 py-4 sm:odd:border-r lg:border-r lg:last:border-r-0 lg:px-5 lg:first:pl-0"
-              key={item}
-            >
-              <CheckCircle2
-                aria-hidden="true"
-                className="size-4 shrink-0 text-amber"
-              />
-              <span className="text-xs font-semibold uppercase tracking-[0.08em] text-paper/75">
-                {item}
-              </span>
-            </div>
-          ))}
+      <div className="absolute inset-x-0 bottom-0 z-30">
+        <div aria-hidden="true" className="h-px bg-white/20">
+          <div ref={progressRef} className="h-px origin-left bg-amber" />
         </div>
-
-        <a
-          aria-label="Scroll to capability overview"
-          className="absolute bottom-[6.5rem] right-0 hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.15em] text-steel transition-colors hover:text-amber xl:flex"
-          href="#capabilities"
-        >
-          Explore <ArrowDown aria-hidden="true" className="size-4" />
-        </a>
-      </Container>
+      </div>
     </section>
   );
 }

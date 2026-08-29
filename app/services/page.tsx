@@ -26,28 +26,28 @@ export const metadata: Metadata = {
 const deliverySteps = [
   {
     number: "01",
-    title: "Define",
-    text: "Clarify scope, success criteria, constraints and decision ownership.",
+    title: "Requirement Discussion",
+    text: "Confirm the scope, expected outcome, location, timing and responsibilities.",
   },
   {
     number: "02",
-    title: "Plan",
-    text: "Build the delivery route around people, materials, timing and risk.",
+    title: "Site Review & Planning",
+    text: "Review site needs, resources, materials, timing and delivery risks.",
   },
   {
     number: "03",
-    title: "Coordinate",
-    text: "Align suppliers, teams and stakeholders before and during mobilization.",
+    title: "Quotation & Approval",
+    text: "Agree the commercial scope, delivery basis and required approvals.",
   },
   {
     number: "04",
-    title: "Execute",
-    text: "Maintain momentum with field control, checks and direct communication.",
+    title: "Mobilization & Execution",
+    text: "Coordinate suppliers, teams and field activity with regular checks and updates.",
   },
   {
     number: "05",
-    title: "Close",
-    text: "Complete records, resolve outstanding items and support handover.",
+    title: "Inspection & Handover",
+    text: "Review completed work, resolve outstanding items and support handover.",
   },
 ] as const;
 
@@ -74,13 +74,13 @@ const sectors = [
   },
   {
     Icon: TentTree,
-    title: "Events",
-    text: "Public programs and time-sensitive activations",
+    title: "Industrial",
+    text: "Materials, equipment and asset-support requirements",
   },
   {
     Icon: PackageCheck,
-    title: "Procurement",
-    text: "Materials, equipment and fulfilment coordination",
+    title: "Local Development",
+    text: "Community, access and local improvement requirements",
   },
 ] as const;
 
@@ -103,7 +103,7 @@ const faqs = [
   {
     question: "Does MRH work outside Dhaka?",
     answer:
-      "The demo positions MRH for assignments across Bangladesh, subject to scope, mobilization and resource planning. Confirm the project location through the inquiry form so feasibility can be assessed directly.",
+      "Assignments outside Dhaka can be considered based on scope, location, mobilization and resource requirements. Share the project location so the team can assess it directly.",
   },
   {
     question: "How does an auction-support engagement begin?",
@@ -117,11 +117,11 @@ export default function ServicesPage() {
     <>
       <PageHero
         coordinate="Service range / 01—06"
-        description="Connected capabilities for building, sourcing, auction coordination and time-sensitive project support—organized around dependable outcomes."
+        description="Construction, infrastructure, supply, auction and project support for government, institutional and commercial clients across Bangladesh."
         eyebrow="What we do"
         image="/media/procurement-demo.avif"
         imageAlt="Procurement professionals checking materials in a warehouse"
-        title="One partner. Six ways to keep work moving."
+        title="Practical Services for Every Requirement."
       />
       <ServiceIndex />
 
@@ -156,7 +156,10 @@ export default function ServicesPage() {
                       aria-hidden="true"
                       className="size-8 stroke-[1.25] text-amber-deep"
                     />
-                    <span className="display-heading text-7xl leading-none text-carbon/10 md:text-9xl">
+                    <span
+                      aria-hidden="true"
+                      className="display-heading text-7xl leading-none text-carbon/50 md:text-9xl"
+                    >
                       {service.number}
                     </span>
                   </div>
@@ -173,7 +176,7 @@ export default function ServicesPage() {
                   <div className="mt-10 grid gap-8 border-y border-carbon/15 py-8 sm:grid-cols-2">
                     <div>
                       <h3 className="label-mono text-amber-deep">
-                        Core capabilities
+                        Scope & Capabilities
                       </h3>
                       <ul className="mt-5 space-y-3">
                         {service.capabilities.map((item) => (
@@ -192,7 +195,7 @@ export default function ServicesPage() {
                     </div>
                     <div>
                       <h3 className="label-mono text-amber-deep">
-                        Typical deliverables
+                        Typical Work
                       </h3>
                       <ul className="mt-5 space-y-3">
                         {service.deliverables.map((item) => (
@@ -212,8 +215,8 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="mt-7 flex flex-wrap items-center gap-2">
-                    <span className="label-mono mr-2 text-graphite/48">
-                      Suitable sectors
+                    <span className="label-mono mr-2 text-graphite/70">
+                      Sectors Served
                     </span>
                     {service.sectors.map((sector) => (
                       <span
@@ -229,7 +232,7 @@ export default function ServicesPage() {
                     className="mt-9"
                     href={`/contact?service=${service.id}`}
                   >
-                    Request {service.shortTitle}
+                    Discuss This Service
                   </LinkButton>
                 </div>
               </div>
@@ -246,10 +249,10 @@ export default function ServicesPage() {
         <Container className="relative">
           <SectionHeading
             align="split"
-            description="Every assignment is different; the control points stay consistent."
-            eyebrow="How we deliver"
+            description="Every assignment is different, but clear approvals, communication and inspection remain important throughout delivery."
+            eyebrow="Our Process"
             theme="dark"
-            title="A practical route from brief to close-out."
+            title="How We Deliver"
           />
           <ol className="mt-16 grid gap-px bg-white/12 md:mt-20 md:grid-cols-5">
             {deliverySteps.map((step) => (
@@ -272,9 +275,9 @@ export default function ServicesPage() {
         <Container>
           <SectionHeading
             align="split"
-            description="Our operating model is shaped for clients who value clear interfaces, documented requirements and responsive field support."
-            eyebrow="Sectors we serve"
-            title="Built for institutional expectations."
+            description="Our services support public, private and local requirements across Bangladesh."
+            eyebrow="Who We Serve"
+            title="Sectors We Serve"
           />
           <div className="mt-14 grid gap-px bg-carbon/15 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
             {sectors.map(({ Icon, title, text }) => (
@@ -302,14 +305,14 @@ export default function ServicesPage() {
               <span className="h-px w-8 bg-current" /> Frequently asked
             </p>
             <h2 className="display-heading text-[clamp(2.7rem,5vw,5.3rem)] leading-[0.95]">
-              Useful answers before we begin.
+              Common questions before we begin.
             </h2>
             <p className="mt-6 max-w-md text-base leading-7 text-graphite/67">
               Need an answer specific to your requirement? Send the brief and
               preferred contact method.
             </p>
             <LinkButton className="mt-8" href="/contact" variant="outline">
-              Ask a question
+              Get a Quotation
             </LinkButton>
           </div>
           <div className="divide-y divide-carbon/18 border-y border-carbon/18">
@@ -340,7 +343,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <FinalCta title="Put the right capability behind your next requirement." />
+      <FinalCta title="Get a quotation for the service you need." />
     </>
   );
 }
