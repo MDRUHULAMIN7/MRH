@@ -37,12 +37,12 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "Projects", href: "/projects" },
     { label: "Gallery", href: "/gallery" },
+    { label: "Certificates", href: "/certificates" },
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavigationItem[],
   footerNavigation: [
     { label: "News & Events", href: "/news-events" },
     { label: "CSR & Achievements", href: "/csr-achievements" },
-    { label: "Certificates", href: "/certificates" },
     { label: "Blog", href: "/blog" },
     { label: "Request a Quotation", href: "/quotation" },
   ] satisfies readonly NavigationItem[],

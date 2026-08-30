@@ -36,19 +36,23 @@ export default async function ServiceDetailPage({ params }: Props) {
   return (
     <>
       <PageHero
+        breadcrumbSize="large"
         breadcrumbs={[
           { label: "Services", href: "/services" },
           { label: service.shortTitle },
         ]}
-        coordinate={`Service ${service.number} / Bangladesh`}
-        description={service.outcome}
         eyebrow="Service Details"
         image={service.image}
         imageAlt={service.imageAlt}
+        imageTreatment="light"
+        showDetails={false}
+        showEyebrow={false}
+        spacing="roomy"
         title={service.title}
+        titleSize="compact"
       />
       <section className="bg-paper py-16 md:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <Container className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch lg:gap-20">
           <div>
             <p className="section-label text-amber-deep">Service Overview</p>
             <h2 className="display-heading mt-5 text-[clamp(2.5rem,4.8vw,5rem)] leading-[0.97]">
@@ -104,8 +108,8 @@ export default async function ServiceDetailPage({ params }: Props) {
               </LinkButton>
             </div>
           </div>
-          <aside>
-            <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
+          <aside className="h-full">
+            <div className="relative aspect-[4/5] overflow-hidden bg-graphite lg:h-full lg:aspect-auto">
               <Image
                 alt={service.imageAlt}
                 className="object-cover saturate-[.78]"
@@ -113,23 +117,6 @@ export default async function ServiceDetailPage({ params }: Props) {
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 src={service.image}
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-carbon/72 via-transparent to-transparent"
-              />
-              <p className="section-label absolute bottom-5 left-5 border-l-2 border-amber pl-3 text-paper">
-                {service.sectors.join(" / ")}
-              </p>
-            </div>
-            <div className="border border-t-0 border-carbon/16 bg-canvas p-6">
-              <p className="section-label text-amber-deep">
-                Related Information
-              </p>
-              <p className="mt-3 text-sm leading-6 text-graphite/70">
-                Final scope, specifications, inspections and documentation are
-                agreed for each assignment. Share the location and available
-                brief for a practical review.
-              </p>
             </div>
           </aside>
         </Container>

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { PageHero } from "@/components/ui/page-hero";
 import { siteConfig } from "@/data/site-config";
 
 export const metadata: Metadata = {
@@ -39,57 +38,18 @@ const contactItems = [
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-carbon pb-12 pt-[calc(var(--header-height)+2.5rem)] text-paper md:pb-16 md:pt-[calc(var(--header-height)+3.5rem)]">
-        <div
-          aria-hidden="true"
-          className="blueprint-grid-dark absolute inset-0"
-        />
-        <Container className="relative">
-          <Breadcrumbs items={[{ label: "Contact" }]} />
-          <div className="mt-8 grid overflow-hidden border border-white/12 bg-graphite lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="p-7 sm:p-10 lg:p-12 xl:p-14">
-              <p className="section-label flex items-center gap-3 text-amber">
-                <span className="h-px w-9 bg-current" />
-                Contact MRH
-              </p>
-              <h1 className="display-heading mt-5 max-w-3xl text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.92]">
-                Let&apos;s discuss the right next step.
-              </h1>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-steel md:text-lg md:leading-8">
-                Use this page for general questions, company information and
-                meeting inquiries. For scope and pricing, use the separate
-                quotation page.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <LinkButton href="/quotation">Request a Quotation</LinkButton>
-                <LinkButton
-                  href="/contact?subject=meeting#inquiry"
-                  variant="outline"
-                >
-                  Book a Meeting Inquiry
-                </LinkButton>
-              </div>
-            </div>
-            <div className="relative min-h-72 lg:min-h-full">
-              <Image
-                alt="Infrastructure connection across a Bangladesh river landscape"
-                className="object-cover saturate-[.75]"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                src="/media/infrastructure-demo.avif"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-carbon/70 via-transparent to-transparent"
-              />
-              <p className="section-label absolute bottom-6 left-6 border-l-2 border-amber pl-3 text-paper">
-                Mohakhali, Dhaka
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        breadcrumbSize="large"
+        eyebrow="Contact"
+        image="/media/infrastructure-demo.avif"
+        imageAlt="Infrastructure connection across a Bangladesh river landscape"
+        imageTreatment="light"
+        showDetails={false}
+        showEyebrow={false}
+        spacing="roomy"
+        title="Let's discuss the right next step."
+        titleSize="compact"
+      />
 
       <section className="bg-paper py-16 md:py-24" id="inquiry">
         <Container>

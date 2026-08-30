@@ -1,18 +1,28 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export type BreadcrumbItem = {
   readonly label: string;
   readonly href?: string;
 };
 
+export type BreadcrumbSize = "default" | "large";
+
 export function Breadcrumbs({
   items,
+  size = "default",
 }: {
   readonly items: readonly BreadcrumbItem[];
+  readonly size?: BreadcrumbSize;
 }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-paper/78">
+      <ol
+        className={cn(
+          "flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-paper/78",
+          size === "large" ? "text-lg uppercase tracking-[0.04em]" : "text-sm",
+        )}
+      >
         <li>
           <Link className="transition-colors hover:text-amber" href="/">
             Home
@@ -38,9 +48,10 @@ export function Breadcrumbs({
               ) : (
                 <span
                   aria-current={current ? "page" : undefined}
-                  className={
-                    current ? "text-xs font-medium text-paper/58" : undefined
-                  }
+                  className={cn(
+                    current && "font-medium text-paper/58",
+                    current && (size === "large" ? "text-base" : "text-xs"),
+                  )}
                 >
                   {item.label}
                 </span>

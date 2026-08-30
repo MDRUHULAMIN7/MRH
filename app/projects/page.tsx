@@ -15,33 +15,23 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
-        coordinate="Portfolio / Client approval controlled"
-        description="Browse MRH capability presentations and filter future client-approved portfolio entries by Upcoming, Ongoing and Completed status."
-        eyebrow="Projects & Portfolio"
+        breadcrumbSize="large"
+        eyebrow="Projects"
         image="/media/construction-site-hero-v2.avif"
         imageAlt="Construction team reviewing work on an active site"
+        imageTreatment="light"
+        showDetails={false}
+        showEyebrow={false}
+        spacing="roomy"
         title="Work presented with context."
+        titleSize="compact"
       />
-      <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-24">
+      <section className="relative overflow-hidden bg-carbon py-12 text-paper md:py-16">
         <div
           aria-hidden="true"
           className="blueprint-grid-dark absolute inset-0 opacity-70"
         />
         <Container className="relative">
-          <div className="mb-10 grid gap-5 border-l-2 border-amber pl-5 lg:grid-cols-[1fr_1fr] lg:items-end">
-            <div>
-              <p className="section-label text-amber">Project Showcase</p>
-              <h2 className="display-heading mt-4 text-[clamp(2.4rem,5vw,5rem)] leading-[0.97]">
-                Modern, readable project presentation.
-              </h2>
-            </div>
-            <p className="max-w-2xl text-sm leading-7 text-steel">
-              The cards below are clearly labelled capability previews using
-              supplied presentation imagery. They are not claims of completed
-              MRH projects. Verified project names, locations and statuses will
-              appear only after client approval.
-            </p>
-          </div>
           <ProjectFilter projects={projectShowcases} />
         </Container>
       </section>

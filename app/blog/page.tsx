@@ -18,12 +18,16 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        coordinate="Insights / Articles"
-        description="Approved company perspectives with authors, publication dates, categories and SEO-friendly detail pages."
-        eyebrow="MRH Blog"
+        breadcrumbSize="large"
+        eyebrow="Blog"
         image="/media/procurement-warehouse-hero-v2.avif"
         imageAlt="Procurement and planning workflow"
+        imageTreatment="light"
+        showDetails={false}
+        showEyebrow={false}
+        spacing="roomy"
         title="Useful insight for practical work."
+        titleSize="compact"
       />
       <section className="bg-paper py-16 md:py-24">
         <Container>

@@ -18,6 +18,12 @@ export function SiteHeader() {
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prominent = pathname === "/" && !scrolled && !menuOpen;
+  const mobileNavigation = [
+    ...siteConfig.navigation,
+    ...siteConfig.footerNavigation.filter(
+      (item) => item.href !== "/blog" && item.href !== "/news-events",
+    ),
+  ];
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -163,26 +169,24 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
           className="relative flex min-h-full flex-col"
         >
-          {[...siteConfig.navigation, ...siteConfig.footerNavigation].map(
-            (item, index) => (
-              <Link
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className="group flex items-center justify-between border-t border-white/12 py-4 font-heading text-[clamp(1.6rem,7vw,3.2rem)] font-bold leading-none tracking-tighter"
-                href={item.href}
-                key={item.href}
-                onClick={() => setMenuOpen(false)}
+          {mobileNavigation.map((item, index) => (
+            <Link
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className="group flex items-center justify-between border-t border-white/12 py-3.5 font-heading text-[clamp(1.25rem,5.2vw,2rem)] font-bold leading-[1.05] tracking-tighter"
+              href={item.href}
+              key={item.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span
+                className={isActive(item.href) ? "text-amber" : "text-paper"}
               >
-                <span
-                  className={isActive(item.href) ? "text-amber" : "text-paper"}
-                >
-                  {item.label}
-                </span>
-                <span className="section-label text-steel">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </Link>
-            ),
-          )}
+                {item.label}
+              </span>
+              <span className="section-label text-steel">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </Link>
+          ))}
           <p className="mt-auto border-t border-white/12 pt-6 text-sm leading-6 text-steel">
             {siteConfig.summary}
           </p>

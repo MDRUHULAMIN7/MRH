@@ -14,12 +14,16 @@ export default function NewsEventsPage() {
   return (
     <>
       <PageHero
-        coordinate="News / Events / Updates"
-        description="Official company announcements and event information, published only after content approval."
+        breadcrumbSize="large"
         eyebrow="News & Events"
         image="/media/construction-demo.avif"
         imageAlt="MRH company capability presentation"
+        imageTreatment="light"
+        showDetails={false}
+        showEyebrow={false}
+        spacing="roomy"
         title="Company updates, in one place."
+        titleSize="compact"
       />
       <section className="bg-paper py-16 md:py-24">
         <Container>
