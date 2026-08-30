@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { galleryItems } from "@/data/public-content";
 
 export function GalleryPreview() {
@@ -11,12 +10,18 @@ export function GalleryPreview() {
   return (
     <section className="bg-paper py-16 md:py-20 lg:py-24">
       <Container>
-        <SectionHeading
-          align="split"
-          description="A visual preview of the supplied construction, infrastructure, procurement and auction presentation media."
-          eyebrow="Gallery Preview"
-          title="Work, process and capability."
-        />
+        <div>
+          <p
+            className="section-label mb-5 flex items-center gap-3 text-amber-deep"
+            style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
+          >
+            <span aria-hidden="true" className="h-px w-8 bg-current" />
+            Gallery Preview
+          </p>
+          <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-carbon">
+            Work, process and capability.
+          </h2>
+        </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {items.map((item, index) => (
             <Link

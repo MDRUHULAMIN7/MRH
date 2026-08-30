@@ -157,7 +157,53 @@ export type ClientLogo = {
   readonly name: string;
   readonly src: string;
 };
-export const clientLogos: readonly ClientLogo[] = [];
+export const clientLogos: readonly ClientLogo[] = [
+  {
+    id: "government-canada",
+    name: "Government of Canada",
+    src: "/media/client-logos/government-canada.svg",
+  },
+  {
+    id: "cowater-international",
+    name: "Cowater International",
+    src: "/media/client-logos/cowater.svg",
+  },
+  {
+    id: "dhl",
+    name: "DHL",
+    src: "/media/client-logos/dhl.svg",
+  },
+  {
+    id: "huawei",
+    name: "Huawei",
+    src: "/media/client-logos/huawei.png",
+  },
+  {
+    id: "gildan",
+    name: "Gildan",
+    src: "/media/client-logos/gildan.svg",
+  },
+  {
+    id: "honda",
+    name: "Honda",
+    src: "/media/client-logos/honda.svg",
+  },
+  {
+    id: "swissotel",
+    name: "Swissôtel Hotels & Resorts",
+    src: "/media/client-logos/swissotel.svg",
+  },
+  {
+    id: "sika",
+    name: "Sika",
+    src: "/media/client-logos/sika.png",
+  },
+  {
+    id: "nestle",
+    name: "Nestlé",
+    src: "/media/client-logos/nestle.png",
+  },
+];
 
 export type Certificate = {
   readonly id: string;

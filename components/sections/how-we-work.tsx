@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { ProcessLine } from "@/components/motion/process-line";
 
 export function HowWeWork() {
@@ -10,14 +9,19 @@ export function HowWeWork() {
         className="blueprint-grid-dark absolute inset-0"
       />
       <Container className="relative">
-        <SectionHeading
-          align="split"
-          description="A clear five-step process keeps responsibilities, approvals and delivery expectations visible from the first discussion to final handover."
-          eyebrow="Our Process"
-          theme="dark"
-          title="How We Work"
-        />
-        <div className="mt-16 border-t border-white/12 pt-12 lg:mt-20">
+        <div>
+          <p
+            className="section-label mb-5 flex items-center gap-3 text-amber"
+            style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
+          >
+            <span aria-hidden="true" className="h-px w-8 bg-current" />
+            Our Process
+          </p>
+          <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-paper">
+            How We Work
+          </h2>
+        </div>
+        <div className="mt-12 lg:mt-16">
           <ProcessLine />
         </div>
       </Container>

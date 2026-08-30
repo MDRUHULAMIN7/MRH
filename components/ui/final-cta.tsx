@@ -20,7 +20,10 @@ export function FinalCta({
       />
       <Container className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto]">
         <div>
-          <p className="label-mono mb-6 flex items-center gap-3 text-carbon/70">
+          <p
+            className="section-label mb-6 flex items-center gap-3 text-carbon/70"
+            style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
+          >
             <span className="h-px w-8 bg-current" /> Ready to Discuss
           </p>
           <h2 className="display-heading max-w-4xl text-[clamp(2.7rem,7vw,6.6rem)] leading-[0.9] text-carbon">

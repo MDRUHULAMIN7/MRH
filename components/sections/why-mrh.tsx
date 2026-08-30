@@ -7,7 +7,6 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 
 const strengths = [
   {
@@ -50,13 +49,18 @@ export function WhyMrh() {
         className="blueprint-grid-dark absolute inset-0"
       />
       <Container className="relative">
-        <SectionHeading
-          align="split"
-          description="Clients choose MRH for practical coordination, dependable communication and responsible attention to every delivery stage."
-          eyebrow="Client Benefits"
-          theme="dark"
-          title="Why Choose Us"
-        />
+        <div>
+          <p
+            className="section-label mb-5 flex items-center gap-3 text-amber"
+            style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
+          >
+            <span aria-hidden="true" className="h-px w-8 bg-current" />
+            Client Benefits
+          </p>
+          <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-paper">
+            Why Choose Us
+          </h2>
+        </div>
 
         <div className="mt-16 grid gap-px border border-white/12 bg-white/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {strengths.map(({ Icon, title, text }) => (

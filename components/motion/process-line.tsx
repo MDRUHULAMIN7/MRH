@@ -4,11 +4,26 @@ import { useEffect, useRef } from "react";
 import { getGsap } from "@/lib/gsap";
 
 const stages = [
-  "Requirement Discussion",
-  "Site Review & Planning",
-  "Quotation & Approval",
-  "Mobilization & Execution",
-  "Inspection & Handover",
+  {
+    title: "Requirement Discussion",
+    text: "Confirm the scope, location, timing and expected outcome.",
+  },
+  {
+    title: "Site Review & Planning",
+    text: "Review resources, materials, site needs and delivery risks.",
+  },
+  {
+    title: "Quotation & Approval",
+    text: "Align the commercial scope, delivery basis and approvals.",
+  },
+  {
+    title: "Mobilization & Execution",
+    text: "Coordinate suppliers, teams and field activity clearly.",
+  },
+  {
+    title: "Inspection & Handover",
+    text: "Review completed work and support responsible handover.",
+  },
 ] as const;
 
 export function ProcessLine() {
@@ -63,25 +78,30 @@ export function ProcessLine() {
     <div className="relative" ref={rootRef}>
       <div
         aria-hidden="true"
-        className="absolute left-4 top-0 h-full w-px bg-white/15 md:left-0 md:top-4 md:h-px md:w-full"
+        className="absolute inset-x-0 top-4 hidden h-px bg-white/15 md:block"
       />
       <div
         ref={lineRef}
         aria-hidden="true"
-        className="absolute left-4 top-0 hidden h-px w-full origin-left bg-amber md:block"
+        className="absolute inset-x-0 top-4 hidden h-px origin-left bg-amber md:block"
       />
-      <ol className="grid gap-7 md:grid-cols-5 md:gap-4">
+      <ol className="grid gap-4 md:grid-cols-5 md:pt-16">
         {stages.map((stage, index) => (
           <li
-            className="relative pl-12 md:pl-0 md:pt-10"
+            className="group relative min-h-44 border border-white/14 bg-carbon/88 p-5 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-1 hover:border-amber/55 hover:bg-graphite"
             data-process-stage
-            key={stage}
+            key={stage.title}
           >
-            <span className="absolute left-[0.55rem] top-0 grid size-6 place-items-center border border-amber bg-carbon text-[0.55rem] font-bold text-amber md:left-0 md:-top-3">
-              {index + 1}
+            <span className="grid size-9 place-items-center border border-amber bg-carbon text-xs font-bold text-amber md:absolute md:-top-16 md:left-1/2 md:-translate-x-1/2">
+              {String(index + 1).padStart(2, "0")}
             </span>
-            <p className="font-heading text-lg font-bold text-paper">{stage}</p>
-            <p className="label-mono mt-2 text-steel">Step / 0{index + 1}</p>
+            <p className="section-label mt-6 text-amber md:mt-0">
+              Step / {String(index + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-3 font-heading text-lg font-bold leading-tight text-paper">
+              {stage.title}
+            </h3>
+            <p className="mt-4 text-sm leading-6 text-steel">{stage.text}</p>
           </li>
         ))}
       </ol>
