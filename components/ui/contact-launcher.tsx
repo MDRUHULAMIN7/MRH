@@ -93,7 +93,7 @@ export function ContactLauncher() {
             role="dialog"
           >
             <div className="border-b border-white/12 px-2 pb-3 pt-1">
-              <p className="label-mono text-amber">Live Support</p>
+              <p className="section-label text-amber">Quick Contact</p>
               <p className="mt-1 text-sm text-steel">
                 How would you like to connect?
               </p>

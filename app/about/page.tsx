@@ -17,6 +17,8 @@ import { BlueprintMark } from "@/components/ui/blueprint-mark";
 import { LinkButton } from "@/components/ui/button";
 import { FinalCta } from "@/components/ui/final-cta";
 import { Reveal } from "@/components/motion/reveal";
+import { ClientLogoSlider } from "@/components/clients/client-logo-slider";
+import { clientLogos } from "@/data/public-content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -369,6 +371,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <ClientLogoSlider logos={clientLogos} />
       <FinalCta title="Discuss your next requirement with MRH." />
     </>
   );

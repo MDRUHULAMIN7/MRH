@@ -56,6 +56,7 @@ export const metadata: Metadata = {
     images: ["/media/construction-demo.avif"],
   },
   robots: { index: true, follow: true },
+  icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
@@ -72,6 +73,7 @@ const organizationJsonLd = {
   url: siteConfig.url,
   description: siteConfig.summary,
   slogan: siteConfig.descriptor,
+  logo: `${siteConfig.url}${siteConfig.logo.src}`,
   email: siteConfig.contact.email.display,
   telephone: siteConfig.contact.phone.display,
   address: {

@@ -240,10 +240,10 @@ export function HomeHero() {
       />
       <div
         aria-hidden="true"
-        className="blueprint-grid-dark absolute inset-0 z-20 opacity-35"
+        className="hero-grid-dark absolute inset-0 z-20 opacity-35"
       />
 
-      <div className="site-container relative z-30 flex h-full items-center pb-24 pt-28 sm:pt-32 md:pb-28 lg:pt-36">
+      <div className="site-container relative z-30 flex h-full items-center pb-20 pt-24 md:pb-20 md:pt-24">
         <div ref={contentRef} className="max-w-[54rem]">
           <p
             className="label-mono mb-4 flex items-center gap-3 text-amber sm:mb-5"
@@ -253,7 +253,7 @@ export function HomeHero() {
             {activeSlide.eyebrow}
           </p>
           <h1
-            className="display-heading max-w-[19ch] text-[clamp(2.45rem,10.6vw,3.7rem)] leading-[0.94] text-paper sm:max-w-[17ch] md:text-[clamp(4rem,7.2vw,5rem)] lg:text-[clamp(4.35rem,6vw,5.8rem)]"
+            className="display-heading max-w-[19ch] text-[clamp(2.2rem,9.5vw,3.3rem)] leading-[0.94] text-paper sm:max-w-[17ch] md:text-[clamp(3.5rem,6.2vw,4.6rem)] lg:text-[clamp(3.8rem,5vw,5.1rem)]"
             data-hero-copy
           >
             <HighlightedHeadline

@@ -38,7 +38,7 @@ export const heroSlides = [
     },
     primaryCta: {
       label: "Request a Quotation",
-      href: "/contact?service=construction",
+      href: "/quotation?service=construction",
     },
     secondaryCta: {
       label: "View Our Services",
@@ -64,7 +64,7 @@ export const heroSlides = [
     },
     primaryCta: {
       label: "Discuss Your Requirement",
-      href: "/contact?service=supply-procurement",
+      href: "/quotation?service=supply-procurement",
     },
     secondaryCta: {
       label: "Explore Supply Services",
@@ -90,7 +90,7 @@ export const heroSlides = [
     },
     primaryCta: {
       label: "Start a Conversation",
-      href: "/contact?service=auctioneering",
+      href: "/quotation?service=auctioneering",
     },
     secondaryCta: {
       label: "Learn About Auction Services",

@@ -1,4 +1,5 @@
-import { MediaFrame } from "@/components/ui/media-frame";
+import Image from "next/image";
+import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
 
 type PageHeroProps = {
@@ -7,7 +8,8 @@ type PageHeroProps = {
   readonly description: string;
   readonly image: string;
   readonly imageAlt: string;
-  readonly coordinate: string;
+  readonly coordinate?: string;
+  readonly breadcrumbs?: readonly BreadcrumbItem[];
 };
 
 export function PageHero({
@@ -17,37 +19,47 @@ export function PageHero({
   image,
   imageAlt,
   coordinate,
+  breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-carbon pb-12 pt-32 text-paper md:pb-20 md:pt-40">
+    <section className="relative overflow-hidden bg-carbon pb-10 pt-[calc(var(--header-height)+3rem)] text-paper md:pb-14 md:pt-[calc(var(--header-height)+4rem)]">
+      <Image
+        alt={imageAlt}
+        className="object-cover object-center opacity-28"
+        fill
+        priority
+        sizes="100vw"
+        src={image}
+      />
       <div
         aria-hidden="true"
-        className="blueprint-grid-dark absolute inset-0"
+        className="absolute inset-0 bg-linear-to-r from-carbon via-carbon/92 to-carbon/42"
+      />
+      <div
+        aria-hidden="true"
+        className="blueprint-grid-dark absolute inset-0 opacity-50"
       />
       <Container className="relative">
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-          <div className="pb-2">
-            <p className="label-mono mb-6 flex items-center gap-3 text-amber">
-              <span className="h-px w-8 bg-current" /> {eyebrow}
+        <Breadcrumbs items={breadcrumbs ?? [{ label: eyebrow }]} />
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <div>
+            <p className="section-label flex items-center gap-3 text-amber">
+              <span aria-hidden="true" className="h-px w-9 bg-current" />
+              {eyebrow}
             </p>
-            <h1 className="display-heading max-w-5xl text-[clamp(3.25rem,8vw,8.4rem)] leading-[0.84]">
+            <h1 className="display-heading mt-4 max-w-5xl text-[clamp(2.7rem,6.5vw,6.5rem)] leading-[0.92]">
               {title}
             </h1>
-            <p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-steel md:text-xl">
+          </div>
+          <div className="border-l-2 border-amber pl-5 lg:mb-1">
+            <p className="max-w-xl text-pretty text-base leading-7 text-paper/76 md:text-lg md:leading-8">
               {description}
             </p>
+            {coordinate ? (
+              <p className="section-label mt-4 text-paper/55">{coordinate}</p>
+            ) : null}
           </div>
-          <MediaFrame
-            alt={imageAlt}
-            className="clip-angle aspect-[4/3] md:min-h-[20rem] lg:aspect-[5/6] lg:max-h-[40rem]"
-            imageClassName="saturate-[.72]"
-            label={coordinate}
-            priority
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            src={image}
-          />
         </div>
-        <div className="section-rule mt-12 opacity-60 md:mt-16" />
       </Container>
     </section>
   );

@@ -15,7 +15,7 @@
 }
 
 :root {
-  --header-height: 5.25rem;
+  --header-height: 5rem;
   --page-gutter: clamp(1.25rem, 4vw, 4rem);
   --max-width: 90rem;
   color-scheme: light;
@@ -114,10 +114,19 @@ img {
   background-size: 3rem 3rem;
 }
 
+.hero-grid-dark {
+  background-image: linear-gradient(
+    90deg,
+    rgb(243 240 232 / 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 3rem 100%;
+}
+
 .home-hero-height {
-  height: 100vh;
-  min-height: 40rem;
-  max-height: 55rem;
+  height: 92vh;
+  min-height: 38rem;
+  max-height: 48rem;
 }
 
 .hero-slide-image {
@@ -176,9 +185,18 @@ img {
 
 .label-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
   text-transform: uppercase;
 }
 
@@ -208,7 +226,7 @@ img {
 .field-label {
   display: block;
   margin-bottom: 0.55rem;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -273,28 +291,68 @@ details.faq-item[open]::details-content {
   block-size: auto;
 }
 
+.project-card-glow::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgb(231 165 43 / 0.24),
+    transparent 34%
+  );
+  transition: opacity 240ms ease;
+}
+
+.project-card-glow:hover::before,
+.project-card-glow:focus-within::before {
+  opacity: 1;
+}
+
+.client-logo-track {
+  animation: client-logo-loop 32s linear infinite;
+}
+
+.client-logo-slider[data-paused="true"] .client-logo-track,
+.client-logo-slider:hover .client-logo-track,
+.client-logo-slider:focus-within .client-logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes client-logo-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 767px) {
   :root {
-    --header-height: 4.5rem;
+    --header-height: 5rem;
   }
 
   .blueprint-grid,
   .blueprint-grid-dark {
     background-size: 2rem 2rem;
   }
+
+  .hero-grid-dark {
+    background-size: 2rem 100%;
+  }
 }
 
 @supports (height: 100svh) {
   .home-hero-height {
-    height: 100svh;
+    height: 92svh;
   }
 }
 
 @media (min-width: 768px) {
   .home-hero-height {
-    height: 92vh;
-    min-height: 43.75rem;
-    max-height: 56.25rem;
+    height: 86vh;
+    min-height: 40rem;
+    max-height: 48rem;
   }
 
   .hero-slide-image {
@@ -303,14 +361,14 @@ details.faq-item[open]::details-content {
 
   @supports (height: 100svh) {
     .home-hero-height {
-      height: 92svh;
+      height: 86svh;
     }
   }
 }
 
 @media (min-width: 1024px) {
   .home-hero-height {
-    height: clamp(43.75rem, 92vh, 56.25rem);
+    height: clamp(40rem, 84vh, 49rem);
     min-height: 0;
   }
 
@@ -320,20 +378,20 @@ details.faq-item[open]::details-content {
 
   @supports (height: 100svh) {
     .home-hero-height {
-      height: clamp(43.75rem, 92svh, 56.25rem);
+      height: clamp(40rem, 84svh, 49rem);
     }
   }
 }
 
 @media (min-width: 1440px) {
   .home-hero-height {
-    height: min(88vh, 53.75rem);
-    min-height: 45rem;
+    height: min(82vh, 48rem);
+    min-height: 38rem;
   }
 
   @supports (height: 100svh) {
     .home-hero-height {
-      height: min(88svh, 53.75rem);
+      height: min(82svh, 48rem);
     }
   }
 }
@@ -355,5 +413,10 @@ details.faq-item[open]::details-content {
   .mobile-navigation-panel {
     transition: none !important;
     will-change: auto;
+  }
+
+  .client-logo-track {
+    animation: none !important;
+    transform: none !important;
   }
 }

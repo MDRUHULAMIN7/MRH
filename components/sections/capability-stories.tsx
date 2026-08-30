@@ -68,7 +68,7 @@ export function CapabilityStories() {
                 </p>
                 <LinkButton
                   className="mt-8"
-                  href={`/contact?service=${story.service.id}`}
+                  href={`/quotation?service=${story.service.id}`}
                   variant="outline"
                 >
                   Discuss This Service

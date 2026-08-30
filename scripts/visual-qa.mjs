@@ -5,12 +5,24 @@ const baseUrl = process.env.QA_BASE_URL ?? "http://localhost:3000";
 const executablePath =
   process.env.CHROME_PATH ??
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
-const routes = ["/", "/about", "/services", "/contact"];
+const routes = [
+  "/",
+  "/about",
+  "/services",
+  "/projects",
+  "/gallery",
+  "/news-events",
+  "/csr-achievements",
+  "/certificates",
+  "/blog",
+  "/contact",
+  "/quotation",
+];
 const viewports = [
   { name: "mobile-360x800", width: 360, height: 800 },
   { name: "mobile-390x844", width: 390, height: 844 },
   { name: "tablet-768x1024", width: 768, height: 1024 },
-  { name: "laptop-1366x768", width: 1366, height: 768 },
+  { name: "desktop-1024x768", width: 1024, height: 768 },
   { name: "desktop-1440x900", width: 1440, height: 900 },
 ];
 
@@ -61,7 +73,7 @@ for (const viewport of viewports) {
     });
     if (
       route === "/" &&
-      ["mobile-390x844", "laptop-1366x768"].includes(viewport.name)
+      ["mobile-390x844", "desktop-1024x768"].includes(viewport.name)
     ) {
       await page.screenshot({
         path: `.qa/${viewport.name}-home-full.png`,
@@ -99,33 +111,48 @@ const menuClosed =
     .getByRole("button", { name: "Open navigation menu" })
     .getAttribute("aria-expanded")) === "false";
 
-await interactionPage.goto(`${baseUrl}/contact?service=construction`, {
+await interactionPage.goto(`${baseUrl}/quotation?service=construction`, {
   waitUntil: "networkidle",
 });
 const servicePreselected =
   (await interactionPage.locator("#service").inputValue()) === "construction";
 await interactionPage
-  .getByRole("button", { name: "Request a Quotation" })
+  .getByRole("button", { name: "Review quotation brief" })
   .click();
 const validationErrors = await interactionPage.getByRole("alert").count();
-await interactionPage.locator("#name").fill("Amina Rahman");
-await interactionPage.locator("#phone").fill("+8801712345678");
-await interactionPage.locator("#email").fill("amina@example.com");
-await interactionPage.locator("#location").fill("Dhaka");
+await interactionPage.locator("#quote-name").fill("Amina Rahman");
+await interactionPage.locator("#quote-phone").fill("+8801712345678");
+await interactionPage.locator("#quote-email").fill("amina@example.com");
+await interactionPage.locator("#quote-location").fill("Dhaka");
 await interactionPage
-  .locator("#summary")
+  .locator("#quote-requirements")
   .fill(
     "We need a construction quotation for an institutional site requirement.",
   );
 await interactionPage.getByRole("checkbox").check();
 await interactionPage
-  .getByRole("button", { name: "Request a Quotation" })
+  .getByRole("button", { name: "Review quotation brief" })
   .click();
 await interactionPage
-  .getByText("Thank you. Your brief is ready for review.")
+  .getByText("Quotation brief checked.", { exact: false })
   .waitFor();
-const demoSuccess = await interactionPage
-  .getByText("Demo inquiry recorded")
+const previewOnly = await interactionPage
+  .getByText("no data is transmitted or stored", { exact: false })
+  .isVisible();
+
+await interactionPage.goto(`${baseUrl}/gallery`, { waitUntil: "networkidle" });
+await interactionPage
+  .getByRole("button", { name: /Open Construction capability/i })
+  .click();
+const lightboxOpened = await interactionPage.getByRole("dialog").isVisible();
+await interactionPage.keyboard.press("Escape");
+const lightboxClosed =
+  (await interactionPage.getByRole("dialog").count()) === 0;
+
+await interactionPage.goto(`${baseUrl}/projects`, { waitUntil: "networkidle" });
+await interactionPage.getByRole("button", { name: "Ongoing" }).click();
+const projectEmptyState = await interactionPage
+  .getByText("No verified ongoing projects are published yet.")
   .isVisible();
 await interactionContext.close();
 
@@ -284,7 +311,10 @@ results.push({
     menuClosed,
     servicePreselected,
     validationErrors,
-    demoSuccess,
+    previewOnly,
+    lightboxOpened,
+    lightboxClosed,
+    projectEmptyState,
   },
   slider: {
     ...sliderCycles,

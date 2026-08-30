@@ -9,12 +9,23 @@ export type ContactValue = {
   readonly confirmed: boolean;
 };
 
+export type SocialLink = {
+  readonly label: string;
+  readonly href: string;
+};
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const siteConfig = {
   name: "M/s Md. Rakib Hasan",
   shortName: "MRH",
   descriptor: "Contractor • Supplier • Auctioneer",
+  logo: {
+    src: "/media/logo.jpeg",
+    width: 487,
+    height: 144,
+    alt: "MRH official logo",
+  },
   url: siteUrl,
   locale: "en_BD",
   country: "Bangladesh",
@@ -24,46 +35,56 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Projects", href: "/projects" },
+    { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavigationItem[],
+  footerNavigation: [
+    { label: "News & Events", href: "/news-events" },
+    { label: "CSR & Achievements", href: "/csr-achievements" },
+    { label: "Certificates", href: "/certificates" },
+    { label: "Blog", href: "/blog" },
+    { label: "Request a Quotation", href: "/quotation" },
+  ] satisfies readonly NavigationItem[],
   contact: {
-    // TODO: confirm the mobile number with the client. This is the most credible value in the reference demo.
+    // TODO: confirm all contact details with the client before production launch.
     phone: {
       display: "+880 1711-270825",
       href: "tel:+8801711270825",
       confirmed: false,
     } satisfies ContactValue,
-    // TODO: confirm the landline and whether it should remain public.
     landline: {
       display: "+880 2-9833330",
       href: "tel:+88029833330",
       confirmed: false,
     } satisfies ContactValue,
-    // TODO: confirm the email address and preferred public inbox with the client.
     email: {
       display: "msmdrakibhasan1992@gmail.com",
       href: "mailto:msmdrakibhasan1992@gmail.com",
       confirmed: false,
     } satisfies ContactValue,
-    // TODO: the reference contains conflicting company details; verify this office address before launch.
     address: {
       display: "House 320, Road 21, DOHS, Mohakhali, Dhaka, Bangladesh",
       href: "https://www.google.com/maps/search/?api=1&query=House+320+Road+21+DOHS+Mohakhali+Dhaka+Bangladesh",
       confirmed: false,
     } satisfies ContactValue,
-    // TODO: confirm the official working schedule with the client.
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=House%20320%2C%20Road%2021%2C%20DOHS%2C%20Mohakhali%2C%20Dhaka%2C%20Bangladesh&output=embed",
     hours: "Saturday–Thursday, 9:00 AM–6:00 PM",
-    // TODO: confirm the service-level expectation before publishing.
     responseTime: "We aim to respond within one business day.",
-    // TODO: confirm that the public mobile number is enabled for WhatsApp before launch.
     whatsapp: {
       display: "+880 1711-270825",
       href: "https://wa.me/8801711270825",
       confirmed: false,
     } satisfies ContactValue,
   },
-  socials: [] as const,
-  contentStatus: "Demo contact details — confirm with client before launch.",
+  // Add only client-verified public URLs. Empty values are intentionally hidden.
+  socials: [] as readonly SocialLink[],
+  companyProfile: null as null | {
+    readonly label: string;
+    readonly href: string;
+  },
+  contentStatus: "Contact details require client confirmation before launch.",
   copyrightStartYear: 2026,
 } as const;
 

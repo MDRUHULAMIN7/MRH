@@ -230,7 +230,7 @@ export default function ServicesPage() {
 
                   <LinkButton
                     className="mt-9"
-                    href={`/contact?service=${service.id}`}
+                    href={`/quotation?service=${service.id}`}
                   >
                     Discuss This Service
                   </LinkButton>
@@ -311,7 +311,7 @@ export default function ServicesPage() {
               Need an answer specific to your requirement? Send the brief and
               preferred contact method.
             </p>
-            <LinkButton className="mt-8" href="/contact" variant="outline">
+            <LinkButton className="mt-8" href="/quotation" variant="outline">
               Get a Quotation
             </LinkButton>
           </div>

@@ -31,7 +31,7 @@ export function FinalCta({
           </p>
         </div>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row lg:flex-col">
-          <LinkButton className="min-w-48" href="/contact" variant="light">
+          <LinkButton className="min-w-48" href="/quotation" variant="light">
             Request a Quotation
           </LinkButton>
           <a
