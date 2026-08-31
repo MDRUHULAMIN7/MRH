@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { siteConfig } from "@/data/site-config";
@@ -21,7 +21,10 @@ export function SiteHeader() {
   const mobileNavigation = [
     ...siteConfig.navigation,
     ...siteConfig.footerNavigation.filter(
-      (item) => item.href !== "/blog" && item.href !== "/news-events",
+      (item) =>
+        item.href !== "/blog" &&
+        item.href !== "/news-events" &&
+        item.href !== "/quotation",
     ),
   ];
 
@@ -155,7 +158,7 @@ export function SiteHeader() {
         ref={panelRef}
         aria-hidden={!menuOpen}
         aria-modal={menuOpen ? "true" : undefined}
-        className="mobile-navigation-panel fixed left-0 top-20 z-40 h-[calc(100dvh-5rem)] w-screen overflow-y-auto bg-carbon px-(--page-gutter) pb-10 pt-3 text-paper xl:hidden"
+        className="mobile-navigation-panel fixed left-0 top-20 z-40 h-[calc(100dvh-5rem)] w-screen overflow-y-auto bg-carbon px-[calc(var(--page-gutter)+0.35rem)] pb-10 pt-4 text-paper xl:hidden"
         data-open={menuOpen}
         id="mobile-navigation"
         inert={!menuOpen}
@@ -172,7 +175,7 @@ export function SiteHeader() {
           {mobileNavigation.map((item, index) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
-              className="group flex items-center justify-between border-t border-white/12 py-3.5 font-heading text-[clamp(1.25rem,5.2vw,2rem)] font-bold leading-[1.05] tracking-tighter"
+              className="group flex items-center justify-between gap-5 border-t border-white/12 py-4 font-heading text-[clamp(1.25rem,5.2vw,2rem)] font-bold leading-[1.18] tracking-[-0.035em]"
               href={item.href}
               key={item.href}
               onClick={() => setMenuOpen(false)}
@@ -187,6 +190,17 @@ export function SiteHeader() {
               </span>
             </Link>
           ))}
+          <Link
+            className="group mt-5 inline-flex min-h-14 items-center justify-between gap-4 bg-amber px-5 font-heading text-base font-extrabold text-carbon transition-colors hover:bg-paper"
+            href="/quotation"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>Request a Quotation</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </Link>
           <p className="mt-auto border-t border-white/12 pt-6 text-sm leading-6 text-steel">
             {siteConfig.summary}
           </p>

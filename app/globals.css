@@ -153,20 +153,50 @@ img {
   transition-delay: 0s;
 }
 
-.contact-launcher-panel {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transform-origin: bottom right;
-  transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+.quick-contact-options {
+  pointer-events: none;
 }
 
-@starting-style {
-  .contact-launcher-panel {
-    opacity: 0;
-    transform: translateY(0.5rem) scale(0.98);
-  }
+.quick-contact-action {
+  opacity: 0;
+  transform: translate3d(0, 1.1rem, 0) scale(0.68);
+  transform-origin: bottom center;
+  transition:
+    opacity 280ms ease,
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+  will-change: transform, opacity;
+}
+
+.quick-contact-action:first-child {
+  transition-delay: 0ms;
+}
+
+.quick-contact-action:last-child {
+  transition-delay: 55ms;
+}
+
+.quick-contact-options[data-open="true"] {
+  pointer-events: auto;
+}
+
+.quick-contact-options[data-open="true"] .quick-contact-action {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.quick-contact-options[data-open="true"] .quick-contact-action:first-child {
+  transition-delay: 110ms;
+}
+
+.quick-contact-options[data-open="true"] .quick-contact-action:last-child {
+  transition-delay: 40ms;
+}
+
+.quick-contact-options[data-open="true"] .quick-contact-action:hover {
+  transform: translate3d(0, -0.125rem, 0) scale(1);
 }
 
 .noise-overlay::after {

@@ -21,6 +21,7 @@ export function SectionHeading({
     <div
       className={cn(
         align === "split" &&
+          description &&
           "grid items-end gap-6 md:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)]",
         className,
       )}

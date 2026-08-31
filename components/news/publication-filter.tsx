@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { ContentEmptyState } from "@/components/ui/content-empty-state";
 import type { Publication } from "@/data/public-content";
@@ -45,13 +46,13 @@ export function PublicationFilter({
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
             <article
-              className="border border-carbon/14 bg-white/60"
+              className="group overflow-hidden border border-carbon/14 bg-white/70 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-amber-deep/45 hover:shadow-hard"
               key={item.id}
             >
-              <div className="relative aspect-[16/10]">
+              <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
-                  alt=""
-                  className="object-cover"
+                  alt={item.imageAlt}
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   src={item.image}
@@ -61,12 +62,22 @@ export function PublicationFilter({
                 <p className="section-label text-amber-deep">
                   {item.type} / {item.date}
                 </p>
-                <h2 className="mt-3 font-heading text-2xl font-bold">
+                <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em]">
                   <Link href={`/news-events/${item.slug}`}>{item.title}</Link>
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-graphite/68">
                   {item.summary}
                 </p>
+                <Link
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-deep"
+                  href={`/news-events/${item.slug}`}
+                >
+                  Read update
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </Link>
               </div>
             </article>
           ))}

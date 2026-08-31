@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { ContentEmptyState } from "@/components/ui/content-empty-state";
 import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { blogPosts } from "@/data/public-content";
 
 export const metadata: Metadata = {
@@ -31,9 +32,13 @@ export default function BlogPage() {
       />
       <section className="bg-paper py-16 md:py-24">
         <Container>
+          <SectionHeading
+            eyebrow="Insights & Guidance"
+            title="Ideas built for real project work."
+          />
           {categories.length > 0 ? (
             <ul
-              className="mb-10 flex flex-wrap gap-2"
+              className="mb-10 mt-10 flex flex-wrap gap-2"
               aria-label="Blog categories"
             >
               {categories.map((category) => (
@@ -50,13 +55,13 @@ export default function BlogPage() {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {blogPosts.map((post) => (
                 <article
-                  className="border border-carbon/14 bg-white/60"
+                  className="group overflow-hidden border border-carbon/14 bg-white/70 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-amber-deep/45 hover:shadow-hard"
                   key={post.id}
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
-                      alt=""
-                      className="object-cover"
+                      alt={post.title}
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       src={post.image}
@@ -66,7 +71,7 @@ export default function BlogPage() {
                     <p className="section-label text-amber-deep">
                       {post.category} / {post.publishedDate}
                     </p>
-                    <h2 className="mt-3 font-heading text-2xl font-bold">
+                    <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em]">
                       <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                     </h2>
                     <p className="mt-3 text-sm leading-6 text-graphite/68">
@@ -75,16 +80,21 @@ export default function BlogPage() {
                     <p className="mt-5 text-xs font-semibold text-graphite/55">
                       By {post.author}
                     </p>
+                    <Link
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-deep"
+                      href={`/blog/${post.slug}`}
+                    >
+                      Read article
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </Link>
                   </div>
                 </article>
               ))}
             </div>
-          ) : (
-            <ContentEmptyState
-              description="No client-approved articles, authors or publication dates have been supplied. The typed listing, metadata and SEO-friendly detail route are ready for verified content."
-              title="No blog posts are published yet."
-            />
-          )}
+          ) : null}
         </Container>
       </section>
     </>

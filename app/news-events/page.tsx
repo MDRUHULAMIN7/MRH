@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PublicationFilter } from "@/components/news/publication-filter";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { publications } from "@/data/public-content";
 
 export const metadata: Metadata = {
@@ -27,7 +28,13 @@ export default function NewsEventsPage() {
       />
       <section className="bg-paper py-16 md:py-24">
         <Container>
-          <PublicationFilter items={publications} />
+          <SectionHeading
+            eyebrow="Latest Updates"
+            title="Progress worth sharing."
+          />
+          <div className="mt-10">
+            <PublicationFilter items={publications} />
+          </div>
         </Container>
       </section>
     </>

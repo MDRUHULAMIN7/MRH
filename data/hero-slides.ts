@@ -22,8 +22,8 @@ export const heroSlides = [
   {
     id: "construction-civil",
     eyebrow: "Construction & Civil Works",
-    headline: "Building with Responsibility. Delivering with Confidence.",
-    highlight: "Responsibility.",
+    headline: "Build Responsibly.\nDeliver Confidently.",
+    highlight: "Responsibly.",
     description:
       "Reliable construction and civil works delivered through careful planning, responsible site management and quality-focused execution.",
     image: {
@@ -48,8 +48,8 @@ export const heroSlides = [
   {
     id: "supply-procurement",
     eyebrow: "Supply & Procurement",
-    headline: "The Right Materials. Delivered at the Right Time.",
-    highlight: "Right Time.",
+    headline: "Right Materials.\nRight on Time.",
+    highlight: "Right on Time.",
     description:
       "Specification-conscious sourcing, dependable vendor coordination and timely delivery for government, institutional and commercial requirements.",
     image: {
@@ -74,7 +74,7 @@ export const heroSlides = [
   {
     id: "auctioneering-assets",
     eyebrow: "Auctioneering & Asset Solutions",
-    headline: "Transparent Auctions. Trusted Execution.",
+    headline: "Transparent Auctions.\nTrusted Execution.",
     highlight: "Trusted Execution.",
     description:
       "Professional auction and asset-disposal support built around clear coordination, responsible handling and an orderly process.",

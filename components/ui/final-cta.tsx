@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Download } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/button";
@@ -38,17 +38,12 @@ export function FinalCta({
             Request a Quotation
           </LinkButton>
           <a
-            className="inline-flex min-h-12 items-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-carbon hover:text-paper"
-            href={siteConfig.contact.phone.href}
+            className="inline-flex min-h-12 items-center justify-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-carbon hover:text-paper"
+            download
+            href={siteConfig.companyProfile.href}
           >
-            <Phone aria-hidden="true" className="size-4" /> Call{" "}
-            {siteConfig.contact.phone.display}
-          </a>
-          <a
-            className="inline-flex min-h-12 items-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-carbon hover:text-paper"
-            href={siteConfig.contact.email.href}
-          >
-            <Mail aria-hidden="true" className="size-4" /> Email MRH
+            <Download aria-hidden="true" className="size-4" />
+            Download Company Profile
           </a>
         </div>
       </Container>

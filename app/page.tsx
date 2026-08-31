@@ -6,7 +6,6 @@ import { WhyMrh } from "@/components/sections/why-mrh";
 import { CredentialsBand } from "@/components/sections/credentials-band";
 import { FinalCta } from "@/components/ui/final-cta";
 import { HowWeWork } from "@/components/sections/how-we-work";
-import { ContactLauncher } from "@/components/ui/contact-launcher";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { GalleryPreview } from "@/components/sections/gallery-preview";
 import { MeetingContact } from "@/components/sections/meeting-contact";
@@ -36,7 +35,6 @@ export default function HomePage() {
       <GalleryPreview />
       <MeetingContact />
       <FinalCta />
-      <ContactLauncher />
     </>
   );
 }

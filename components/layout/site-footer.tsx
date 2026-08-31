@@ -1,9 +1,48 @@
 import Link from "next/link";
-import { Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Container } from "@/components/ui/container";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
+
+function SocialIcon({ label }: { readonly label: string }) {
+  if (label === "Facebook") {
+    return (
+      <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M13.6 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V4a23 23 0 0 0-2.4-.1c-2.4 0-4.1 1.5-4.1 4.2V10H8v3h2.5v8h3.1Z" />
+      </svg>
+    );
+  }
+  if (label === "LinkedIn") {
+    return (
+      <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6.4 8.1H3.3V21h3.1V8.1ZM4.8 3a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 4.8 3Zm8.1 5.1H9.8V21h3.1v-6.4c0-1.7.3-3.3 2.4-3.3 2 0 2.1 1.9 2.1 3.4V21h3.1v-7.1c0-3.5-.8-6.1-4.8-6.1-1.9 0-3.2 1.1-3.7 2.1h-.1V8.1Z" />
+      </svg>
+    );
+  }
+  if (label === "Instagram") {
+    return (
+      <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+        <rect
+          height="16"
+          rx="4"
+          stroke="currentColor"
+          strokeWidth="2"
+          width="16"
+          x="4"
+          y="4"
+        />
+        <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="2" />
+        <circle cx="17.4" cy="6.8" fill="currentColor" r="1" />
+      </svg>
+    );
+  }
+  return (
+    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+      <path d="m5 4 14 16M19 4 5 20" stroke="currentColor" strokeWidth="2.1" />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -26,6 +65,7 @@ export function SiteFooter() {
             {siteConfig.companyProfile ? (
               <a
                 className="mt-6 inline-flex border-b border-amber pb-1 text-sm font-bold text-paper"
+                download
                 href={siteConfig.companyProfile.href}
               >
                 {siteConfig.companyProfile.label}
@@ -94,18 +134,6 @@ export function SiteFooter() {
               </a>
               <a
                 className="flex gap-3 transition-colors hover:text-amber"
-                href={siteConfig.contact.whatsapp.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <MessageCircle
-                  aria-hidden="true"
-                  className="mt-1 size-4 shrink-0"
-                />
-                WhatsApp
-              </a>
-              <a
-                className="flex gap-3 transition-colors hover:text-amber"
                 href={siteConfig.contact.address.href}
                 rel="noreferrer"
                 target="_blank"
@@ -113,22 +141,22 @@ export function SiteFooter() {
                 <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0" />
                 {siteConfig.contact.address.display}
               </a>
-              <p className="flex gap-3">
-                <Clock3 aria-hidden="true" className="mt-1 size-4 shrink-0" />
-                {siteConfig.contact.hours}
-              </p>
             </address>
             {siteConfig.socials.length > 0 ? (
-              <ul className="mt-6 flex flex-wrap gap-4 text-sm font-bold">
+              <ul className="mt-7 flex flex-wrap gap-2.5">
                 {siteConfig.socials.map((social) => (
-                  <li key={social.href}>
+                  <li key={social.label}>
                     <a
-                      className="hover:text-amber"
+                      aria-label={`Visit MRH on ${social.label}`}
+                      className="grid size-10 place-items-center border border-white/18 text-steel transition-[background-color,border-color,color,transform] hover:-translate-y-0.5 hover:border-amber hover:bg-amber hover:text-carbon"
                       href={social.href}
                       rel="noreferrer"
                       target="_blank"
+                      title={social.label}
                     >
-                      {social.label}
+                      <span className="size-4">
+                        <SocialIcon label={social.label} />
+                      </span>
                     </a>
                   </li>
                 ))}

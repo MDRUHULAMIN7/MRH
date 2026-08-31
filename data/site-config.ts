@@ -78,11 +78,16 @@ export const siteConfig = {
       confirmed: false,
     } satisfies ContactValue,
   },
-  // Add only client-verified public URLs. Empty values are intentionally hidden.
-  socials: [] as readonly SocialLink[],
-  companyProfile: null as null | {
-    readonly label: string;
-    readonly href: string;
+  // Replace these platform URLs with client-verified MRH profile URLs.
+  socials: [
+    { label: "Facebook", href: "https://www.facebook.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "X", href: "https://x.com/" },
+    { label: "Instagram", href: "https://www.instagram.com/" },
+  ] as readonly SocialLink[],
+  companyProfile: {
+    label: "Download Company Profile",
+    href: "/media/mrh-company-profile.pdf",
   },
   contentStatus: "Contact details require client confirmation before launch.",
   copyrightStartYear: 2026,

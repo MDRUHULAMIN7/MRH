@@ -35,14 +35,14 @@ export default async function PublicationPage({ params }: Props) {
         description={item.summary}
         eyebrow={item.type}
         image={item.image}
-        imageAlt=""
+        imageAlt={item.imageAlt}
         title={item.title}
       />
       <article className="bg-paper py-16 md:py-24">
         <Container className="max-w-4xl">
           <div className="relative aspect-[16/9] overflow-hidden">
             <Image
-              alt=""
+              alt={item.imageAlt}
               className="object-cover"
               fill
               priority
@@ -50,9 +50,11 @@ export default async function PublicationPage({ params }: Props) {
               src={item.image}
             />
           </div>
-          <p className="mt-10 text-lg leading-8 text-graphite/72">
-            {item.summary}
-          </p>
+          <div className="mt-10 space-y-6 text-lg leading-8 text-graphite/72">
+            {item.body.map((paragraph, index) => (
+              <p key={`${item.id}-${index}`}>{paragraph}</p>
+            ))}
+          </div>
         </Container>
       </article>
     </>

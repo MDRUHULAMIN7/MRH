@@ -243,17 +243,17 @@ export function HomeHero() {
         className="hero-grid-dark absolute inset-0 z-20 opacity-35"
       />
 
-      <div className="site-container relative z-30 flex h-full items-center pb-20 pt-24 md:pb-20 md:pt-24">
-        <div ref={contentRef} className="max-w-[54rem]">
+      <div className="site-container relative z-30 flex h-full items-center pb-20 pt-28 md:pb-20 md:pt-32">
+        <div ref={contentRef} className="max-w-[56rem]">
           <p
-            className="label-mono mb-4 flex items-center gap-3 text-amber sm:mb-5"
+            className="label-mono mb-5 flex items-center gap-3 text-amber sm:mb-6"
             data-hero-copy
           >
             <span aria-hidden="true" className="h-px w-8 bg-current" />
             {activeSlide.eyebrow}
           </p>
           <h1
-            className="display-heading max-w-[19ch] text-[clamp(2.2rem,9.5vw,3.3rem)] leading-[0.94] text-paper sm:max-w-[17ch] md:text-[clamp(3.5rem,6.2vw,4.6rem)] lg:text-[clamp(3.8rem,5vw,5.1rem)]"
+            className="display-heading max-w-[20ch] whitespace-pre-line text-[clamp(2.2rem,9.5vw,3.3rem)] leading-[1.03] text-paper sm:max-w-[18ch] md:text-[clamp(3.5rem,6.2vw,4.6rem)] md:leading-[1.01] lg:text-[clamp(3.8rem,5vw,5.1rem)]"
             data-hero-copy
           >
             <HighlightedHeadline
@@ -262,13 +262,13 @@ export function HomeHero() {
             />
           </h1>
           <p
-            className="mt-5 max-w-2xl text-pretty text-[0.94rem] leading-6 text-paper/82 sm:text-base md:mt-7 md:text-lg md:leading-8"
+            className="mt-6 max-w-2xl text-pretty text-[0.94rem] leading-7 text-paper/82 sm:text-base md:mt-8 md:text-lg md:leading-8"
             data-hero-copy
           >
             {activeSlide.description}
           </p>
           <div
-            className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8"
+            className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-9"
             data-hero-copy
           >
             <Link

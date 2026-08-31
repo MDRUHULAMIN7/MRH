@@ -32,14 +32,14 @@ export default async function BlogPostPage({ params }: Props) {
         description={post.summary}
         eyebrow={post.category}
         image={post.image}
-        imageAlt=""
+        imageAlt={post.title}
         title={post.title}
       />
       <article className="bg-paper py-16 md:py-24">
         <Container className="max-w-4xl">
           <div className="relative aspect-[16/9] overflow-hidden">
             <Image
-              alt=""
+              alt={post.title}
               className="object-cover"
               fill
               priority

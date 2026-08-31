@@ -18,7 +18,7 @@ export function NewsPreview() {
             <article className="border border-carbon/14 bg-paper" key={item.id}>
               <div className="relative aspect-[16/10]">
                 <Image
-                  alt=""
+                  alt={item.imageAlt}
                   className="object-cover"
                   fill
                   sizes="33vw"
