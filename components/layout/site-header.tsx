@@ -18,14 +18,21 @@ export function SiteHeader() {
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prominent = pathname === "/" && !scrolled && !menuOpen;
+  const contactNavigationItem = siteConfig.navigation.find(
+    (item) => item.href === "/contact",
+  );
+  const primaryNavigation = siteConfig.navigation.filter(
+    (item) => item.href !== "/contact",
+  );
   const mobileNavigation = [
-    ...siteConfig.navigation,
+    ...primaryNavigation,
     ...siteConfig.footerNavigation.filter(
       (item) =>
         item.href !== "/blog" &&
         item.href !== "/news-events" &&
         item.href !== "/quotation",
     ),
+    ...(contactNavigationItem ? [contactNavigationItem] : []),
   ];
 
   useEffect(() => {
@@ -98,7 +105,7 @@ export function SiteHeader() {
         )}
       >
         <BrandLogo
-          className="min-w-0 flex-1 xl:max-w-[31rem] xl:flex-none"
+          className="min-w-0 flex-1 xl:max-w-124 xl:flex-none"
           onClick={() => setMenuOpen(false)}
           prominent={prominent}
         />
