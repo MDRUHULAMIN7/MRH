@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { ContactLauncher } from "@/components/ui/contact-launcher";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
@@ -95,13 +93,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${headingFont.variable} ${bodyFont.variable}`}
       >
-        <a className="skip-link" href="#main-content">
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main-content">{children}</main>
-        <SiteFooter />
-        <ContactLauncher />
+        <SiteChrome>{children}</SiteChrome>
         <script
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
