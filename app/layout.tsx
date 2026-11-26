@@ -24,20 +24,20 @@ const metadataBase = new URL(siteConfig.url);
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: `${siteConfig.name} | Contractor, Supplier & Auctioneer`,
+    default: `${siteConfig.name} | Construction, Supply & Auctions`,
     template: `%s | ${siteConfig.shortName}`,
   },
   description:
-    "Construction, infrastructure, procurement, auction and project support delivered with disciplined coordination in Bangladesh.",
+    "M/S Md. Rakib Hasan is a first-class contracting firm in Bangladesh delivering civil works, institutional supply, auctions, and industrial scrap removal.",
   applicationName: siteConfig.name,
-  category: "Construction and procurement",
+  category: "Construction, supply and auctions",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Engineered Momentum`,
+    title: `${siteConfig.name} | Building Trust, Creating Opportunities & Driving Progress`,
     description: siteConfig.summary,
     images: [
       {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Contractor, Supplier & Auctioneer`,
+    title: `${siteConfig.name} | Construction, Supply & Auctions`,
     description: siteConfig.summary,
     images: ["/media/construction-demo.avif"],
   },
@@ -77,7 +77,7 @@ const organizationJsonLd = {
   telephone: siteConfig.contact.phone.display,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "House 320, Road 21, DOHS, Mohakhali",
+    streetAddress: "House No. 320, Level 7, Road No. 21, Mohakhali DOHS",
     addressLocality: "Dhaka",
     addressCountry: "BD",
   },
@@ -88,7 +88,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
         className={`${headingFont.variable} ${bodyFont.variable}`}

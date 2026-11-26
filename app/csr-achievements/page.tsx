@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { FinalCta } from "@/components/ui/final-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -204,8 +203,6 @@ export default function CsrAchievementsPage() {
           </div>
         </Container>
       </section>
-
-      <FinalCta title="Build responsible value into your next requirement." />
     </>
   );
 }

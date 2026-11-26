@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ServiceCard } from "@/components/services/service-card";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { FinalCta } from "@/components/ui/final-cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { services } from "@/data/services";
@@ -134,9 +133,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </Container>
       </section>
-      <FinalCta
-        title={`Discuss ${service.shortTitle.toLowerCase()} with MRH.`}
-      />
     </>
   );
 }

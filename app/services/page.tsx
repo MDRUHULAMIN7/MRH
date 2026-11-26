@@ -4,7 +4,6 @@ import { services } from "@/data/services";
 import { ServiceIndex } from "@/components/services/service-index";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { FinalCta } from "@/components/ui/final-cta";
 import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
@@ -17,28 +16,28 @@ export const metadata: Metadata = {
 const deliverySteps = [
   {
     number: "01",
-    title: "Requirement Discussion",
-    text: "Confirm the scope, location, timing and expected outcome.",
+    title: "Review the Requirement",
+    text: "We confirm the scope, specifications, quantities, location, and expected timeline.",
   },
   {
     number: "02",
-    title: "Review & Planning",
-    text: "Align resources, materials, responsibilities and delivery risks.",
+    title: "Prepare the Quotation",
+    text: "We assess the resources and logistics required, then submit a quotation based on the agreed requirements.",
   },
   {
     number: "03",
-    title: "Quotation & Approval",
-    text: "Agree the commercial scope and required approvals.",
+    title: "Mobilize Resources",
+    text: "We arrange the team, suppliers, equipment, and transport needed to begin.",
   },
   {
     number: "04",
-    title: "Execution",
-    text: "Coordinate suppliers, teams and field activity clearly.",
+    title: "Carry Out the Work",
+    text: "We manage the work, delivery, or removal and keep the client informed of progress.",
   },
   {
     number: "05",
-    title: "Handover",
-    text: "Review completed work and close outstanding items.",
+    title: "Complete the Handover",
+    text: "We verify completion against the agreed requirements and submit the relevant records.",
   },
 ] as const;
 
@@ -207,8 +206,6 @@ export default function ServicesPage() {
           </div>
         </Container>
       </section>
-
-      <FinalCta title="Get a quotation for the service you need." />
     </>
   );
 }

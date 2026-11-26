@@ -1,26 +1,26 @@
-import { BadgeCheck, ClipboardCheck, Handshake, HardHat } from "lucide-react";
+import { Building2, CalendarCheck2, MapPin, PackageCheck } from "lucide-react";
 import { Container } from "@/components/ui/container";
 
 const credentials = [
   {
-    Icon: ClipboardCheck,
-    title: "Compliance-minded",
-    text: "Documentation-ready approach",
+    Icon: Building2,
+    title: "Established",
+    text: "2016",
   },
   {
-    Icon: HardHat,
-    title: "Safety-conscious",
-    text: "Responsible field practices",
+    Icon: CalendarCheck2,
+    title: "Business Started In",
+    text: "Jashore, 2015",
   },
   {
-    Icon: BadgeCheck,
-    title: "Quality-led",
-    text: "Inspection and close-out focus",
+    Icon: MapPin,
+    title: "Head Office",
+    text: "Mohakhali DOHS, Dhaka",
   },
   {
-    Icon: Handshake,
-    title: "Partner-ready",
-    text: "Clear, practical coordination",
+    Icon: PackageCheck,
+    title: "Services",
+    text: "Construction, Supply & Auctions",
   },
 ] as const;
 
@@ -30,16 +30,14 @@ export function CredentialsBand() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-[0.8fr_2.2fr] lg:items-center">
           <div>
-            <p className="label-mono text-amber-deep">
-              Government & Corporate Readiness
-            </p>
+            <p className="label-mono text-amber-deep">Quick Information</p>
             <h2 className="mt-3 font-heading text-2xl font-bold tracking-[-0.04em]">
-              Ready for formal requirements and responsible delivery.
+              Need a quotation for an upcoming requirement?
             </h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-graphite/72">
-              We support structured documentation, clear coordination and
-              quality-conscious execution for government, institutional and
-              corporate assignments.
+              Share your item list, tender documents, or scope of work. Include
+              the project location and target date so we can review what the
+              assignment requires.
             </p>
           </div>
           <ul className="grid gap-px bg-carbon/15 sm:grid-cols-2 xl:grid-cols-4">

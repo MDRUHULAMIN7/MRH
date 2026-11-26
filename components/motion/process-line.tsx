@@ -5,24 +5,24 @@ import { getGsap } from "@/lib/gsap";
 
 const stages = [
   {
-    title: "Requirement Discussion",
-    text: "Confirm the scope, location, timing and expected outcome.",
+    title: "Review the Requirement",
+    text: "We confirm the scope, specifications, quantities, location, and expected timeline.",
   },
   {
-    title: "Site Review & Planning",
-    text: "Review resources, materials, site needs and delivery risks.",
+    title: "Prepare the Quotation",
+    text: "We assess the resources and logistics required, then submit a quotation based on the agreed requirements.",
   },
   {
-    title: "Quotation & Approval",
-    text: "Align the commercial scope, delivery basis and approvals.",
+    title: "Mobilize Resources",
+    text: "We arrange the team, suppliers, equipment, and transport needed to begin.",
   },
   {
-    title: "Mobilization & Execution",
-    text: "Coordinate suppliers, teams and field activity clearly.",
+    title: "Carry Out the Work",
+    text: "We manage the work, delivery, or removal and keep the client informed of progress.",
   },
   {
-    title: "Inspection & Handover",
-    text: "Review completed work and support responsible handover.",
+    title: "Complete the Handover",
+    text: "We verify completion against the agreed requirements and submit the relevant records.",
   },
 ] as const;
 

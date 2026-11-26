@@ -3,9 +3,25 @@ import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 
+const principles = [
+  {
+    label: "Our Vision",
+    text: "To become one of Bangladesh’s most trusted diversified contracting firms, recognized for professionalism across construction, supply, and auction-related work.",
+  },
+  {
+    label: "Our Mission",
+    text: "To deliver quality products and dependable services, meet our clients’ requirements, create employment opportunities, and contribute to Bangladesh’s economic development.",
+  },
+  {
+    label: "Our Philosophy",
+    quote: "“One Man, One Goal — Together We Grow.”",
+    text: "We believe that mutual trust and cooperation create lasting business relationships and shared opportunities for growth.",
+  },
+] as const;
+
 export function CompanyIntroduction() {
   return (
-    <section className="overflow-hidden bg-paper pb-8 pt-16 md:pb-8 md:pt-20 lg:pb-8 lg:pt-24">
+    <section className="overflow-hidden bg-paper pb-10 pt-16 md:pb-12 md:pt-20 lg:pb-14 lg:pt-24">
       <Container>
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="flex h-full flex-col lg:col-span-5">
@@ -14,22 +30,26 @@ export function CompanyIntroduction() {
               style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
             >
               <span aria-hidden="true" className="h-px w-8 bg-current" />
-              About MRH
+              About the Company
             </p>
-            <h2 className="display-heading mt-6 text-[clamp(2.5rem,4.8vw,4.6rem)] leading-[0.94]">
-              A dependable partner for delivery.
+            <h2 className="display-heading mt-6 text-[clamp(2.25rem,4.2vw,4rem)] leading-[0.96]">
+              A Dependable Partner for Construction, Supply &amp; Auctions
             </h2>
             <p className="mt-7 max-w-xl text-base leading-7 text-graphite/72 md:text-lg md:leading-8">
-              MRH coordinates contracting, sourcing and delivery for government,
-              institutional and commercial requirements.
+              M/S Md. Rakib Hasan began operations in Jashore in 2015 and was
+              established in 2016. Today, we operate from our office in
+              Mohakhali DOHS, Dhaka, serving government and private
+              organizations across Bangladesh.
             </p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-graphite/64 md:text-base md:leading-7">
-              We bring contracting, supply and auction support together through
-              one accountable delivery approach.
+              Our work includes supplying uniforms for village police personnel
+              and furniture for educational institutions, carrying out road works
+              for district councils, and removing old structures and scrap
+              materials from industrial and power-sector facilities.
             </p>
             <div className="mt-8 lg:mt-auto lg:pt-8">
               <LinkButton href="/about" variant="outline">
-                Learn About MRH
+                Learn More About Us
               </LinkButton>
             </div>
           </Reveal>
@@ -45,6 +65,22 @@ export function CompanyIntroduction() {
               />
             </div>
           </Reveal>
+        </div>
+
+        <div className="mt-12 grid gap-px border border-carbon/14 bg-carbon/14 md:grid-cols-3 lg:mt-16">
+          {principles.map((item) => (
+            <article className="bg-canvas p-6 md:p-7" key={item.label}>
+              <p className="section-label text-amber-deep">{item.label}</p>
+              {"quote" in item && item.quote ? (
+                <p className="mt-4 font-heading text-lg font-bold tracking-[-0.03em] text-carbon">
+                  {item.quote}
+                </p>
+              ) : null}
+              <p className="mt-3 text-sm leading-6 text-graphite/72">
+                {item.text}
+              </p>
+            </article>
+          ))}
         </div>
       </Container>
     </section>

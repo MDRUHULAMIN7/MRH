@@ -18,12 +18,12 @@ export function ServicesShowcase() {
               What We Do
             </p>
             <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-carbon">
-              Business units built for delivery.
+              Construction, Supply &amp; Auction Services
             </h2>
           </div>
           <div className="md:justify-self-end">
             <LinkButton href="/services" variant="outline">
-              Explore All Services
+              View All Services
             </LinkButton>
           </div>
         </div>

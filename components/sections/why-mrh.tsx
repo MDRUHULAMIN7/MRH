@@ -10,34 +10,34 @@ import { Container } from "@/components/ui/container";
 
 const strengths = [
   {
+    Icon: ShieldCheck,
+    title: "First-Class Contracting Firm",
+    text: "We bring practical experience to public- and private-sector assignments across Bangladesh.",
+  },
+  {
     Icon: Compass,
-    title: "Responsible planning",
-    text: "Work scope, resources and responsibilities are reviewed before mobilization.",
+    title: "Relevant Project Experience",
+    text: "Our completed work spans road construction, institutional supply, auctions, and industrial site clearance.",
   },
   {
     Icon: Check,
-    title: "Dependable sourcing",
-    text: "Materials are matched to specifications and coordinated to the point of use.",
-  },
-  {
-    Icon: MessageSquareText,
-    title: "Clear communication",
-    text: "Owners, vendors and field teams receive practical updates throughout delivery.",
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Quality and safety awareness",
-    text: "Execution is guided by responsible work practices, inspection and careful close-out.",
+    title: "Clear Scope and Quotations",
+    text: "We review specifications, quantities, site conditions, and timelines before preparing a quotation.",
   },
   {
     Icon: TimerReset,
-    title: "Timely coordination",
-    text: "Decisions, materials and field resources are aligned with agreed priorities.",
+    title: "Coordinated Execution",
+    text: "We arrange the people, equipment, materials, and transport needed for each assignment.",
+  },
+  {
+    Icon: MessageSquareText,
+    title: "Regular Communication",
+    text: "We keep clients informed about progress, deliveries, and any changes that affect the schedule.",
   },
   {
     Icon: UserRoundCheck,
-    title: "One accountable contact",
-    text: "Clients have a clear point of contact from the first discussion to handover.",
+    title: "Completion and Handover",
+    text: "We review the work or delivery against the agreed scope and provide the applicable handover records.",
   },
 ] as const;
 

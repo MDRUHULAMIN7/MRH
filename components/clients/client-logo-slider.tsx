@@ -13,10 +13,21 @@ export function ClientLogoSlider({
   const items = staticLayout ? logos : [...logos, ...logos];
   return (
     <section
-      aria-label="Client brands"
+      aria-label="Clients and business associates"
       className="border-y border-carbon/14 bg-paper py-8 md:py-10"
     >
       <Container>
+        <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
+          <p className="section-label shrink-0 text-amber-deep">
+            Clients &amp; Business Associates
+          </p>
+          <p className="max-w-3xl text-sm leading-6 text-graphite/72">
+            We work with government departments, local authorities, industrial
+            organizations, and private businesses across Bangladesh. Our
+            business relationships include Sena Kalyan Sangstha and Narayanganj
+            Dockyard.
+          </p>
+        </div>
         <div className="client-logo-slider overflow-hidden">
           <ul
             className={

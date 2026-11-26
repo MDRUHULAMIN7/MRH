@@ -17,9 +17,9 @@ export type SocialLink = {
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const siteConfig = {
-  name: "M/s Md. Rakib Hasan",
+  name: "M/S Md. Rakib Hasan",
   shortName: "MRH",
-  descriptor: "Contractor • Supplier • Auctioneer",
+  descriptor: "Construction · Supply · Auctions",
   logo: {
     src: "/media/logo.jpeg",
     width: 487,
@@ -30,7 +30,7 @@ export const siteConfig = {
   locale: "en_BD",
   country: "Bangladesh",
   summary:
-    "A Bangladesh-based contracting, supply and auction enterprise focused on disciplined delivery for institutional, government and commercial clients.",
+    "A first-class contracting firm providing construction, procurement, supply, auction, and industrial asset removal services across Bangladesh.",
   navigation: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
@@ -47,7 +47,7 @@ export const siteConfig = {
     { label: "Request a Quotation", href: "/quotation" },
   ] satisfies readonly NavigationItem[],
   contact: {
-    // TODO: confirm all contact details with the client before production launch.
+    // TODO: confirm phone and email contact details with the client before production launch.
     phone: {
       display: "+880 1711-270825",
       href: "tel:+8801711270825",
@@ -64,12 +64,13 @@ export const siteConfig = {
       confirmed: false,
     } satisfies ContactValue,
     address: {
-      display: "House 320, Road 21, DOHS, Mohakhali, Dhaka, Bangladesh",
-      href: "https://www.google.com/maps/search/?api=1&query=House+320+Road+21+DOHS+Mohakhali+Dhaka+Bangladesh",
-      confirmed: false,
+      display:
+        "House No. 320, Level 7, Road No. 21, Mohakhali DOHS, Dhaka, Bangladesh",
+      href: "https://www.google.com/maps/search/?api=1&query=House+320+Road+21+Mohakhali+DOHS+Dhaka+Bangladesh",
+      confirmed: true,
     } satisfies ContactValue,
     mapEmbedUrl:
-      "https://www.google.com/maps?q=House%20320%2C%20Road%2021%2C%20DOHS%2C%20Mohakhali%2C%20Dhaka%2C%20Bangladesh&output=embed",
+      "https://www.google.com/maps?q=House%20320%2C%20Road%2021%2C%20Mohakhali%20DOHS%2C%20Dhaka%2C%20Bangladesh&output=embed",
     hours: "Saturday–Thursday, 9:00 AM–6:00 PM",
     responseTime: "We aim to respond within one business day.",
     whatsapp: {

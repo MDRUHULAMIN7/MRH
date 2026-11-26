@@ -16,10 +16,10 @@ export function GalleryPreview() {
             style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
           >
             <span aria-hidden="true" className="h-px w-8 bg-current" />
-            Gallery Preview
+            Our Work in Focus
           </p>
           <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-carbon">
-            Work, process and capability.
+            Construction Sites, Supply Operations &amp; Asset Removal
           </h2>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">

@@ -21,11 +21,11 @@ export type HeroSlide = {
 export const heroSlides = [
   {
     id: "construction-civil",
-    eyebrow: "Construction & Civil Works",
-    headline: "Build Responsibly.\nDeliver Confidently.",
-    highlight: "Responsibly.",
+    eyebrow: "Construction · Supply · Auctions",
+    headline: "Construction, Supply &\nAuction Services in Bangladesh",
+    highlight: "Auction Services in Bangladesh",
     description:
-      "Reliable construction and civil works delivered through careful planning, responsible site management and quality-focused execution.",
+      "M/S Md. Rakib Hasan is a first-class contracting firm serving government and private organizations. We carry out civil and infrastructure works, supply essential goods and equipment, and handle auction-related removal of industrial scrap and obsolete assets.",
     image: {
       desktop: "/media/construction-site-hero-v2.avif",
       mobile: "/media/construction-site-hero-mobile-v2.avif",
@@ -38,20 +38,20 @@ export const heroSlides = [
     },
     primaryCta: {
       label: "Request a Quotation",
-      href: "/quotation?service=construction",
+      href: "/quotation",
     },
     secondaryCta: {
-      label: "View Our Services",
-      href: "/services#construction",
+      label: "Explore Our Services",
+      href: "/services",
     },
   },
   {
     id: "supply-procurement",
     eyebrow: "Supply & Procurement",
-    headline: "Right Materials.\nRight on Time.",
-    highlight: "Right on Time.",
+    headline: "Institutional Goods &\nEquipment Supply",
+    highlight: "Equipment Supply",
     description:
-      "Specification-conscious sourcing, dependable vendor coordination and timely delivery for government, institutional and commercial requirements.",
+      "We source and deliver garments, village police uniforms, furniture for educational institutions, machinery, computers, and IT equipment according to client specifications.",
     image: {
       desktop: "/media/procurement-warehouse-hero-v2.avif",
       mobile: "/media/procurement-warehouse-hero-mobile-v2.avif",
@@ -63,21 +63,21 @@ export const heroSlides = [
       },
     },
     primaryCta: {
-      label: "Discuss Your Requirement",
+      label: "Request a Quotation",
       href: "/quotation?service=supply-procurement",
     },
     secondaryCta: {
-      label: "Explore Supply Services",
+      label: "Explore Our Services",
       href: "/services#supply-procurement",
     },
   },
   {
     id: "auctioneering-assets",
-    eyebrow: "Auctioneering & Asset Solutions",
-    headline: "Transparent Auctions.\nTrusted Execution.",
-    highlight: "Trusted Execution.",
+    eyebrow: "Auctions & Industrial Clearance",
+    headline: "Auction Participation &\nScrap Asset Removal",
+    highlight: "Scrap Asset Removal",
     description:
-      "Professional auction and asset-disposal support built around clear coordination, responsible handling and an orderly process.",
+      "We participate in district council and Forest Department timber auctions and handle the removal of old structures, scrap materials, and obsolete assets from industrial and power-sector facilities.",
     image: {
       desktop: "/media/auction-demo.avif",
       mobile: "/media/hero-auction-mobile.avif",
@@ -89,11 +89,11 @@ export const heroSlides = [
       },
     },
     primaryCta: {
-      label: "Start a Conversation",
+      label: "Request a Quotation",
       href: "/quotation?service=auctioneering",
     },
     secondaryCta: {
-      label: "Learn About Auction Services",
+      label: "Explore Our Services",
       href: "/services#auctioneering",
     },
   },

@@ -61,7 +61,7 @@ export function ProjectCard({
           className="mt-6 inline-flex items-center gap-2 font-bold text-paper transition-colors hover:text-amber"
           href={`/projects/${project.slug}`}
         >
-          View details{" "}
+          View Project Details{" "}
           <ArrowUpRight
             aria-hidden="true"
             className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

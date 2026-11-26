@@ -9,18 +9,19 @@ export function MeetingContact() {
       <Container>
         <div className="grid overflow-hidden border border-carbon/15 lg:grid-cols-2">
           <div className="bg-carbon p-7 text-paper sm:p-10 lg:p-12">
-            <p className="section-label text-amber">Book a Meeting</p>
+            <p className="section-label text-amber">Get in Touch</p>
             <h2 className="display-heading mt-5 text-[clamp(2.5rem,5vw,5rem)] leading-[0.97]">
-              Start with a focused conversation.
+              Tell Us What Your Project Needs
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-steel">
-              Send a meeting inquiry with the topic and preferred contact
-              details. It will not imply a confirmed appointment until MRH
-              responds.
+              Contact us about civil works, product supply, auction-related
+              assignments, or industrial scrap removal. Share the project
+              location, scope, and expected timeline so we can review your
+              requirement.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton href="/contact?subject=meeting#inquiry">
-                Open Meeting Inquiry
+                Send an Enquiry
               </LinkButton>
               <LinkButton href="/quotation" variant="outline">
                 Request a Quotation
@@ -28,9 +29,9 @@ export function MeetingContact() {
             </div>
           </div>
           <div className="bg-canvas p-7 sm:p-10 lg:p-12">
-            <p className="section-label text-amber-deep">Contact Information</p>
+            <p className="section-label text-amber-deep">Head Office</p>
             <h2 className="mt-4 font-heading text-3xl font-bold tracking-[-0.045em]">
-              MRH, Mohakhali, Dhaka
+              M/S Md. Rakib Hasan
             </h2>
             <div className="mt-8 divide-y divide-carbon/15 border-y border-carbon/15 text-sm font-semibold">
               <a
@@ -71,6 +72,16 @@ export function MeetingContact() {
                 />
                 {siteConfig.contact.address.display}
               </a>
+            </div>
+            <div className="mt-6">
+              <LinkButton
+                href={siteConfig.contact.address.href}
+                rel="noreferrer"
+                target="_blank"
+                variant="outline"
+              >
+                Get Directions
+              </LinkButton>
             </div>
           </div>
         </div>

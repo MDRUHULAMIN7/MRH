@@ -4,7 +4,6 @@ import { CompanyIntroduction } from "@/components/sections/company-introduction"
 import { ServicesShowcase } from "@/components/sections/services-showcase";
 import { WhyMrh } from "@/components/sections/why-mrh";
 import { CredentialsBand } from "@/components/sections/credentials-band";
-import { FinalCta } from "@/components/ui/final-cta";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { GalleryPreview } from "@/components/sections/gallery-preview";
@@ -14,9 +13,9 @@ import { ClientLogoSlider } from "@/components/clients/client-logo-slider";
 import { clientLogos } from "@/data/public-content";
 
 export const metadata: Metadata = {
-  title: "Contractor, Supplier & Auctioneer in Bangladesh",
+  title: "Construction, Supply & Auction Services in Bangladesh",
   description:
-    "MRH delivers construction, infrastructure, supply, procurement, auction and project support with disciplined coordination in Bangladesh.",
+    "M/S Md. Rakib Hasan is a first-class contracting firm serving government and private organizations across civil works, institutional supply, auctions, and industrial scrap removal.",
   alternates: { canonical: "/" },
 };
 
@@ -34,7 +33,6 @@ export default function HomePage() {
       <NewsPreview />
       <GalleryPreview />
       <MeetingContact />
-      <FinalCta />
     </>
   );
 }

@@ -20,7 +20,9 @@ export function Breadcrumbs({
       <ol
         className={cn(
           "flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-paper/78",
-          size === "large" ? "text-lg uppercase tracking-[0.04em]" : "text-sm",
+          size === "large"
+            ? "text-sm uppercase tracking-[0.06em]"
+            : "text-sm",
         )}
       >
         <li>
@@ -50,7 +52,7 @@ export function Breadcrumbs({
                   aria-current={current ? "page" : undefined}
                   className={cn(
                     current && "font-medium text-paper/58",
-                    current && (size === "large" ? "text-base" : "text-xs"),
+                    current && (size === "large" ? "text-sm" : "text-xs"),
                   )}
                 >
                   {item.label}

@@ -244,7 +244,7 @@ export function HomeHero() {
       />
 
       <div className="site-container relative z-30 flex h-full items-center pb-20 pt-28 md:pb-20 md:pt-32">
-        <div ref={contentRef} className="max-w-[56rem]">
+        <div ref={contentRef} className="max-w-[60rem]">
           <p
             className="label-mono mb-5 flex items-center gap-3 text-amber sm:mb-6"
             data-hero-copy
@@ -253,7 +253,7 @@ export function HomeHero() {
             {activeSlide.eyebrow}
           </p>
           <h1
-            className="display-heading max-w-[20ch] whitespace-pre-line text-[clamp(2.2rem,9.5vw,3.3rem)] leading-[1.03] text-paper sm:max-w-[18ch] md:text-[clamp(3.5rem,6.2vw,4.6rem)] md:leading-[1.01] lg:text-[clamp(3.8rem,5vw,5.1rem)]"
+            className="display-heading max-w-[22ch] whitespace-pre-line text-[clamp(2rem,8.2vw,3.1rem)] leading-[1.03] text-paper sm:max-w-[24ch] md:text-[clamp(3rem,5.4vw,4.3rem)] md:leading-[1.02] lg:text-[clamp(3.3rem,4.5vw,4.65rem)]"
             data-hero-copy
           >
             <HighlightedHeadline

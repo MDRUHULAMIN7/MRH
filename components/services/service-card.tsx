@@ -51,7 +51,7 @@ export function ServiceCard({
           className="text-amber-deep underline decoration-amber/50 underline-offset-4"
           href={`/quotation?service=${service.id}`}
         >
-          Request quote
+          Request a Quotation
         </Link>
       </div>
     </article>

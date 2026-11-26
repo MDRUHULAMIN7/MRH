@@ -18,15 +18,15 @@ export function FeaturedProjects() {
               style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
             >
               <span aria-hidden="true" className="h-px w-8 bg-current" />
-              Featured Work
+              Selected Work
             </p>
             <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-paper">
-              Project capabilities, presented clearly.
+              Experience Across Public-Sector and Industrial Projects
             </h2>
           </div>
           <div className="md:justify-self-end">
             <LinkButton href="/projects" variant="outline">
-              View Projects & Portfolio
+              Explore Our Work
             </LinkButton>
           </div>
         </div>

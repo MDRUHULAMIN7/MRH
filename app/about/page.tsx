@@ -4,70 +4,85 @@ import Image from "next/image";
 import {
   Building2,
   Compass,
+  Gavel,
   Handshake,
   MessageSquareText,
   PackageSearch,
-  ShieldCheck,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { FinalCta } from "@/components/ui/final-cta";
 import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us",
   description:
-    "Learn how M/s Md. Rakib Hasan approaches contracting, procurement and auction support with discipline, responsibility and clear coordination.",
+    "Established in 2016 after beginning operations in Jashore in 2015, M/S Md. Rakib Hasan is a first-class contracting firm serving government and private organizations across Bangladesh.",
   alternates: { canonical: "/about" },
 };
 
 const companyHistory = [
   {
-    marker: "2012",
-    title: "Company foundation",
-    text: "M/s Md. Rakib Hasan was established as a Bangladesh-based contracting, supply and auction enterprise.",
+    marker: "2015",
+    title: "Business Operations Begin in Jashore",
+    text: "M/S Md. Rakib Hasan began doing business in Jashore, laying the foundation for its contracting, supply, and auction activities.",
   },
   {
-    marker: "Growth",
-    title: "Broader delivery capability",
-    text: "The business expanded its working scope across construction, infrastructure, procurement, auctioneering and project support.",
+    marker: "2016",
+    title: "Company Established",
+    text: "The business was established as M/S Md. Rakib Hasan, bringing its contracting, supply, and auction-related services together under one firm.",
   },
   {
     marker: "Today",
-    title: "Nationwide project readiness",
-    text: "MRH continues to strengthen its systems, supplier coordination and field-delivery capability for requirements across Bangladesh.",
+    title: "Serving Public and Private Organizations",
+    text: "From our office in Mohakhali DOHS, Dhaka, we serve clients across Bangladesh. Our experience includes road works for district councils, uniforms for village police personnel, furniture for educational institutions, and removal assignments at industrial and power-sector facilities.",
+  },
+] as const;
+
+const principles = [
+  {
+    label: "Our Vision",
+    text: "To become one of Bangladesh’s most trusted diversified contracting firms, recognized for dependable execution across construction, supply, and auction-related work.",
+  },
+  {
+    label: "Our Mission",
+    text: "To deliver quality products and reliable services, meet our clients’ requirements, create employment opportunities, and contribute to Bangladesh’s economic development through honest and professional work.",
+  },
+  {
+    label: "Our Philosophy",
+    quote: "“One Man, One Goal — Together We Grow.”",
+    text: "We believe that mutual trust and cooperation create lasting business relationships. By bringing clients, business associates, and team members together around shared goals, we aim to create more opportunities for everyone involved in our work.",
   },
 ] as const;
 
 const strengths = [
   {
     Icon: Building2,
-    title: "Government & institutional readiness",
-    text: "A documentation-conscious approach suited to structured public and private-sector requirements.",
+    title: "Government & Institutional Experience",
+    text: "We have supplied uniforms for village police personnel and furniture for educational institutions, and carried out road works for district councils.",
   },
   {
     Icon: PackageSearch,
-    title: "Local sourcing coordination",
-    text: "Supplier, material and delivery coordination aligned to specification, timing and receiving needs.",
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Quality-conscious execution",
-    text: "Inspection-minded planning and field coordination focused on dependable outcomes.",
-  },
-  {
-    Icon: MessageSquareText,
-    title: "Clear communication",
-    text: "A direct point of contact and useful updates from the first discussion through completion.",
+    title: "Product Sourcing & Supply",
+    text: "We source products against client specifications and coordinate quantities, transport, and delivery schedules.",
   },
   {
     Icon: Compass,
-    title: "Connected service capability",
-    text: "Construction, infrastructure, procurement, auction and project support coordinated through one team.",
+    title: "Civil & Infrastructure Works",
+    text: "We coordinate labour, equipment, materials, and site activities to meet the agreed scope and schedule.",
+  },
+  {
+    Icon: Gavel,
+    title: "Auction & Industrial Site Clearance",
+    text: "Our experience includes tree auctions conducted by district councils and the Forest Department, along with the removal of old structures and scrap materials from industrial and power-sector facilities.",
   },
   {
     Icon: Handshake,
-    title: "Accountable handover",
-    text: "Close-out support that keeps responsibilities visible and the transition practical.",
+    title: "Established Business Relationships",
+    text: "Our business associates include Sena Kalyan Sangstha and Narayanganj Dockyard.",
+  },
+  {
+    Icon: MessageSquareText,
+    title: "Clear Communication & Handover",
+    text: "We confirm requirements before work starts, keep clients informed as it progresses, and review the completed work against the agreed scope.",
   },
 ] as const;
 
@@ -94,14 +109,15 @@ export default function AboutPage() {
     <>
       <PageHero
         breadcrumbSize="large"
-        eyebrow="About MRH"
+        breadcrumbs={[{ label: "About Us" }]}
+        description="Building Trust, Creating Opportunities & Driving Progress."
+        eyebrow="About Us"
         image="/media/construction-demo.avif"
         imageAlt="Construction engineers coordinating at an active project site"
         imageTreatment="light"
-        showDetails={false}
         showEyebrow={false}
         spacing="roomy"
-        title="Responsible Work. Dependable Delivery."
+        title="About M/S Md. Rakib Hasan"
         titleSize="compact"
       />
 
@@ -110,26 +126,28 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionKicker>Company Overview</SectionKicker>
-              <h2 className="display-heading mt-6 text-[clamp(2.5rem,4.8vw,4.8rem)] leading-[0.96]">
-                A practical partner from requirement to handover.
+              <h2 className="display-heading mt-6 text-[clamp(2.3rem,4.4vw,4.3rem)] leading-[0.96]">
+                A Dependable Partner for Construction, Supply &amp; Auctions
               </h2>
             </div>
             <div className="lg:col-span-7 lg:pt-12">
               <p className="max-w-3xl text-pretty font-heading text-2xl font-semibold leading-[1.32] tracking-[-0.035em] md:text-3xl">
-                M/s Md. Rakib Hasan brings contracting, construction,
-                procurement, auctioneering and project support into one
-                responsible delivery approach.
+                M/S Md. Rakib Hasan is a first-class contracting firm serving
+                government and private organizations across Bangladesh. We carry
+                out civil and infrastructure works, supply essential goods and
+                equipment, and undertake auction-related asset removal and site
+                clearance.
               </p>
               <div className="mt-8 grid gap-6 border-t border-carbon/18 pt-8 text-base leading-7 text-graphite/72 sm:grid-cols-2">
                 <p>
-                  We translate each requirement into a clear working plan,
-                  organize the right resources and coordinate delivery through
-                  completion.
+                  Our supply work covers uniforms and garments, furniture,
+                  machinery, computers, and IT equipment. We also carry out
+                  civil works, including road projects for district councils.
                 </p>
                 <p>
-                  Our work supports government, institutional and commercial
-                  clients who value dependable communication and visible
-                  accountability.
+                  Our auction and industrial work includes timber auctions, the
+                  purchase and removal of scrap materials, and the clearance of
+                  old structures from industrial and power-sector facilities.
                 </p>
               </div>
             </div>
@@ -137,8 +155,11 @@ export default function AboutPage() {
 
           <dl className="mt-14 grid border-y border-carbon/18 sm:grid-cols-3">
             {[
-              ["Established", "2012"],
-              ["Business Profile", "Contractor / Supplier / Auctioneer"],
+              ["Established", "2016"],
+              [
+                "Business Profile",
+                "Contractor, Supplier & Auction Participant",
+              ],
               ["Operating Coverage", "Bangladesh"],
             ].map(([label, value], index) => (
               <div
@@ -161,7 +182,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <SectionKicker>Company History</SectionKicker>
               <h2 className="display-heading mt-6 text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.97]">
-                Growing through responsible service.
+                From Jashore to Projects Across Bangladesh
               </h2>
               <div className="relative mt-9 aspect-[4/3] overflow-hidden bg-graphite">
                 <Image
@@ -209,18 +230,31 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <SectionKicker dark>Chairman&apos;s Message</SectionKicker>
               <h2 className="display-heading mt-6 max-w-3xl text-[clamp(2.5rem,4.8vw,4.8rem)] leading-[0.96]">
-                Leadership grounded in accountability.
+                Trust Begins with Keeping Our Commitments
               </h2>
-              <blockquote className="mt-8 max-w-3xl border-l-2 border-amber pl-6 text-pretty font-heading text-xl font-medium leading-8 text-paper/84 md:text-2xl md:leading-9">
-                &ldquo;Long-term business relationships are built through
-                responsibility, clear communication and keeping our commitments
-                from the first discussion to final delivery.&rdquo;
+              <blockquote className="mt-8 max-w-3xl space-y-5 border-l-2 border-amber pl-6 text-pretty font-heading text-lg font-medium leading-8 text-paper/84 md:text-xl md:leading-8">
+                <p>
+                  &ldquo;Since we began in Jashore in 2015, our work has grown
+                  to include construction, supply, and industrial asset removal.
+                  Through that growth, our responsibility to clients has stayed
+                  the same. We take time to understand each requirement,
+                  communicate clearly as work progresses, and follow through on
+                  our commitments.
+                </p>
+                <p>
+                  I thank our clients, business associates, and team members for
+                  the trust they place in us. As we grow, we aim to create
+                  employment opportunities and contribute to Bangladesh&apos;s
+                  development through the work we do.&rdquo;
+                </p>
               </blockquote>
               <div className="mt-8">
                 <p className="font-heading text-xl font-bold">
-                  M/s Md. Rakib Hasan
+                  Md. Rakib Hasan
                 </p>
-                <p className="mt-1 text-sm text-steel">Chairman</p>
+                <p className="mt-1 text-sm text-steel">
+                  Chairman, M/S Md. Rakib Hasan
+                </p>
               </div>
             </div>
             <div className="lg:col-span-5">
@@ -238,6 +272,27 @@ export default function AboutPage() {
                 />
               </div>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-paper py-16 md:py-20 lg:py-24">
+        <Container>
+          <SectionKicker>Vision, Mission &amp; Philosophy</SectionKicker>
+          <div className="mt-8 grid gap-px border border-carbon/16 bg-carbon/16 lg:grid-cols-3">
+            {principles.map((item) => (
+              <article className="bg-canvas p-7 md:p-8" key={item.label}>
+                <h2 className="section-label text-amber-deep">{item.label}</h2>
+                {"quote" in item && item.quote ? (
+                  <p className="mt-5 font-heading text-xl font-bold leading-snug tracking-[-0.03em] text-carbon">
+                    {item.quote}
+                  </p>
+                ) : null}
+                <p className="mt-4 text-base leading-7 text-graphite/75">
+                  {item.text}
+                </p>
+              </article>
+            ))}
           </div>
         </Container>
       </section>
@@ -267,8 +322,6 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
-
-      <FinalCta title="Discuss your next requirement with MRH." />
     </>
   );
 }
