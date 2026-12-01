@@ -15,8 +15,8 @@ export const contactFormSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, "Add a little more detail (at least 20 characters).")
-    .max(2000, "Keep the message under 2,000 characters."),
+    .min(1, "Enter your message.")
+    .max(200, "Keep the message under 200 characters."),
   consent: z
     .boolean()
     .refine(Boolean, "Please confirm we may respond to this inquiry."),

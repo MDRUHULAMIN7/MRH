@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -34,6 +34,8 @@ const subjects = [
 export function ContactForm() {
   const searchParams = useSearchParams();
   const [reviewed, setReviewed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const {
     register,
     handleSubmit,
@@ -62,7 +64,18 @@ export function ContactForm() {
     <form
       className="border border-carbon/18 bg-white/60 p-5 shadow-[12px_12px_0_rgb(11_13_15/.06)] sm:p-8 lg:p-10"
       noValidate
-      onSubmit={handleSubmit(() => setReviewed(true))}
+      onSubmit={handleSubmit(async (values) => {
+        setSubmitting(true);
+        setSubmitError("");
+        try {
+          const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Could not send your inquiry.");
+          setReviewed(true);
+        } catch (error) {
+          setSubmitError(error instanceof Error ? error.message : "Could not send your inquiry.");
+        } finally { setSubmitting(false); }
+      })}
     >
       <div className="mb-8 border-b border-carbon/15 pb-7">
         <p className="section-label text-amber-deep">General Inquiry</p>
@@ -192,19 +205,13 @@ export function ContactForm() {
             className="mt-0.5 size-5 shrink-0 text-amber-deep"
           />
           <p>
-            <strong>Inquiry checked.</strong> No message was sent because a live
-            submission endpoint is not connected yet. Please call or email MRH
-            using the contact details on this page.
+            <strong>Inquiry sent.</strong> The MRH team has received your message.
           </p>
         </div>
       ) : null}
-      <Button className="mt-7 w-full sm:w-auto" showArrow type="submit">
-        Review inquiry
-      </Button>
-      <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-graphite/68">
-        <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-        Preview mode — this form does not transmit data.
-      </p>
+      <Button className="mt-7 w-full sm:w-auto" showArrow type="submit" disabled={submitting}>{submitting ? "Sending…" : "Send inquiry"}</Button>
+
+    {submitError ? <p className="mt-5 text-sm text-[#9d3429]" role="alert">{submitError}</p> : null}
     </form>
   );
 }

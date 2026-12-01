@@ -33,8 +33,8 @@ export default function AdminDashboardPage() {
       try {
         const [meRes, projectsRes, galleryRes] = await Promise.all([
           fetch("/api/admin/me"),
-          fetch("/api/projects?all=true"),
-          fetch("/api/gallery"),
+          fetch("/api/content/project"),
+          fetch("/api/content/gallery"),
         ]);
 
         let userRole = "admin";
@@ -47,7 +47,7 @@ export default function AdminDashboardPage() {
         let pubP = 0;
         if (projectsRes.ok) {
           const pData = await projectsRes.json();
-          const projects = pData.projects || [];
+          const projects = pData.entries || [];
           totalP = projects.length;
           pubP = projects.filter(
             (p: { status: string }) => p.status === "published",
@@ -57,7 +57,7 @@ export default function AdminDashboardPage() {
         let totalG = 0;
         if (galleryRes.ok) {
           const gData = await galleryRes.json();
-          totalG = (gData.items || []).length;
+          totalG = (gData.entries || []).length;
         }
 
         let totalA = 0;
@@ -99,13 +99,13 @@ export default function AdminDashboardPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/admin/projects">
+          <Link href="/admin/content/project">
             <Button variant="primary" size="sm">
               <Plus className="size-3.5" />
               <span>New Project</span>
             </Button>
           </Link>
-          <Link href="/admin/gallery">
+          <Link href="/admin/content/gallery">
             <Button variant="outline" size="sm">
               <Plus className="size-3.5" />
               <span>Add Media</span>
@@ -133,7 +133,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="mt-4 pt-3 border-t border-graphite/10">
             <Link
-              href="/admin/projects"
+              href="/admin/content/project"
               className="text-xs font-semibold text-carbon hover:text-amber inline-flex items-center gap-1"
             >
               <span>Manage projects</span>
@@ -157,7 +157,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="mt-4 pt-3 border-t border-graphite/10">
             <Link
-              href="/admin/gallery"
+              href="/admin/content/gallery"
               className="text-xs font-semibold text-carbon hover:text-amber inline-flex items-center gap-1"
             >
               <span>Manage media</span>

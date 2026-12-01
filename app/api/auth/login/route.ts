@@ -13,6 +13,22 @@ const loginSchema = z.object({
 
 export async function POST(request: NextRequest) {
   try {
+    const missingSettings = [
+      ["MONGODB_URI", process.env.MONGODB_URI],
+      ["JWT_ACCESS_SECRET", process.env.JWT_ACCESS_SECRET],
+      ["JWT_REFRESH_SECRET", process.env.JWT_REFRESH_SECRET],
+    ]
+      .filter(([, value]) => !value)
+      .map(([name]) => name);
+
+    if (missingSettings.length > 0) {
+      console.error("Login configuration error: missing", missingSettings.join(", "));
+      return NextResponse.json(
+        { error: "Login service is not configured. Check the required Vercel environment variables and redeploy." },
+        { status: 503 },
+      );
+    }
+
     const body = await request.json();
     const result = loginSchema.safeParse(body);
 

@@ -1,6 +1,6 @@
 # M/s Md. Rakib Hasan — Public Website
 
-Responsive public corporate website built with Next.js App Router, TypeScript and Tailwind CSS v4.
+Responsive public corporate website and admin CMS built with Next.js App Router, TypeScript and Tailwind CSS v4.
 
 ## Run locally
 
@@ -17,7 +17,9 @@ npm run typecheck
 npm run build
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the confirmed production origin before launch (see `.env.example`).
+Copy `.env.example` to `.env.local` for local development. Set `NEXT_PUBLIC_SITE_URL` to the production origin. Admin login also needs `MONGODB_URI`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET`. File uploads need `BLOB_READ_WRITE_TOKEN`.
+
+For Vercel, configure those values for the deployed environment and redeploy after changing them. The first admin account can be created by setting `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`, then running `npm run seed:admin` against the same MongoDB database. The Atlas network access list must allow connections from Vercel.
 
 ## Public routes
 
@@ -38,10 +40,6 @@ The current repository does not include a company profile PDF, certificate files
 
 Contact details in `data/site-config.ts` came from the earlier project content but are still marked for client confirmation. The Google Map uses the configured Mohakhali address.
 
-## Form integration
+## Admin CMS
 
-Contact and quotation forms provide client-side validation and clearly labelled review-only states. They do not transmit, store, or claim to submit data because no working submission endpoint is configured. Connect a secure endpoint before launch.
-
-## Phase boundary
-
-This implementation covers the public frontend only. Admin Dashboard, authentication, CMS/CRUD screens, new database and backend infrastructure are intentionally excluded.
+Admins can manage projects, products, gallery media, certificates, clients, notices and tenders, blog posts, and contact messages under `/admin`. Content is stored in MongoDB. Image and document uploads use Vercel Blob; notices and tenders accept PDF, PNG, or JPEG files up to 10 MB. Contact form messages are stored with unread/read status. Quotation submissions remain review-only.

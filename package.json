@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "qa:visual": "node scripts/visual-qa.mjs",
     "profile:pdf": "node scripts/generate-company-profile.mjs",
+    "seed:admin": "tsx scripts/seedSuperAdmin.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
