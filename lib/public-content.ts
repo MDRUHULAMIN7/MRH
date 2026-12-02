@@ -135,7 +135,18 @@ export async function listPublishedContent(
 
 async function queryPublishedBySlug(type: PublicContentType, slug: string) {
   await dbConnect();
-  const entry = await ContentEntry.findOne({ type, status: "published", slug }).lean();
+  let entry = await ContentEntry.findOne({ type, status: "published", slug }).lean();
+  // Older entries can have an empty stored slug even though list pages expose
+  // a title-derived slug. Resolve those records the same way as the list query.
+  if (!entry) {
+    const legacyEntries = await ContentEntry.find({ type, status: "published", $or: [{ slug: "" }, { slug: { $exists: false } }] })
+      .sort({ createdAt: -1 })
+      .lean();
+    entry = legacyEntries.find((candidate) => {
+      const title = candidate.title || candidate.companyName || "Untitled";
+      return (slugify(title) || candidate._id.toString()) === slug;
+    }) ?? null;
+  }
   if (!entry) return null;
   const title = entry.title || entry.companyName || "Untitled";
   const createdAt = entry.createdAt?.toISOString?.() ?? "";
@@ -151,7 +162,7 @@ async function queryPublishedBySlug(type: PublicContentType, slug: string) {
     createdAt, updatedAt: entry.updatedAt?.toISOString?.() ?? createdAt,
   } satisfies PublicContentEntry;
 }
-const cachedPublishedBySlug = unstable_cache(queryPublishedBySlug, ["mrh-cms-detail-v2"], { tags: [PUBLIC_CONTENT_CACHE_TAG], revalidate: 300 });
+const cachedPublishedBySlug = unstable_cache(queryPublishedBySlug, ["mrh-cms-detail-v3"], { tags: [PUBLIC_CONTENT_CACHE_TAG], revalidate: 300 });
 export async function getPublishedContentBySlug(type: PublicContentType, slug: string) {
   await connection();
   return cachedPublishedBySlug(type, slug);

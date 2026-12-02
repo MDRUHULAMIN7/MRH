@@ -86,6 +86,7 @@ export const projectShowcases: readonly ProjectShowcase[] = [
 
 export type GalleryItem = {
   readonly id: string;
+  readonly slug?: string;
   readonly type: "photo" | "video";
   readonly category: string;
   readonly title: string;

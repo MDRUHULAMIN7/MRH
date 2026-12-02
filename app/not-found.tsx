@@ -10,7 +10,7 @@ export default function NotFound() {
       />
       <Container className="relative text-center">
         <p className="section-label text-amber">404 / Not Found</p>
-        <h1 className="display-heading mx-auto mt-5 max-w-4xl text-[clamp(3rem,8vw,8rem)] leading-[0.9]">
+        <h1 className="display-heading mx-auto mt-5 max-w-4xl !text-[clamp(1.9rem,4vw,3.6rem)] leading-[1.05]">
           This page is not available.
         </h1>
         <p className="mx-auto mt-7 max-w-xl text-base leading-7 text-steel">
