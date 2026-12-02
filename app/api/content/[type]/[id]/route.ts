@@ -7,7 +7,7 @@ import { z } from "zod";
 import { sanitizeRichText } from "@/lib/sanitizeRichText";
 
 const updateSchema = z.object({
-  title: z.string().max(180).optional(), subtitle: z.string().max(300).optional(), description: z.string().max(100_000).optional(),
+  title: z.string().max(180).optional(), slug: z.string().max(180).optional(), subtitle: z.string().max(300).optional(), description: z.string().max(100_000).optional(),
   features: z.array(z.string().max(300)).max(30).optional(), images: z.array(z.string().url()).max(5).optional(),
   mediaUrl: z.string().max(2048).optional(), productType: z.enum(["equipment", "materials", "safety", "electrical", "other"]).optional(), category: z.string().max(80).optional(),
   subcategory: z.string().max(100).optional(), companyName: z.string().max(180).optional(), author: z.string().max(120).optional(),
@@ -37,6 +37,12 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     if (type === "gallery" && parsed.data.category === "Video" && !/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(parsed.data.mediaUrl ?? "")) return NextResponse.json({ error: "Enter a valid YouTube video URL" }, { status: 400 });
     await dbConnect();
     const updates = { ...parsed.data, ...(parsed.data.description !== undefined ? { description: sanitizeRichText(parsed.data.description) } : {}) };
+    if (updates.slug !== undefined) updates.slug = updates.slug.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);
+    if (contentType !== "contact" && updates.status === "published" && !updates.slug) {
+      const current = await ContentEntry.findOne({ _id: id, type: contentType }).select("title companyName slug").lean();
+      const base = (updates.title || current?.title || current?.companyName || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);
+      if (base) updates.slug = await ContentEntry.exists({ type: contentType, slug: base, _id: { $ne: id } }) ? `${base}-${Date.now().toString(36)}` : base;
+    }
     const entry = await ContentEntry.findOneAndUpdate({ _id: id, type: contentType }, { $set: updates }, { new: true, runValidators: true });
     if (!entry) return NextResponse.json({ error: "Content not found" }, { status: 404 });
     return NextResponse.json({ entry });

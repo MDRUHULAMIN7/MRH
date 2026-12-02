@@ -4,8 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { blogPosts } from "@/data/public-content";
+import type { PublicContentEntry } from "@/lib/public-content";
+import { PublicContentGrid } from "@/components/content/public-content-grid";
 
-export function NewsPreview() {
+export function NewsPreview({ entries = [] }: { entries?: PublicContentEntry[] }) {
+  if (entries.length) return <section className="bg-canvas py-16 md:py-20"><Container><SectionHeading eyebrow="News & Insights" title="Insights from Our Work"/><div className="mt-10"><PublicContentGrid items={entries} kind="blog"/></div></Container></section>;
   if (blogPosts.length === 0) return null;
   return (
     <section className="bg-canvas py-16 md:py-20">

@@ -27,9 +27,9 @@ export const heroSlides = [
     description:
       "M/S Md. Rakib Hasan is a first-class contracting firm serving government and private organizations. We carry out civil and infrastructure works, supply essential goods and equipment, and handle auction-related removal of industrial scrap and obsolete assets.",
     image: {
-      desktop: "/media/construction-site-hero-v2.avif",
-      mobile: "/media/construction-site-hero-mobile-v2.avif",
-      alt: "Site engineers reviewing building plans at an active civil construction project",
+      desktop: "/media/hero-civil-works.avif",
+      mobile: "/media/hero-civil-works.avif",
+      alt: "Concrete frame of a multistory building under construction in Dhaka",
       position: {
         mobile: "60% center",
         tablet: "70% center",
@@ -53,9 +53,9 @@ export const heroSlides = [
     description:
       "We source and deliver garments, village police uniforms, furniture for educational institutions, machinery, computers, and IT equipment according to client specifications.",
     image: {
-      desktop: "/media/procurement-warehouse-hero-v2.avif",
-      mobile: "/media/procurement-warehouse-hero-mobile-v2.avif",
-      alt: "Procurement professionals inspecting construction materials in an organized warehouse",
+      desktop: "/media/hero-steel-construction.avif",
+      mobile: "/media/hero-steel-construction.avif",
+      alt: "Steel structure and construction crew at a building site",
       position: {
         mobile: "52% center",
         tablet: "68% center",
@@ -79,9 +79,9 @@ export const heroSlides = [
     description:
       "We participate in district council and Forest Department timber auctions and handle the removal of old structures, scrap materials, and obsolete assets from industrial and power-sector facilities.",
     image: {
-      desktop: "/media/auction-demo.avif",
-      mobile: "/media/hero-auction-mobile.avif",
-      alt: "Organized industrial equipment prepared for professional asset inspection",
+      desktop: "/media/hero-completed-building.avif",
+      mobile: "/media/hero-completed-building.avif",
+      alt: "Completed brick and glass office building along a tree-lined Dhaka street",
       position: {
         mobile: "64% center",
         tablet: "62% center",

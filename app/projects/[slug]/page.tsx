@@ -6,6 +6,7 @@ import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { projectShowcases } from "@/data/public-content";
+import { getPublishedContentBySlug } from "@/lib/public-content";
 
 type Props = { readonly params: Promise<{ slug: string }> };
 
@@ -15,6 +16,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const managed = await getPublishedContentBySlug("project", slug);
+  if (managed) return { title: managed.title, description: managed.subtitle || managed.description.replace(/<[^>]*>/g, " ").slice(0, 160), alternates: { canonical: `/projects/${slug}` } };
   const project = projectShowcases.find((item) => item.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return {
@@ -26,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDetailsPage({ params }: Props) {
   const { slug } = await params;
+  const managed = await getPublishedContentBySlug("project", slug);
+  if (managed) return <><PageHero breadcrumbSize="large" breadcrumbs={[{ label: "Projects", href: "/projects" }, { label: managed.title }]} eyebrow={managed.category || managed.subcategory || "Project"} image={managed.images[0] || "/media/construction-demo.avif"} imageAlt={managed.title} imageTreatment="light" showDetails={false} showEyebrow={false} spacing="roomy" title={managed.title} titleSize="compact"/><section className="bg-paper py-16 md:py-24"><Container className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]"><div><h2 className="display-heading text-4xl">Project overview</h2><div className="prose mt-7 max-w-none text-graphite/75" dangerouslySetInnerHTML={{ __html: managed.description }}/>{managed.features.length ? <ul className="mt-8 grid gap-3 sm:grid-cols-2">{managed.features.map((feature) => <li className="flex gap-3 border border-carbon/14 bg-white/60 p-4 text-sm font-semibold" key={feature}><CheckCircle2 className="size-5 shrink-0 text-amber-deep"/>{feature}</li>)}</ul> : null}</div>{managed.images[0] ? <div className="relative min-h-72 overflow-hidden"><Image alt={managed.title} className="object-cover" fill sizes="(max-width: 1024px) 100vw, 40vw" src={managed.images[0]}/></div> : null}</Container></section></>;
   const project = projectShowcases.find((item) => item.slug === slug);
   if (!project) notFound();
   return (

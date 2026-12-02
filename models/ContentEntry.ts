@@ -7,6 +7,7 @@ export type ContentType = (typeof contentTypes)[number];
 
 export interface IContentEntry extends Document {
   type: ContentType;
+  slug: string;
   title: string;
   subtitle: string;
   description: string;
@@ -33,6 +34,7 @@ export interface IContentEntry extends Document {
 const ContentEntrySchema = new Schema<IContentEntry>(
   {
     type: { type: String, enum: contentTypes, required: true, index: true },
+    slug: { type: String, trim: true, lowercase: true, default: "", maxlength: 180 },
     title: { type: String, trim: true, default: "" },
     subtitle: { type: String, trim: true, default: "" },
     description: { type: String, default: "" },

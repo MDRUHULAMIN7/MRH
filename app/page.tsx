@@ -11,6 +11,7 @@ import { MeetingContact } from "@/components/sections/meeting-contact";
 import { NewsPreview } from "@/components/sections/news-preview";
 import { ClientLogoSlider } from "@/components/clients/client-logo-slider";
 import { clientLogos } from "@/data/public-content";
+import { listPublishedContent } from "@/lib/public-content";
 
 export const metadata: Metadata = {
   title: "Construction, Supply & Auction Services in Bangladesh",
@@ -19,20 +20,27 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [projects, blogs, gallery, clients] = await Promise.all([
+    listPublishedContent("project", { pageSize: 3 }),
+    listPublishedContent("blog", { pageSize: 3 }),
+    listPublishedContent("gallery", { pageSize: 4 }),
+    listPublishedContent("client", { pageSize: 12 }),
+  ]);
+  const managedLogos = clients.items.flatMap((client) => client.images[0] ? [{ id: client.id, name: client.companyName || client.title, src: client.images[0] }] : []);
   return (
-    <>
+    <div className="home-page">
       <HomeHero />
-      <ClientLogoSlider logos={clientLogos} />
+      <ClientLogoSlider logos={managedLogos.length ? managedLogos : clientLogos} />
       <CompanyIntroduction />
       <ServicesShowcase />
-      <FeaturedProjects />
+      <FeaturedProjects entries={projects.items} />
       <WhyMrh />
       <HowWeWork />
       <CredentialsBand />
-      <NewsPreview />
-      <GalleryPreview />
+      <NewsPreview entries={blogs.items} />
+      <GalleryPreview entries={gallery.items} />
       <MeetingContact />
-    </>
+    </div>
   );
 }

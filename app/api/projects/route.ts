@@ -3,6 +3,7 @@ import { z } from "zod";
 import { dbConnect } from "@/lib/dbConnect";
 import { Project } from "@/models/Project";
 import { getCurrentUser } from "@/lib/auth";
+import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
 
 function slugify(text: string): string {
   return text
@@ -27,21 +28,43 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const showAll = searchParams.get("all") === "true";
+    const pagination = getPageParams(searchParams);
 
     await dbConnect();
 
     let query: Record<string, unknown> = { status: "published" };
+    let canViewAll = false;
 
     if (showAll) {
       const currentUser = await getCurrentUser();
       if (currentUser) {
+        canViewAll = true;
         query = {}; // Admin can see all (drafts and published)
       }
     }
 
-    const projects = await Project.find(query).sort({ order: 1, createdAt: -1 });
+    if (pagination.search) {
+      const searchTerm = escapeSearchTerm(pagination.search);
+      query.$or = [
+        { title: { $regex: searchTerm, $options: "i" } },
+        { slug: { $regex: searchTerm, $options: "i" } },
+      ];
+    }
+    const status = searchParams.get("status");
+    if (canViewAll && (status === "draft" || status === "published")) query.status = status;
+    const allowedSorts = new Set(["title", "status", "order", "createdAt", "updatedAt"]);
+    const sortField = allowedSorts.has(pagination.sortBy) ? pagination.sortBy : "createdAt";
+    const sort = { [sortField]: pagination.direction };
+    const total = await Project.countDocuments(query);
+    const projects = await Project.find(query)
+      .sort(sort)
+      .skip(pagination.skip)
+      .limit(pagination.pageSize);
 
-    return NextResponse.json({ projects }, { status: 200 });
+    return NextResponse.json(
+      { projects, pagination: paginationResult(pagination.page, pagination.pageSize, total) },
+      { status: 200 },
+    );
   } catch (err: unknown) {
     console.error("Fetch projects error:", err);
     return NextResponse.json(

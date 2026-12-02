@@ -3,6 +3,7 @@ import { z } from "zod";
 import { dbConnect } from "@/lib/dbConnect";
 import { User } from "@/models/User";
 import { getCurrentUser, hashPassword } from "@/lib/auth";
+import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
 
 const createUserSchema = z.object({
   name: z.string().min(1, "Name is required").trim(),
@@ -10,7 +11,7 @@ const createUserSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const currentUser = await getCurrentUser();
     if (!currentUser) {
@@ -22,9 +23,25 @@ export async function GET() {
     }
 
     await dbConnect();
-    const admins = await User.find({ role: "admin" })
+    const searchParams = new URL(request.url).searchParams;
+    const pagination = getPageParams(searchParams);
+    const query: Record<string, unknown> = { role: "admin" };
+    if (pagination.search) {
+      const searchTerm = escapeSearchTerm(pagination.search);
+      query.$or = [
+        { name: { $regex: searchTerm, $options: "i" } },
+        { email: { $regex: searchTerm, $options: "i" } },
+      ];
+    }
+    const sortField = ["name", "email", "createdAt"].includes(pagination.sortBy)
+      ? pagination.sortBy
+      : "createdAt";
+    const total = await User.countDocuments(query);
+    const admins = await User.find(query)
       .select("_id name email createdAt")
-      .sort({ createdAt: -1 });
+      .sort({ [sortField]: pagination.direction })
+      .skip(pagination.skip)
+      .limit(pagination.pageSize);
 
     const formattedAdmins = admins.map((admin) => ({
       id: admin._id.toString(),
@@ -33,7 +50,10 @@ export async function GET() {
       createdAt: admin.createdAt,
     }));
 
-    return NextResponse.json({ admins: formattedAdmins }, { status: 200 });
+    return NextResponse.json(
+      { admins: formattedAdmins, pagination: paginationResult(pagination.page, pagination.pageSize, total) },
+      { status: 200 },
+    );
   } catch (err: unknown) {
     console.error("Fetch admins error:", err);
     return NextResponse.json(

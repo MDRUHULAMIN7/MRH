@@ -25,6 +25,11 @@
   box-sizing: border-box;
 }
 
+.dialog-backdrop,
+.dialog-panel {
+  transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -99,6 +104,26 @@ img {
   letter-spacing: -0.03em;
   word-spacing: 0.08em;
   text-wrap: balance;
+}
+
+.home-page h1.display-heading {
+  font-size: clamp(1.9rem, 6.8vw, 3.05rem);
+}
+
+.home-page h2.display-heading {
+  font-size: clamp(1.9rem, 3.8vw, 3.9rem);
+}
+
+@media (min-width: 768px) {
+  .home-page h1.display-heading {
+    font-size: clamp(2.75rem, 4.8vw, 3.9rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page h1.display-heading {
+    font-size: clamp(3rem, 4vw, 4.1rem);
+  }
 }
 
 .blueprint-grid {
@@ -399,7 +424,7 @@ details.faq-item[open]::details-content {
 
 @media (min-width: 1024px) {
   .home-hero-height {
-    height: clamp(40rem, 84vh, 49rem);
+    height: clamp(43rem, 88vh, 54rem);
     min-height: 0;
   }
 
@@ -409,25 +434,31 @@ details.faq-item[open]::details-content {
 
   @supports (height: 100svh) {
     .home-hero-height {
-      height: clamp(40rem, 84svh, 49rem);
+      height: clamp(43rem, 88svh, 54rem);
     }
   }
 }
 
 @media (min-width: 1440px) {
   .home-hero-height {
-    height: min(82vh, 48rem);
-    min-height: 38rem;
+    height: min(86vh, 54rem);
+    min-height: 43rem;
   }
 
   @supports (height: 100svh) {
     .home-hero-height {
-      height: min(82svh, 48rem);
+      height: min(86svh, 54rem);
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dialog-overlay,
+  .dialog-backdrop,
+  .dialog-panel {
+    transition-duration: 0.01ms;
+  }
+
   html {
     scroll-behavior: auto;
   }

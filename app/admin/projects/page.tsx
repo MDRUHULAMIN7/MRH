@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Plus,
@@ -32,6 +32,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TableControls } from "@/components/admin/table-controls";
+
+type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 
 interface ProjectItem {
   _id: string;
@@ -50,6 +53,13 @@ export default function AdminProjectsPage() {
   const [projects, setProjects] = useState<ProjectItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [sortBy, setSortBy] = useState("createdAt");
+  const [direction, setDirection] = useState<"asc" | "desc">("desc");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Dialog Form state (Create or Edit)
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -71,50 +81,29 @@ export default function AdminProjectsPage() {
   const [deleteTarget, setDeleteTarget] = useState<ProjectItem | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
-  async function refreshProjects() {
+  const loadProjects = useCallback(async (requestedPage = page) => {
     setLoading(true);
+    setError("");
+    const params = new URLSearchParams({ all: "true", page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
+    if (statusFilter) params.set("status", statusFilter);
     try {
-      const res = await fetch("/api/projects?all=true");
-      const data = await res.json();
-      if (res.ok) {
-        setProjects(data.projects || []);
-      }
-    } catch {
-      // Refresh error ignored
+      const response = await fetch(`/api/projects?${params}`, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Failed to load projects.");
+      setProjects(data.projects || []);
+      setPagination(data.pagination);
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Could not load projects. Check your connection and retry.");
+      setProjects([]);
     } finally {
       setLoading(false);
     }
-  }
+  }, [direction, page, pageSize, search, sortBy, statusFilter]);
 
   useEffect(() => {
-    let ignore = false;
-    async function fetchProjects() {
-      try {
-        const res = await fetch("/api/projects?all=true");
-        const data = await res.json();
-        if (!ignore) {
-          if (!res.ok) {
-            setError(data.error || "Failed to load projects");
-          } else {
-            setProjects(data.projects || []);
-          }
-        }
-      } catch {
-        if (!ignore) {
-          setError("An unexpected error occurred while loading projects");
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchProjects();
-    return () => {
-      ignore = true;
-    };
-  }, []);
+    const timeout = window.setTimeout(() => void loadProjects(), 220);
+    return () => window.clearTimeout(timeout);
+  }, [loadProjects]);
 
   function handleOpenCreate() {
     setEditingId(null);
@@ -143,21 +132,27 @@ export default function AdminProjectsPage() {
   }
 
   async function handleFileUpload(file: File): Promise<string | null> {
-    const formData = new FormData();
-    formData.append("file", file);
-
-    const res = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = await res.json();
-    if (!res.ok) {
-      alert(data.error || "Image upload failed");
+    if (!file.type.startsWith("image/")) {
+      setFormError("Choose an image file to upload.");
       return null;
     }
+    if (file.size > 10 * 1024 * 1024) {
+      setFormError("Image must be 10 MB or smaller.");
+      return null;
+    }
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("folder", "projects");
 
-    return data.url;
+    try {
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Image upload failed.");
+      return data.url;
+    } catch (uploadError) {
+      setFormError(uploadError instanceof Error ? uploadError.message : "Could not upload image. Try again.");
+      return null;
+    }
   }
 
   async function handleCoverFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -224,7 +219,9 @@ export default function AdminProjectsPage() {
       }
 
       setIsFormOpen(false);
-      await refreshProjects();
+      const nextPage = editingId ? page : 1;
+      setPage(nextPage);
+      await loadProjects(nextPage);
     } catch {
       setFormError("An unexpected error occurred while saving project");
     } finally {
@@ -243,15 +240,15 @@ export default function AdminProjectsPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        alert(data.error || "Failed to delete project");
-        setDeleteLoading(false);
-        return;
+        throw new Error(data.error || "Failed to delete project.");
       }
 
-      setProjects((prev) => prev.filter((p) => p._id !== deleteTarget._id));
       setDeleteTarget(null);
-    } catch {
-      alert("An unexpected error occurred");
+      const nextPage = projects.length === 1 && page > 1 ? page - 1 : page;
+      setPage(nextPage);
+      await loadProjects(nextPage);
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : "Could not delete project. Try again.");
     } finally {
       setDeleteLoading(false);
     }
@@ -276,23 +273,25 @@ export default function AdminProjectsPage() {
       </div>
 
       {error && (
-        <div className="p-3 bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+        <div role="alert" className="flex flex-col gap-3 border border-red-200 bg-red-50 p-3 text-xs text-red-700 sm:flex-row sm:items-center sm:justify-between">
           <AlertCircle className="size-4" />
           <span>{error}</span>
+          <Button variant="outline" size="sm" onClick={() => void loadProjects()}>Retry</Button>
         </div>
       )}
 
+      {!loading && !error && <TableControls search={search} onSearch={(value) => { setSearch(value); setPage(1); }} sortBy={sortBy} onSortBy={(value) => { setSortBy(value); setPage(1); }} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "title", label: "Title" }, { value: "status", label: "Status" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={(value) => { setDirection(value); setPage(1); }} filter={statusFilter} onFilter={(value) => { setStatusFilter(value); setPage(1); }} filterOptions={[{ value: "", label: "All statuses" }, { value: "published", label: "Published" }, { value: "draft", label: "Draft" }]} page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={(value) => { setPageSize(value); setPage(1); }} />}
+
       {/* Projects Table */}
       {loading ? (
-        <div className="py-16 text-center text-xs uppercase tracking-widest text-carbon/50">
-          Loading projects...
+        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-paper text-sm text-carbon/65">
+          <Loader2 className="size-5 animate-spin text-amber-deep" /> Loading projects…
         </div>
-      ) : projects.length === 0 ? (
-        <div className="border border-graphite/15 bg-paper p-12 text-center">
-          <p className="text-sm font-semibold text-carbon">No projects added yet</p>
+      ) : error ? null : projects.length === 0 ? (
+        <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
+          <p className="text-sm font-semibold text-carbon">{search || statusFilter ? "No matching projects" : "No projects added yet"}</p>
           <p className="text-xs text-carbon/60 mt-1">
-            Click &quot;Add Project&quot; above to publish your first infrastructure or
-            construction project.
+            {search || statusFilter ? "Adjust your search or filters and try again." : "Add a project to publish your first infrastructure or construction work."}
           </p>
         </div>
       ) : (
@@ -477,21 +476,14 @@ export default function AdminProjectsPage() {
                   </div>
                 ) : null}
                 <div className="flex-1 w-full">
-                  <Input
-                    type="text"
-                    placeholder="Image URL or upload a file"
-                    value={coverImage}
-                    onChange={(e) => setCoverImage(e.target.value)}
-                    className="mb-2"
-                  />
                   <div className="flex items-center gap-2">
-                    <label className="cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-1.5 text-xs font-semibold bg-paper hover:border-amber text-carbon">
-                      <Upload className="size-3.5" />
-                      <span>{uploadingCover ? "Uploading..." : "Upload Cover Image"}</span>
+                    <label className="min-h-10 cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-2 text-xs font-semibold bg-paper text-carbon transition-colors hover:border-amber">
+                      {uploadingCover ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+                      <span>{uploadingCover ? "Uploading..." : coverImage ? "Replace Cover Image" : "Upload Cover Image"}</span>
                       <input
                         type="file"
-                        accept="image/*"
-                        onChange={handleCoverFileChange}
+                        accept="image/png,image/jpeg,image/webp,image/avif"
+                        onChange={(event) => { void handleCoverFileChange(event); event.currentTarget.value = ""; }}
                         disabled={uploadingCover || formLoading}
                         className="hidden"
                       />
@@ -522,8 +514,8 @@ export default function AdminProjectsPage() {
                   <input
                     type="file"
                     multiple
-                    accept="image/*"
-                    onChange={handleExtraFileChange}
+                    accept="image/png,image/jpeg,image/webp,image/avif"
+                    onChange={(event) => { void handleExtraFileChange(event); event.currentTarget.value = ""; }}
                     disabled={uploadingExtra || formLoading}
                     className="hidden"
                   />

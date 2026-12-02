@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { galleryItems } from "@/data/public-content";
+import type { PublicContentEntry } from "@/lib/public-content";
 
-export function GalleryPreview() {
+export function GalleryPreview({ entries = [] }: { entries?: PublicContentEntry[] }) {
+  if (entries.length) return <section className="bg-paper py-16 md:py-20 lg:py-24"><Container><div><p className="section-label mb-5 text-amber-deep">Our Work in Focus</p><h2 className="display-heading max-w-4xl text-[clamp(2rem,4vw,3.5rem)] leading-tight text-carbon">Construction Sites, Supply Operations &amp; Asset Removal</h2></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{entries.map((entry) => entry.images[0] ? <Link className="group relative aspect-[4/3] overflow-hidden bg-graphite" href="/gallery" key={entry.id}><Image alt={entry.title} className="object-cover transition duration-500 group-hover:scale-105" fill sizes="25vw" src={entry.images[0]}/><span className="absolute inset-x-4 bottom-4 font-heading text-lg font-bold text-white">{entry.title}</span></Link> : null)}</div></Container></section>;
   const items = galleryItems.slice(0, 4);
   if (items.length === 0) return null;
   return (

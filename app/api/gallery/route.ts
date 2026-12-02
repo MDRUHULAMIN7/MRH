@@ -3,6 +3,7 @@ import { z } from "zod";
 import { dbConnect } from "@/lib/dbConnect";
 import { Gallery } from "@/models/Gallery";
 import { getCurrentUser } from "@/lib/auth";
+import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
 
 const createGallerySchema = z.object({
   imageUrl: z.string().min(1, "Image URL is required").trim(),
@@ -11,11 +12,33 @@ const createGallerySchema = z.object({
   order: z.coerce.number().optional().default(0),
 });
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const searchParams = new URL(request.url).searchParams;
+    const pagination = getPageParams(searchParams);
+    const query: Record<string, unknown> = {};
+    const category = searchParams.get("category");
+    if (category) query.category = category;
+    if (pagination.search) {
+      const searchTerm = escapeSearchTerm(pagination.search);
+      query.$or = [
+        { caption: { $regex: searchTerm, $options: "i" } },
+        { category: { $regex: searchTerm, $options: "i" } },
+      ];
+    }
+    const allowedSorts = new Set(["caption", "category", "order", "createdAt", "updatedAt"]);
+    const sortField = allowedSorts.has(pagination.sortBy) ? pagination.sortBy : "createdAt";
     await dbConnect();
-    const items = await Gallery.find().sort({ order: 1, createdAt: -1 });
-    return NextResponse.json({ items }, { status: 200 });
+    const total = await Gallery.countDocuments(query);
+    const categories = await Gallery.distinct("category");
+    const items = await Gallery.find(query)
+      .sort({ [sortField]: pagination.direction })
+      .skip(pagination.skip)
+      .limit(pagination.pageSize);
+    return NextResponse.json(
+      { items, categories, pagination: paginationResult(pagination.page, pagination.pageSize, total) },
+      { status: 200 },
+    );
   } catch (err: unknown) {
     console.error("Fetch gallery items error:", err);
     return NextResponse.json(

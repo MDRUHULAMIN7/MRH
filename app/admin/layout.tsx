@@ -40,6 +40,8 @@ export default function AdminLayout({
 
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(!isLoginPage);
+  const [authError, setAuthError] = useState("");
+  const [authAttempt, setAuthAttempt] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -47,6 +49,8 @@ export default function AdminLayout({
 
     let ignore = false;
     async function fetchMe() {
+      setLoading(true);
+      setAuthError("");
       try {
         const res = await fetch("/api/admin/me");
         if (!ignore && res.ok) {
@@ -54,9 +58,11 @@ export default function AdminLayout({
           setUser(data.user);
         } else if (!ignore && res.status === 401) {
           router.push("/admin/login");
+        } else if (!ignore) {
+          throw new Error("Could not verify your admin session.");
         }
       } catch {
-        // Fetch failed
+        if (!ignore) setAuthError("Could not connect to the admin service. Check your connection and retry.");
       } finally {
         if (!ignore) {
           setLoading(false);
@@ -68,7 +74,7 @@ export default function AdminLayout({
     return () => {
       ignore = true;
     };
-  }, [isLoginPage, router, pathname]);
+  }, [authAttempt, isLoginPage, router, pathname]);
 
   async function handleLogout() {
     try {
@@ -146,7 +152,7 @@ export default function AdminLayout({
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-carbon text-paper flex flex-col transition-transform duration-200 md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-[min(18rem,86vw)] flex-col overflow-y-auto bg-carbon text-paper transition-transform duration-300 ease-out md:static md:h-auto md:w-64 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -198,23 +204,23 @@ export default function AdminLayout({
       {/* Backdrop for mobile */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 md:hidden"
+          className="fixed inset-0 z-30 bg-black/60 transition-opacity duration-300 md:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
-        <header className="h-16 border-b border-graphite/15 bg-paper px-6 flex items-center justify-between">
+        <header className="flex min-h-16 items-center justify-between gap-3 border-b border-graphite/15 bg-paper px-3 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <span className="text-xs font-bold uppercase tracking-widest text-carbon/50">
               Admin Portal
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             {user ? (
               <div className="flex items-center gap-3">
                 <div className="text-right hidden sm:block">
@@ -250,10 +256,16 @@ export default function AdminLayout({
         </header>
 
         {/* Content Body */}
-        <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">
+          <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 md:p-8">
           {loading ? (
-            <div className="py-20 text-center text-xs text-carbon/50 uppercase tracking-widest">
-              Loading admin dashboard...
+            <div aria-live="polite" className="flex min-h-56 items-center justify-center gap-3 text-sm text-carbon/60">
+              <span className="size-5 animate-spin rounded-full border-2 border-amber-deep/25 border-t-amber-deep" aria-hidden="true" />
+              Loading admin dashboard…
+            </div>
+          ) : authError ? (
+            <div role="alert" className="mx-auto flex max-w-lg flex-col items-center gap-4 border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">
+              <span>{authError}</span>
+              <Button variant="outline" size="sm" onClick={() => setAuthAttempt((attempt) => attempt + 1)}>Retry</Button>
             </div>
           ) : (
             children

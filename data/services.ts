@@ -1,11 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Building2,
+  Blocks,
+  Boxes,
   ClipboardCheck,
-  Gavel,
-  HardHat,
-  PackageCheck,
-  Route,
+  Landmark,
+  Network,
+  Recycle,
 } from "lucide-react";
 
 export type Service = {
@@ -48,7 +48,7 @@ export const services: readonly Service[] = [
     sectors: ["Government", "Institutional", "Private Sector"],
     image: "/media/construction-demo.avif",
     imageAlt: "Engineers coordinating work at a concrete construction site",
-    Icon: Building2,
+    Icon: Blocks,
   },
   {
     id: "infrastructure",
@@ -74,7 +74,7 @@ export const services: readonly Service[] = [
     sectors: ["District Councils", "Government", "Local Infrastructure"],
     image: "/media/infrastructure-demo.avif",
     imageAlt: "Bridge and approach road crossing a river landscape",
-    Icon: Route,
+    Icon: Network,
   },
   {
     id: "supply-procurement",
@@ -100,7 +100,7 @@ export const services: readonly Service[] = [
     sectors: ["Government", "Educational Institutions", "Private Organizations"],
     image: "/media/procurement-demo.avif",
     imageAlt: "Procurement professionals inspecting materials in a warehouse",
-    Icon: PackageCheck,
+    Icon: Boxes,
   },
   {
     id: "auctioneering",
@@ -127,7 +127,7 @@ export const services: readonly Service[] = [
     image: "/media/auction-demo.avif",
     imageAlt:
       "Organized industrial assets prepared for inspection and disposal",
-    Icon: Gavel,
+    Icon: Landmark,
   },
   {
     id: "industrial-scrap-removal",
@@ -153,7 +153,7 @@ export const services: readonly Service[] = [
     sectors: ["Ministry of Industries", "Power Sector", "Industrial"],
     image: "/media/construction-demo.avif",
     imageAlt: "Coordinated field team reviewing a delivery and clearance plan",
-    Icon: HardHat,
+    Icon: Recycle,
   },
   {
     id: "tender-project-coordination",

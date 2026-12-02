@@ -4,9 +4,11 @@ import { dbConnect } from "@/lib/dbConnect";
 import { getCurrentUser } from "@/lib/auth";
 import { ContentEntry, contentTypes, type ContentType } from "@/models/ContentEntry";
 import { sanitizeRichText } from "@/lib/sanitizeRichText";
+import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
 
 const entrySchema = z.object({
   title: z.string().max(180).optional().default(""),
+  slug: z.string().max(180).optional().default(""),
   subtitle: z.string().max(300).optional().default(""),
   description: z.string().max(100_000).optional().default(""),
   features: z.array(z.string().max(300)).max(30).optional().default([]),
@@ -31,15 +33,42 @@ async function authorized() {
   return Boolean(await getCurrentUser());
 }
 
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ type: string }> }) {
+function toSlug(value: string) {
+  return value.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);
+}
+
+export async function GET(request: NextRequest, { params }: { params: Promise<{ type: string }> }) {
   if (!(await authorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { type } = await params;
   if (!contentTypes.includes(type as ContentType)) return NextResponse.json({ error: "Unknown content section" }, { status: 404 });
   const contentType = type as ContentType;
   try {
+    const searchParams = new URL(request.url).searchParams;
+    const pagination = getPageParams(searchParams);
+    const query: Record<string, unknown> = { type: contentType };
+    if (pagination.search) {
+      const searchTerm = escapeSearchTerm(pagination.search);
+      query.$or = [
+        { title: { $regex: searchTerm, $options: "i" } },
+        { companyName: { $regex: searchTerm, $options: "i" } },
+        { subject: { $regex: searchTerm, $options: "i" } },
+        { name: { $regex: searchTerm, $options: "i" } },
+        { email: { $regex: searchTerm, $options: "i" } },
+      ];
+    }
+    const status = searchParams.get("status");
+    if (type === "contact" && (status === "read" || status === "unread")) query.readStatus = status;
+    if (type !== "contact" && (status === "draft" || status === "published")) query.status = status;
+    const allowedSorts = new Set(["title", "companyName", "status", "createdAt", "updatedAt"]);
+    const sortField = allowedSorts.has(pagination.sortBy) ? pagination.sortBy : "createdAt";
     await dbConnect();
-    const entries = await ContentEntry.find({ type: contentType }).sort({ createdAt: -1 }).lean();
-    return NextResponse.json({ entries });
+    const total = await ContentEntry.countDocuments(query);
+    const entries = await ContentEntry.find(query)
+      .sort({ [sortField]: pagination.direction })
+      .skip(pagination.skip)
+      .limit(pagination.pageSize)
+      .lean();
+    return NextResponse.json({ entries, pagination: paginationResult(pagination.page, pagination.pageSize, total) });
   } catch (error) {
     console.error("Content list error:", error);
     return NextResponse.json({ error: "Failed to load content" }, { status: 500 });
@@ -69,6 +98,13 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       if (data.images.length > 5) return NextResponse.json({ error: "Use up to 5 images" }, { status: 400 });
     }
     await dbConnect();
+    if (contentType !== "contact") {
+      const slugBase = toSlug(data.slug || data.title || data.companyName);
+      data.slug = slugBase;
+      if (slugBase && await ContentEntry.exists({ type: contentType, slug: slugBase })) {
+        data.slug = `${slugBase}-${Date.now().toString(36)}`;
+      }
+    }
     const entry = await ContentEntry.create({ ...data, type: contentType });
     return NextResponse.json({ entry }, { status: 201 });
   } catch (error) {

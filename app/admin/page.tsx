@@ -8,6 +8,7 @@ import {
   Users,
   ArrowUpRight,
   Plus,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -27,15 +28,21 @@ export default function AdminDashboardPage() {
     adminsCount: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     async function loadStats() {
+      setLoading(true);
+      setLoadError("");
       try {
-        const [meRes, projectsRes, galleryRes] = await Promise.all([
+        const [meRes, projectsRes, publishedProjectsRes, galleryRes] = await Promise.all([
           fetch("/api/admin/me"),
-          fetch("/api/content/project"),
-          fetch("/api/content/gallery"),
+          fetch("/api/content/project?page=1&pageSize=1"),
+          fetch("/api/content/project?status=published&page=1&pageSize=1"),
+          fetch("/api/content/gallery?page=1&pageSize=1"),
         ]);
+        if (!meRes.ok || !projectsRes.ok || !publishedProjectsRes.ok || !galleryRes.ok) throw new Error("Could not load dashboard data.");
 
         let userRole = "admin";
         if (meRes.ok) {
@@ -45,28 +52,21 @@ export default function AdminDashboardPage() {
 
         let totalP = 0;
         let pubP = 0;
-        if (projectsRes.ok) {
-          const pData = await projectsRes.json();
-          const projects = pData.entries || [];
-          totalP = projects.length;
-          pubP = projects.filter(
-            (p: { status: string }) => p.status === "published",
-          ).length;
-        }
+        const projectsData = await projectsRes.json();
+        totalP = projectsData.pagination?.total ?? 0;
+        const publishedData = await publishedProjectsRes.json();
+        pubP = publishedData.pagination?.total ?? 0;
 
         let totalG = 0;
-        if (galleryRes.ok) {
-          const gData = await galleryRes.json();
-          totalG = (gData.entries || []).length;
-        }
+        const galleryData = await galleryRes.json();
+        totalG = galleryData.pagination?.total ?? 0;
 
         let totalA = 0;
         if (userRole === "super_admin") {
           const adminsRes = await fetch("/api/admin/users");
-          if (adminsRes.ok) {
-            const aData = await adminsRes.json();
-            totalA = (aData.admins || []).length;
-          }
+          if (!adminsRes.ok) throw new Error("Could not load administrator count.");
+          const aData = await adminsRes.json();
+          totalA = aData.pagination?.total ?? 0;
         }
 
         setStats({
@@ -77,14 +77,14 @@ export default function AdminDashboardPage() {
           userRole,
         });
       } catch (err) {
-        console.error("Dashboard stats error:", err);
+        setLoadError(err instanceof Error ? err.message : "Could not load dashboard data. Try again.");
       } finally {
         setLoading(false);
       }
     }
 
     loadStats();
-  }, []);
+  }, [loadAttempt]);
 
   return (
     <div className="space-y-8">
@@ -114,6 +114,8 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
+      {loadError && <div role="alert" className="flex flex-col gap-3 border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between"><span>{loadError}</span><Button variant="outline" size="sm" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Retry</Button></div>}
+
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div className="border border-graphite/15 bg-paper p-6">
@@ -125,7 +127,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-carbon font-heading">
-              {loading ? "-" : stats.totalProjects}
+              {loading ? <Loader2 className="size-6 animate-spin text-amber-deep" /> : stats.totalProjects}
             </span>
             <span className="text-xs text-carbon/60">
               ({stats.publishedProjects} published)
@@ -151,7 +153,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="mt-4">
             <span className="text-3xl font-bold text-carbon font-heading">
-              {loading ? "-" : stats.galleryCount}
+              {loading ? <Loader2 className="size-6 animate-spin text-amber-deep" /> : stats.galleryCount}
             </span>
             <span className="text-xs text-carbon/60 ml-2">assets uploaded</span>
           </div>
@@ -176,7 +178,7 @@ export default function AdminDashboardPage() {
             </div>
             <div className="mt-4">
               <span className="text-3xl font-bold text-carbon font-heading">
-                {loading ? "-" : stats.adminsCount}
+                {loading ? <Loader2 className="size-6 animate-spin text-amber-deep" /> : stats.adminsCount}
               </span>
               <span className="text-xs text-carbon/60 ml-2">
                 active administrator accounts
@@ -207,7 +209,7 @@ export default function AdminDashboardPage() {
             them live on the public site.
           </li>
           <li>
-            Uploaded images are stored securely on Vercel Blob and optimized for
+            Uploaded images are stored securely on Cloudinary and optimized for
             low-latency public access.
           </li>
           <li>

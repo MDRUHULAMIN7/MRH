@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Plus,
@@ -24,6 +24,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TableControls } from "@/components/admin/table-controls";
+
+type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 
 interface GalleryItem {
   _id: string;
@@ -38,6 +41,14 @@ export default function AdminGalleryPage() {
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [categories, setCategories] = useState<string[]>([]);
+  const [sortBy, setSortBy] = useState("createdAt");
+  const [direction, setDirection] = useState<"asc" | "desc">("desc");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Dialog state
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -55,50 +66,30 @@ export default function AdminGalleryPage() {
   const [deleteTarget, setDeleteTarget] = useState<GalleryItem | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
-  async function refreshGallery() {
+  const loadGallery = useCallback(async (requestedPage = page) => {
     setLoading(true);
+    setError("");
+    const params = new URLSearchParams({ page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
+    if (categoryFilter) params.set("category", categoryFilter);
     try {
-      const res = await fetch("/api/gallery");
-      const data = await res.json();
-      if (res.ok) {
-        setItems(data.items || []);
-      }
-    } catch {
-      // Refresh error ignored
+      const response = await fetch(`/api/gallery?${params}`, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Failed to load gallery items.");
+      setItems(data.items || []);
+      setCategories(data.categories || []);
+      setPagination(data.pagination);
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Could not load gallery. Check your connection and retry.");
+      setItems([]);
     } finally {
       setLoading(false);
     }
-  }
+  }, [categoryFilter, direction, page, pageSize, search, sortBy]);
 
   useEffect(() => {
-    let ignore = false;
-    async function fetchGallery() {
-      try {
-        const res = await fetch("/api/gallery");
-        const data = await res.json();
-        if (!ignore) {
-          if (!res.ok) {
-            setError(data.error || "Failed to load gallery items");
-          } else {
-            setItems(data.items || []);
-          }
-        }
-      } catch {
-        if (!ignore) {
-          setError("An unexpected error occurred while loading gallery");
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchGallery();
-    return () => {
-      ignore = true;
-    };
-  }, []);
+    const timeout = window.setTimeout(() => void loadGallery(), 220);
+    return () => window.clearTimeout(timeout);
+  }, [loadGallery]);
 
   function handleOpenAdd() {
     setEditingItem(null);
@@ -128,8 +119,11 @@ export default function AdminGalleryPage() {
     setFormError("");
 
     try {
+      if (!file.type.startsWith("image/")) throw new Error("Choose an image file to upload.");
+      if (file.size > 10 * 1024 * 1024) throw new Error("Image must be 10 MB or smaller.");
       const formData = new FormData();
       formData.append("file", file);
+      formData.append("folder", "gallery");
 
       const res = await fetch("/api/upload", {
         method: "POST",
@@ -143,8 +137,8 @@ export default function AdminGalleryPage() {
       }
 
       setImageUrl(data.url);
-    } catch {
-      setFormError("An error occurred while uploading file");
+    } catch (uploadError) {
+      setFormError(uploadError instanceof Error ? uploadError.message : "Could not upload this image. Try again.");
     } finally {
       setUploading(false);
     }
@@ -186,7 +180,9 @@ export default function AdminGalleryPage() {
       }
 
       setIsDialogOpen(false);
-      await refreshGallery();
+      const nextPage = editingItem ? page : 1;
+      setPage(nextPage);
+      await loadGallery(nextPage);
     } catch {
       setFormError("An unexpected error occurred while saving item");
     } finally {
@@ -205,15 +201,15 @@ export default function AdminGalleryPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        alert(data.error || "Failed to delete gallery item");
-        setDeleteLoading(false);
-        return;
+        throw new Error(data.error || "Failed to delete gallery item.");
       }
 
-      setItems((prev) => prev.filter((i) => i._id !== deleteTarget._id));
       setDeleteTarget(null);
-    } catch {
-      alert("An unexpected error occurred");
+      const nextPage = items.length === 1 && page > 1 ? page - 1 : page;
+      setPage(nextPage);
+      await loadGallery(nextPage);
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : "Could not delete gallery item. Try again.");
     } finally {
       setDeleteLoading(false);
     }
@@ -238,23 +234,26 @@ export default function AdminGalleryPage() {
       </div>
 
       {error && (
-        <div className="p-3 bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+        <div role="alert" className="flex flex-col gap-3 border border-red-200 bg-red-50 p-3 text-xs text-red-700 sm:flex-row sm:items-center sm:justify-between">
           <AlertCircle className="size-4" />
           <span>{error}</span>
+          <Button variant="outline" size="sm" onClick={() => void loadGallery()}>Retry</Button>
         </div>
       )}
 
+      {!loading && !error && <TableControls search={search} onSearch={(value) => { setSearch(value); setPage(1); }} sortBy={sortBy} onSortBy={(value) => { setSortBy(value); setPage(1); }} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "caption", label: "Caption" }, { value: "category", label: "Category" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={(value) => { setDirection(value); setPage(1); }} filter={categoryFilter} onFilter={(value) => { setCategoryFilter(value); setPage(1); }} filterOptions={[{ value: "", label: "All categories" }, ...categories.filter(Boolean).map((value) => ({ value, label: value }))]} page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={(value) => { setPageSize(value); setPage(1); }} />}
+
       {/* Media Grid */}
       {loading ? (
-        <div className="py-16 text-center text-xs uppercase tracking-widest text-carbon/50">
-          Loading gallery items...
+        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-paper text-sm text-carbon/65">
+          <Loader2 className="size-5 animate-spin text-amber-deep" /> Loading gallery…
         </div>
-      ) : items.length === 0 ? (
-        <div className="border border-graphite/15 bg-paper p-12 text-center">
+      ) : error ? null : items.length === 0 ? (
+        <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
           <ImageIcon className="size-8 text-carbon/30 mx-auto mb-2" />
-          <p className="text-sm font-semibold text-carbon">No gallery assets yet</p>
+          <p className="text-sm font-semibold text-carbon">{search ? "No matching gallery assets" : "No gallery assets yet"}</p>
           <p className="text-xs text-carbon/60 mt-1">
-            Click &quot;Add Image&quot; to upload photography or project field media.
+            {search ? "Adjust your search and try again." : "Add images to upload field photography to Cloudinary."}
           </p>
         </div>
       ) : (
@@ -323,7 +322,7 @@ export default function AdminGalleryPage() {
               {editingItem ? "Edit Gallery Item" : "Add Image to Gallery"}
             </DialogTitle>
             <DialogDescription>
-              Upload media to Vercel Blob and set display categorizations.
+              Upload media to Cloudinary and set display categorizations.
             </DialogDescription>
           </DialogHeader>
 
@@ -351,20 +350,14 @@ export default function AdminGalleryPage() {
               ) : null}
 
               <div className="space-y-2">
-                <Input
-                  type="text"
-                  placeholder="https://... or upload from disk"
-                  value={imageUrl}
-                  onChange={(e) => setImageUrl(e.target.value)}
-                  disabled={formLoading}
-                />
+                <p className="text-xs text-carbon/55">{imageUrl ? "Image is stored in Cloudinary. Upload another file to replace it." : "Choose an image file to upload it to Cloudinary."}</p>
                 <label className="cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-2 text-xs font-semibold bg-paper hover:border-amber text-carbon">
                   <Upload className="size-3.5" />
                   <span>{uploading ? "Uploading..." : "Upload Image File"}</span>
                   <input
                     type="file"
                     accept="image/*"
-                    onChange={handleFileSelect}
+                    onChange={(event) => { void handleFileSelect(event); event.currentTarget.value = ""; }}
                     disabled={uploading || formLoading}
                     className="hidden"
                   />

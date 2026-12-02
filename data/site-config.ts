@@ -44,6 +44,8 @@ export const siteConfig = {
     { label: "News & Events", href: "/news-events" },
     { label: "CSR & Achievements", href: "/csr-achievements" },
     { label: "Blog", href: "/blog" },
+    { label: "Products", href: "/products" },
+    { label: "Notices & Tenders", href: "/notices" },
     { label: "Request a Quotation", href: "/quotation" },
   ] satisfies readonly NavigationItem[],
   contact: {

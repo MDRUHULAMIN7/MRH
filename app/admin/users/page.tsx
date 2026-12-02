@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserPlus, Trash2, AlertCircle, Loader2 } from "lucide-react";
 import {
@@ -23,6 +23,9 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TableControls } from "@/components/admin/table-controls";
+
+type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 
 interface AdminUser {
   id: string;
@@ -36,6 +39,12 @@ export default function AdminUsersPage() {
   const [admins, setAdmins] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("createdAt");
+  const [direction, setDirection] = useState<"asc" | "desc">("desc");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Add Admin Dialog state
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -48,6 +57,29 @@ export default function AdminUsersPage() {
   // Delete Admin Dialog state
   const [deleteTarget, setDeleteTarget] = useState<AdminUser | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
+
+  const loadAdmins = useCallback(async (requestedPage = page) => {
+    setLoading(true);
+    setError("");
+    const params = new URLSearchParams({ page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
+    try {
+      const response = await fetch(`/api/admin/users?${params}`, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load administrators.");
+      setAdmins(data.admins || []);
+      setPagination(data.pagination);
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Could not load administrators. Try again.");
+      setAdmins([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [direction, page, pageSize, search, sortBy]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => void loadAdmins(), 220);
+    return () => window.clearTimeout(timeout);
+  }, [loadAdmins]);
 
   useEffect(() => {
     let ignore = false;
@@ -64,23 +96,9 @@ export default function AdminUsersPage() {
           return;
         }
 
-        const res = await fetch("/api/admin/users");
-        const data = await res.json();
-
-        if (!ignore) {
-          if (!res.ok) {
-            setError(data.error || "Failed to load administrators");
-          } else {
-            setAdmins(data.admins || []);
-          }
-        }
       } catch {
         if (!ignore) {
-          setError("An unexpected error occurred while loading admins");
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false);
+          setError("Could not verify admin access. Try again.");
         }
       }
     }
@@ -115,11 +133,12 @@ export default function AdminUsersPage() {
         return;
       }
 
-      setAdmins((prev) => [data.user, ...prev]);
       setIsAddOpen(false);
       setNewName("");
       setNewEmail("");
       setNewPassword("");
+      setPage(1);
+      await loadAdmins(1);
     } catch {
       setAddError("An error occurred. Please try again.");
     } finally {
@@ -139,15 +158,15 @@ export default function AdminUsersPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data.error || "Failed to delete administrator");
-        setDeleteLoading(false);
-        return;
+        throw new Error(data.error || "Failed to delete administrator.");
       }
 
-      setAdmins((prev) => prev.filter((a) => a.id !== deleteTarget.id));
+      const nextPage = admins.length === 1 && page > 1 ? page - 1 : page;
+      setPage(nextPage);
+      await loadAdmins(nextPage);
       setDeleteTarget(null);
-    } catch {
-      alert("An unexpected error occurred while deleting administrator");
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : "Could not delete administrator. Try again.");
     } finally {
       setDeleteLoading(false);
     }
@@ -179,25 +198,27 @@ export default function AdminUsersPage() {
       </div>
 
       {error && (
-        <div className="p-3 bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+        <div role="alert" className="flex flex-col gap-3 border border-red-200 bg-red-50 p-3 text-xs text-red-700 sm:flex-row sm:items-center sm:justify-between">
           <AlertCircle className="size-4" />
           <span>{error}</span>
+          <Button variant="outline" size="sm" onClick={() => void loadAdmins()}>Retry</Button>
         </div>
       )}
 
+      {!loading && !error && <TableControls search={search} onSearch={(value) => { setSearch(value); setPage(1); }} sortBy={sortBy} onSortBy={(value) => { setSortBy(value); setPage(1); }} sortOptions={[{ value: "createdAt", label: "Added date" }, { value: "name", label: "Name" }, { value: "email", label: "Email" }]} direction={direction} onDirection={(value) => { setDirection(value); setPage(1); }} filter="" onFilter={() => {}} page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={(value) => { setPageSize(value); setPage(1); }} />}
+
       {/* Table */}
       {loading ? (
-        <div className="py-16 text-center text-xs uppercase tracking-widest text-carbon/50">
-          Loading administrators...
+        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-paper text-sm text-carbon/65">
+          <Loader2 className="size-5 animate-spin text-amber-deep" /> Loading administrators…
         </div>
-      ) : admins.length === 0 ? (
-        <div className="border border-graphite/15 bg-paper p-12 text-center">
+      ) : error ? null : admins.length === 0 ? (
+        <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
           <p className="text-sm font-semibold text-carbon">
-            No secondary administrators found
+            {search ? "No matching administrators" : "No secondary administrators found"}
           </p>
           <p className="text-xs text-carbon/60 mt-1">
-            Click &quot;Add Admin&quot; above to grant staff access to manage projects
-            and gallery assets.
+            {search ? "Adjust the search and try again." : "Add an administrator to grant staff access to manage projects and gallery assets."}
           </p>
         </div>
       ) : (

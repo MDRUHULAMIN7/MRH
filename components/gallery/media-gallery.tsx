@@ -8,6 +8,18 @@ import { cn } from "@/lib/utils";
 
 type Filter = "all" | "photo" | "video";
 
+function youtubeEmbed(url: string) {
+  try {
+    const parsed = new URL(url);
+    const id = parsed.hostname.includes("youtu.be")
+      ? parsed.pathname.slice(1)
+      : parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).at(-1);
+    return id && /^[\w-]+$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+  } catch {
+    return null;
+  }
+}
+
 export function MediaGallery({
   items,
 }: {
@@ -159,7 +171,7 @@ export function MediaGallery({
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                src={item.poster ?? item.src}
+                src={item.poster ?? (item.type === "video" ? "/media/construction-demo.avif" : item.src)}
               />
               <div
                 aria-hidden="true"
@@ -228,6 +240,8 @@ export function MediaGallery({
                 sizes="92vw"
                 src={active.src}
               />
+            ) : youtubeEmbed(active.src) ? (
+              <iframe className="aspect-video h-auto max-h-full w-full max-w-full" src={youtubeEmbed(active.src)!} title={active.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
             ) : (
               <video
                 className="max-h-full max-w-full"

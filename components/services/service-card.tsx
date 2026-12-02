@@ -22,14 +22,10 @@ export function ServiceCard({
         className="absolute -right-16 -top-16 size-44 rounded-full bg-amber/14 blur-3xl transition-transform duration-500 group-hover:scale-125"
       />
       <div className="relative flex items-start justify-between gap-5">
-        <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden border border-amber-deep/25 bg-carbon text-amber shadow-[6px_6px_0_rgb(231_165_43/.2)]">
-          <span
-            aria-hidden="true"
-            className="blueprint-grid-dark absolute inset-0 opacity-70"
-          />
+        <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl border border-amber-deep/12 bg-amber/10 text-amber-deep transition-colors duration-300 group-hover:bg-amber/18">
           <service.Icon
             aria-hidden="true"
-            className="relative size-8 stroke-[1.45] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+            className="relative size-6 stroke-[1.7] transition-transform duration-300 group-hover:scale-110"
           />
         </span>
         <span className="section-label text-amber-deep">{service.number}</span>

@@ -17,7 +17,7 @@ npm run typecheck
 npm run build
 ```
 
-Copy `.env.example` to `.env.local` for local development. Set `NEXT_PUBLIC_SITE_URL` to the production origin. Admin login also needs `MONGODB_URI`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET`. File uploads need `BLOB_READ_WRITE_TOKEN`.
+Copy `.env.example` to `.env.local` for local development. Set `NEXT_PUBLIC_SITE_URL` to the production origin. Admin login also needs `MONGODB_URI`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET`. Admin media uploads require `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
 
 For Vercel, configure those values for the deployed environment and redeploy after changing them. The first admin account can be created by setting `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`, then running `npm run seed:admin` against the same MongoDB database. The Atlas network access list must allow connections from Vercel.
 
@@ -42,4 +42,4 @@ Contact details in `data/site-config.ts` came from the earlier project content b
 
 ## Admin CMS
 
-Admins can manage projects, products, gallery media, certificates, clients, notices and tenders, blog posts, and contact messages under `/admin`. Content is stored in MongoDB. Image and document uploads use Vercel Blob; notices and tenders accept PDF, PNG, or JPEG files up to 10 MB. Contact form messages are stored with unread/read status. Quotation submissions remain review-only.
+Admins can manage projects, products, gallery media, certificates, clients, notices and tenders, blog posts, and contact messages under `/admin`. Content is stored in MongoDB. Image and document uploads use Cloudinary; notices and tenders accept PDF, PNG, or JPEG files up to 10 MB. Contact form messages are stored with unread/read status. Quotation submissions remain review-only.

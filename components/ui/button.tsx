@@ -63,7 +63,7 @@ export function LinkButton({
   const classes = cn(base, sizes[size], variants[variant], className);
   const content = (
     <>
-      <span>{children}</span>
+      {children}
       {showArrow ? (
         <ArrowUpRight
           aria-hidden="true"
@@ -104,7 +104,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button className={cn(base, sizes[size], variants[variant], className)} {...props}>
-      <span>{children}</span>
+      {children}
       {showArrow ? (
         <ArrowUpRight aria-hidden="true" className="size-4" />
       ) : null}
