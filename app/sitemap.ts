@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { projectShowcases } from "@/data/public-content";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 import { listPublishedContent } from "@/lib/public-content";
@@ -21,16 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/quotation",
   ];
   const serviceRoutes = services.map((service) => `/services/${service.id}`);
-  const [managedProjects, managedBlogs, managedProducts] = await Promise.all([
-    listPublishedContent("project", { pageSize: 24 }),
-    listPublishedContent("blog", { pageSize: 24 }),
-    listPublishedContent("product", { pageSize: 24 }),
-  ]);
-  const projectRoutes = [...projectShowcases.map(
-    (project) => `/projects/${project.slug}`,
-  ), ...managedProjects.items.map((entry) => `/projects/${entry.slug}`)];
-  const blogRoutes = managedBlogs.items.map((entry) => `/blog/${entry.slug}`);
-  const productRoutes = managedProducts.items.map((entry) => `/products/${entry.slug}`);
+  const getAllSlugs = async (type: "project" | "blog" | "product") => {
+    const firstPage = await listPublishedContent(type, { pageSize: 24 });
+    const remaining = await Promise.all(Array.from({ length: Math.max(0, firstPage.pagination.totalPages - 1) }, (_, index) => listPublishedContent(type, { page: index + 2, pageSize: 24 })));
+    const path = type === "product" ? "products" : type === "project" ? "projects" : "blog";
+    return [...firstPage.items, ...remaining.flatMap((page) => page.items)].map((entry) => `/${path}/${entry.slug}`);
+  };
+  const [projectRoutes, blogRoutes, productRoutes] = await Promise.all([getAllSlugs("project"), getAllSlugs("blog"), getAllSlugs("product")]);
   return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...blogRoutes, ...productRoutes].map(
     (route, index) => ({
       url: `${siteConfig.url}${route}`,

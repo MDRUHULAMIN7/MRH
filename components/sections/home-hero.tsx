@@ -253,7 +253,7 @@ export function HomeHero() {
             {activeSlide.eyebrow}
           </p>
           <h1
-            className="display-heading max-w-[22ch] whitespace-pre-line text-[clamp(2rem,8.2vw,3.1rem)] leading-[1.03] text-paper sm:max-w-[24ch] md:text-[clamp(3rem,5.4vw,4.3rem)] md:leading-[1.02] lg:text-[clamp(3.3rem,4.5vw,4.65rem)]"
+            className="display-heading max-w-[22ch] whitespace-pre-line text-[clamp(1.8rem,7.6vw,2.5rem)] leading-[1.04] text-paper sm:max-w-[24ch] sm:text-[clamp(2rem,8.2vw,3.1rem)] md:text-[clamp(3rem,5.4vw,4.3rem)] md:leading-[1.02] lg:text-[clamp(3.3rem,4.5vw,4.65rem)]"
             data-hero-copy
           >
             <HighlightedHeadline
@@ -262,17 +262,17 @@ export function HomeHero() {
             />
           </h1>
           <p
-            className="mt-6 max-w-2xl text-pretty text-[0.94rem] leading-7 text-paper/82 sm:text-base md:mt-8 md:text-lg md:leading-8"
+            className="mt-5 max-w-2xl text-pretty text-sm leading-6 text-paper/82 sm:mt-6 sm:text-base sm:leading-7 md:mt-8 md:text-lg md:leading-8"
             data-hero-copy
           >
             {activeSlide.description}
           </p>
           <div
-            className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-9"
+            className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:gap-3 md:mt-9"
             data-hero-copy
           >
             <Link
-              className="group inline-flex min-h-12 items-center justify-center gap-3 border border-amber bg-amber px-5 py-3 text-sm font-bold text-carbon transition-colors hover:border-paper hover:bg-paper sm:justify-start"
+              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-amber bg-amber px-4 py-2.5 text-sm font-bold text-carbon transition-colors hover:border-paper hover:bg-paper sm:min-h-12 sm:justify-start sm:px-5 sm:py-3"
               href={activeSlide.primaryCta.href}
             >
               {activeSlide.primaryCta.label}
@@ -282,7 +282,7 @@ export function HomeHero() {
               />
             </Link>
             <Link
-              className="group inline-flex min-h-12 items-center justify-center gap-3 border border-paper/70 bg-carbon/18 px-5 py-3 text-sm font-bold text-paper backdrop-blur-[2px] transition-colors hover:border-amber hover:bg-amber hover:text-carbon sm:justify-start"
+              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-paper/70 bg-carbon/18 px-4 py-2.5 text-sm font-bold text-paper backdrop-blur-[2px] transition-colors hover:border-amber hover:bg-amber hover:text-carbon sm:min-h-12 sm:justify-start sm:px-5 sm:py-3"
               href={activeSlide.secondaryCta.href}
             >
               {activeSlide.secondaryCta.label}

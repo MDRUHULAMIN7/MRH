@@ -24,7 +24,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { TableControls } from "@/components/admin/table-controls";
+import { TableControls, TablePagination } from "@/components/admin/table-controls";
+import { useTableQuery } from "@/lib/use-table-query";
+import { RowActionsMenu } from "@/components/admin/row-actions-menu";
 
 type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 
@@ -41,19 +43,15 @@ export default function AdminGalleryPage() {
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("");
+  const { search, filter: categoryFilter, sortBy, direction, page, pageSize, setSearch, setFilter: setCategoryFilter, setSortBy, setDirection, setPage, setPageSize } = useTableQuery(10, "category");
   const [categories, setCategories] = useState<string[]>([]);
-  const [sortBy, setSortBy] = useState("createdAt");
-  const [direction, setDirection] = useState<"asc" | "desc">("desc");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
   const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Dialog state
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<GalleryItem | null>(null);
   const [imageUrl, setImageUrl] = useState("");
+  const [imagePreview, setImagePreview] = useState("");
   const [caption, setCaption] = useState("");
   const [category, setCategory] = useState("General");
   const [order, setOrder] = useState<number>(0);
@@ -94,6 +92,7 @@ export default function AdminGalleryPage() {
   function handleOpenAdd() {
     setEditingItem(null);
     setImageUrl("");
+    setImagePreview("");
     setCaption("");
     setCategory("General");
     setOrder(0);
@@ -104,6 +103,7 @@ export default function AdminGalleryPage() {
   function handleOpenEdit(item: GalleryItem) {
     setEditingItem(item);
     setImageUrl(item.imageUrl);
+    setImagePreview("");
     setCaption(item.caption || "");
     setCategory(item.category || "General");
     setOrder(item.order || 0);
@@ -115,6 +115,8 @@ export default function AdminGalleryPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const localPreview = URL.createObjectURL(file);
+    setImagePreview(localPreview);
     setUploading(true);
     setFormError("");
 
@@ -140,6 +142,8 @@ export default function AdminGalleryPage() {
     } catch (uploadError) {
       setFormError(uploadError instanceof Error ? uploadError.message : "Could not upload this image. Try again.");
     } finally {
+      URL.revokeObjectURL(localPreview);
+      setImagePreview("");
       setUploading(false);
     }
   }
@@ -241,7 +245,7 @@ export default function AdminGalleryPage() {
         </div>
       )}
 
-      {!loading && !error && <TableControls search={search} onSearch={(value) => { setSearch(value); setPage(1); }} sortBy={sortBy} onSortBy={(value) => { setSortBy(value); setPage(1); }} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "caption", label: "Caption" }, { value: "category", label: "Category" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={(value) => { setDirection(value); setPage(1); }} filter={categoryFilter} onFilter={(value) => { setCategoryFilter(value); setPage(1); }} filterOptions={[{ value: "", label: "All categories" }, ...categories.filter(Boolean).map((value) => ({ value, label: value }))]} page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={(value) => { setPageSize(value); setPage(1); }} />}
+      {!loading && !error && <TableControls search={search} onSearch={setSearch} sortBy={sortBy} onSortBy={setSortBy} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "caption", label: "Caption" }, { value: "category", label: "Category" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={setDirection} filter={categoryFilter} onFilter={setCategoryFilter} filterOptions={[{ value: "", label: "All categories" }, ...categories.filter(Boolean).map((value) => ({ value, label: value }))]} />}
 
       {/* Media Grid */}
       {loading ? (
@@ -288,31 +292,13 @@ export default function AdminGalleryPage() {
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-graphite/10 flex items-center justify-end gap-1">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleOpenEdit(item)}
-                    className="p-1.5 text-carbon hover:text-amber"
-                    title="Edit details"
-                  >
-                    <Edit2 className="size-3.5" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setDeleteTarget(item)}
-                    className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50"
-                    title="Delete image"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </Button>
-                </div>
+                <div className="mt-3 flex justify-end border-t border-graphite/10 pt-2.5"><RowActionsMenu actions={[{ label: "Edit details", icon: <Edit2 className="size-4"/>, onSelect: () => handleOpenEdit(item) }, { label: "Delete image", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(item), destructive: true }]}/></div>
               </div>
             </div>
           ))}
         </div>
       )}
+      {!loading && !error && <TablePagination page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={setPageSize}/>}
 
       {/* Add / Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -337,10 +323,10 @@ export default function AdminGalleryPage() {
             {/* Image Preview & Upload */}
             <div>
               <Label>Image Source *</Label>
-              {imageUrl ? (
+              {imagePreview || imageUrl ? (
                 <div className="mb-2 relative aspect-video border border-graphite/20 bg-graphite/10 overflow-hidden">
                   <Image
-                    src={imageUrl}
+                    src={imagePreview || imageUrl}
                     alt="Upload Preview"
                     fill
                     className="object-cover"

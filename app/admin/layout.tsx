@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -268,7 +269,7 @@ export default function AdminLayout({
               <Button variant="outline" size="sm" onClick={() => setAuthAttempt((attempt) => attempt + 1)}>Retry</Button>
             </div>
           ) : (
-            children
+            <Suspense fallback={<div aria-live="polite" className="flex min-h-56 items-center justify-center text-sm text-carbon/60">Loading admin data…</div>}>{children}</Suspense>
           )}
         </main>
       </div>

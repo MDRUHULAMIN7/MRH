@@ -32,7 +32,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { TableControls } from "@/components/admin/table-controls";
+import { TableControls, TablePagination } from "@/components/admin/table-controls";
+import { useTableQuery } from "@/lib/use-table-query";
+import { RowActionsMenu } from "@/components/admin/row-actions-menu";
+import { RichTextEditor } from "@/components/admin/rich-text-editor";
 
 type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 
@@ -43,7 +46,8 @@ interface ProjectItem {
   description?: string;
   coverImage?: string;
   images: string[];
-  status: "draft" | "published";
+  status: "ONGOING" | "COMPLETED" | "UPCOMING";
+  publicationStatus: "draft" | "published";
   order: number;
   createdAt: string;
   updatedAt: string;
@@ -53,12 +57,8 @@ export default function AdminProjectsPage() {
   const [projects, setProjects] = useState<ProjectItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
-  const [sortBy, setSortBy] = useState("createdAt");
-  const [direction, setDirection] = useState<"asc" | "desc">("desc");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const { search, filter: statusFilter, sortBy, direction, page, pageSize, setSearch, setFilter: setStatusFilter, setSortBy, setDirection, setPage, setPageSize } = useTableQuery(10, "publicationStatus");
+  const { filter: projectStatusFilter, setFilter: setProjectStatusFilter } = useTableQuery(10, "status");
   const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Dialog Form state (Create or Edit)
@@ -67,10 +67,13 @@ export default function AdminProjectsPage() {
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [description, setDescription] = useState("");
-  const [status, setStatus] = useState<"draft" | "published">("draft");
+  const [status, setStatus] = useState<"ONGOING" | "COMPLETED" | "UPCOMING">("UPCOMING");
+  const [publicationStatus, setPublicationStatus] = useState<"draft" | "published">("draft");
   const [order, setOrder] = useState<number>(0);
   const [coverImage, setCoverImage] = useState("");
+  const [coverPreview, setCoverPreview] = useState("");
   const [galleryImages, setGalleryImages] = useState<string[]>([]);
+  const [galleryPreviews, setGalleryPreviews] = useState<string[]>([]);
 
   const [formLoading, setFormLoading] = useState(false);
   const [formError, setFormError] = useState("");
@@ -85,7 +88,8 @@ export default function AdminProjectsPage() {
     setLoading(true);
     setError("");
     const params = new URLSearchParams({ all: "true", page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
-    if (statusFilter) params.set("status", statusFilter);
+    if (statusFilter) params.set("publicationStatus", statusFilter);
+    if (projectStatusFilter) params.set("status", projectStatusFilter);
     try {
       const response = await fetch(`/api/projects?${params}`, { cache: "no-store" });
       const data = await response.json();
@@ -98,7 +102,7 @@ export default function AdminProjectsPage() {
     } finally {
       setLoading(false);
     }
-  }, [direction, page, pageSize, search, sortBy, statusFilter]);
+  }, [direction, page, pageSize, projectStatusFilter, search, sortBy, statusFilter]);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => void loadProjects(), 220);
@@ -110,10 +114,13 @@ export default function AdminProjectsPage() {
     setTitle("");
     setSlug("");
     setDescription("");
-    setStatus("draft");
+    setStatus("UPCOMING");
+    setPublicationStatus("draft");
     setOrder(0);
     setCoverImage("");
+    setCoverPreview("");
     setGalleryImages([]);
+    setGalleryPreviews([]);
     setFormError("");
     setIsFormOpen(true);
   }
@@ -124,9 +131,12 @@ export default function AdminProjectsPage() {
     setSlug(project.slug);
     setDescription(project.description || "");
     setStatus(project.status);
+    setPublicationStatus(project.publicationStatus);
     setOrder(project.order || 0);
     setCoverImage(project.coverImage || "");
+    setCoverPreview("");
     setGalleryImages(project.images || []);
+    setGalleryPreviews([]);
     setFormError("");
     setIsFormOpen(true);
   }
@@ -159,26 +169,38 @@ export default function AdminProjectsPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const preview = URL.createObjectURL(file);
+    setCoverPreview(preview);
     setUploadingCover(true);
-    const url = await handleFileUpload(file);
-    if (url) {
-      setCoverImage(url);
+    try {
+      const url = await handleFileUpload(file);
+      if (url) setCoverImage(url);
+    } finally {
+      URL.revokeObjectURL(preview);
+      setCoverPreview("");
+      setUploadingCover(false);
     }
-    setUploadingCover(false);
   }
 
   async function handleExtraFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
+    const previews = Array.from(files, (file) => URL.createObjectURL(file));
+    setGalleryPreviews((current) => [...current, ...previews]);
     setUploadingExtra(true);
-    for (let i = 0; i < files.length; i++) {
-      const url = await handleFileUpload(files[i]);
-      if (url) {
-        setGalleryImages((prev) => [...prev, url]);
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const url = await handleFileUpload(files[i]);
+        if (url) setGalleryImages((prev) => [...prev, url]);
+        setGalleryPreviews((current) => current.filter((item) => item !== previews[i]));
+        URL.revokeObjectURL(previews[i]);
       }
+    } finally {
+      previews.forEach((preview) => URL.revokeObjectURL(preview));
+      setGalleryPreviews((current) => current.filter((item) => !previews.includes(item)));
+      setUploadingExtra(false);
     }
-    setUploadingExtra(false);
   }
 
   function removeGalleryImage(index: number) {
@@ -196,6 +218,7 @@ export default function AdminProjectsPage() {
         slug: slug.trim() ? slug.trim() : undefined,
         description,
         status,
+        publicationStatus,
         order: Number(order),
         coverImage,
         images: galleryImages,
@@ -280,7 +303,7 @@ export default function AdminProjectsPage() {
         </div>
       )}
 
-      {!loading && !error && <TableControls search={search} onSearch={(value) => { setSearch(value); setPage(1); }} sortBy={sortBy} onSortBy={(value) => { setSortBy(value); setPage(1); }} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "title", label: "Title" }, { value: "status", label: "Status" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={(value) => { setDirection(value); setPage(1); }} filter={statusFilter} onFilter={(value) => { setStatusFilter(value); setPage(1); }} filterOptions={[{ value: "", label: "All statuses" }, { value: "published", label: "Published" }, { value: "draft", label: "Draft" }]} page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={(value) => { setPageSize(value); setPage(1); }} />}
+      {!loading && !error && <TableControls search={search} onSearch={setSearch} sortBy={sortBy} onSortBy={setSortBy} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "title", label: "Title" }, { value: "status", label: "Project status" }, { value: "publicationStatus", label: "Publication status" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={setDirection} filter={statusFilter} onFilter={setStatusFilter} filterOptions={[{ value: "", label: "All publication statuses" }, { value: "published", label: "Published" }, { value: "draft", label: "Draft" }]} extraFilter={projectStatusFilter} onExtraFilter={setProjectStatusFilter} extraFilterOptions={[{ value: "", label: "All project statuses" }, { value: "ONGOING", label: "Ongoing" }, { value: "COMPLETED", label: "Completed" }, { value: "UPCOMING", label: "Upcoming" }]} />}
 
       {/* Projects Table */}
       {loading ? (
@@ -289,9 +312,9 @@ export default function AdminProjectsPage() {
         </div>
       ) : error ? null : projects.length === 0 ? (
         <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
-          <p className="text-sm font-semibold text-carbon">{search || statusFilter ? "No matching projects" : "No projects added yet"}</p>
+          <p className="text-sm font-semibold text-carbon">{search || statusFilter || projectStatusFilter ? "No matching projects" : "No projects added yet"}</p>
           <p className="text-xs text-carbon/60 mt-1">
-            {search || statusFilter ? "Adjust your search or filters and try again." : "Add a project to publish your first infrastructure or construction work."}
+            {search || statusFilter || projectStatusFilter ? "Adjust your search or filters and try again." : "Add a project to publish your first infrastructure or construction work."}
           </p>
         </div>
       ) : (
@@ -300,7 +323,8 @@ export default function AdminProjectsPage() {
             <TableRow>
               <TableHead className="w-16">Cover</TableHead>
               <TableHead>Title & Slug</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>Project Status</TableHead>
+              <TableHead>Publication</TableHead>
               <TableHead>Order</TableHead>
               <TableHead>Updated</TableHead>
               <TableHead className="text-right">Actions</TableHead>
@@ -333,45 +357,22 @@ export default function AdminProjectsPage() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <Badge
-                    variant={
-                      project.status === "published" ? "published" : "draft"
-                    }
-                  >
-                    {project.status}
-                  </Badge>
+                  <Badge variant="outline">{project.status}</Badge>
+                </TableCell>
+                <TableCell>
+                  <Badge variant={project.publicationStatus === "published" ? "published" : "draft"}>{project.publicationStatus}</Badge>
                 </TableCell>
                 <TableCell className="font-mono text-xs">{project.order}</TableCell>
                 <TableCell className="text-xs text-carbon/60">
                   {new Date(project.updatedAt).toLocaleDateString()}
                 </TableCell>
-                <TableCell className="text-right">
-                  <div className="flex items-center justify-end gap-1">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleOpenEdit(project)}
-                      className="p-1.5 text-carbon hover:text-amber"
-                      title="Edit project"
-                    >
-                      <Edit2 className="size-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setDeleteTarget(project)}
-                      className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50"
-                      title="Delete project"
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </div>
-                </TableCell>
+                <TableCell className="text-right"><RowActionsMenu actions={[{ label: "Edit project", icon: <Edit2 className="size-4"/>, onSelect: () => handleOpenEdit(project) }, { label: "Delete project", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(project), destructive: true }]}/></TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       )}
+      {!loading && !error && <TablePagination page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={setPageSize}/>}
 
       {/* Create / Edit Project Dialog */}
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
@@ -418,35 +419,11 @@ export default function AdminProjectsPage() {
               </div>
             </div>
 
-            <div>
-              <Label htmlFor="project-desc">Description</Label>
-              <textarea
-                id="project-desc"
-                rows={3}
-                className="w-full border border-graphite/20 bg-paper px-3.5 py-2 text-sm text-carbon placeholder:text-carbon/40 focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber"
-                placeholder="Scope of work, site execution details, engineering deliverables..."
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                disabled={formLoading}
-              />
-            </div>
+            <RichTextEditor label="Project description" value={description} onChange={setDescription} disabled={formLoading}/>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="project-status">Publication Status</Label>
-                <select
-                  id="project-status"
-                  value={status}
-                  onChange={(e) =>
-                    setStatus(e.target.value as "draft" | "published")
-                  }
-                  disabled={formLoading}
-                  className="w-full h-11 border border-graphite/20 bg-paper px-3 text-sm text-carbon focus:outline-none focus:border-amber"
-                >
-                  <option value="draft">Draft (Admin eyes only)</option>
-                  <option value="published">Published (Visible on site)</option>
-                </select>
-              </div>
+              <div><Label htmlFor="project-status">Project Status</Label><select id="project-status" value={status} onChange={(e) => setStatus(e.target.value as ProjectItem["status"])} disabled={formLoading} className="w-full h-11 border border-graphite/20 bg-paper px-3 text-sm text-carbon"><option value="ONGOING">Ongoing</option><option value="COMPLETED">Completed</option><option value="UPCOMING">Upcoming</option></select></div>
+              <div><Label htmlFor="project-publication-status">Publication Status</Label><select id="project-publication-status" value={publicationStatus} onChange={(e) => setPublicationStatus(e.target.value as "draft" | "published")} disabled={formLoading} className="w-full h-11 border border-graphite/20 bg-paper px-3 text-sm text-carbon"><option value="draft">Draft</option><option value="published">Published</option></select></div>
 
               <div>
                 <Label htmlFor="project-order">Display Order (Lower = First)</Label>
@@ -464,10 +441,10 @@ export default function AdminProjectsPage() {
             <div className="border border-graphite/15 p-3.5 bg-graphite/5 space-y-2">
               <Label>Cover Image</Label>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                {coverImage ? (
+                {coverPreview || coverImage ? (
                   <div className="size-16 relative border border-graphite/20 bg-graphite/10 shrink-0">
                     <Image
-                      src={coverImage}
+                      src={coverPreview || coverImage}
                       alt="Cover Preview"
                       fill
                       className="object-cover"
@@ -522,7 +499,7 @@ export default function AdminProjectsPage() {
                 </label>
               </div>
 
-              {galleryImages.length > 0 && (
+              {(galleryImages.length > 0 || galleryPreviews.length > 0) && (
                 <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 mt-2">
                   {galleryImages.map((imgUrl, idx) => (
                     <div
@@ -546,6 +523,7 @@ export default function AdminProjectsPage() {
                       </button>
                     </div>
                   ))}
+                  {galleryPreviews.map((preview, idx) => <div className="relative aspect-square border border-amber/50 bg-graphite/10" key={preview}><Image src={preview} alt={`Selected gallery preview ${idx + 1}`} fill className="object-cover" unoptimized/><span className="absolute inset-x-0 bottom-0 bg-carbon/80 px-1 py-0.5 text-center text-[9px] text-paper">Uploading</span></div>)}
                 </div>
               )}
             </div>

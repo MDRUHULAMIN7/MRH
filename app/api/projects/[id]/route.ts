@@ -4,6 +4,8 @@ import { z } from "zod";
 import { dbConnect } from "@/lib/dbConnect";
 import { Project } from "@/models/Project";
 import { getCurrentUser } from "@/lib/auth";
+import { migrateProjectStatusFields } from "@/lib/migrate-project-status";
+import { invalidatePublicContentCache } from "@/lib/public-content";
 
 const updateProjectSchema = z.object({
   title: z.string().min(1, "Title cannot be empty").trim().optional(),
@@ -11,7 +13,8 @@ const updateProjectSchema = z.object({
   description: z.string().optional(),
   coverImage: z.string().optional(),
   images: z.array(z.string()).optional(),
-  status: z.enum(["draft", "published"]).optional(),
+  status: z.enum(["ONGOING", "COMPLETED", "UPCOMING"]).optional(),
+  publicationStatus: z.enum(["draft", "published"]).optional(),
   order: z.coerce.number().optional(),
 });
 
@@ -31,6 +34,7 @@ export async function GET(
   try {
     const { id } = await params;
     await dbConnect();
+    await migrateProjectStatusFields();
 
     let project = null;
     if (mongoose.isValidObjectId(id)) {
@@ -75,6 +79,7 @@ export async function PATCH(
     }
 
     await dbConnect();
+    await migrateProjectStatusFields();
     const existing = await Project.findById(id);
     if (!existing) {
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
@@ -101,6 +106,7 @@ export async function PATCH(
       { $set: data },
       { new: true, runValidators: true },
     );
+    invalidatePublicContentCache();
 
     return NextResponse.json({ project: updatedProject }, { status: 200 });
   } catch (err: unknown) {
@@ -124,11 +130,13 @@ export async function DELETE(
 
     const { id } = await params;
     await dbConnect();
+    await migrateProjectStatusFields();
 
     const deleted = await Project.findByIdAndDelete(id);
     if (!deleted) {
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
     }
+    invalidatePublicContentCache();
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err: unknown) {

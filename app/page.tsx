@@ -10,7 +10,6 @@ import { GalleryPreview } from "@/components/sections/gallery-preview";
 import { MeetingContact } from "@/components/sections/meeting-contact";
 import { NewsPreview } from "@/components/sections/news-preview";
 import { ClientLogoSlider } from "@/components/clients/client-logo-slider";
-import { clientLogos } from "@/data/public-content";
 import { listPublishedContent } from "@/lib/public-content";
 
 export const metadata: Metadata = {
@@ -31,7 +30,7 @@ export default async function HomePage() {
   return (
     <div className="home-page">
       <HomeHero />
-      <ClientLogoSlider logos={managedLogos.length ? managedLogos : clientLogos} />
+      <ClientLogoSlider logos={managedLogos} />
       <CompanyIntroduction />
       <ServicesShowcase />
       <FeaturedProjects entries={projects.items} />

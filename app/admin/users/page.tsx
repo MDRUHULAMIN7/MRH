@@ -23,7 +23,9 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { TableControls } from "@/components/admin/table-controls";
+import { TableControls, TablePagination } from "@/components/admin/table-controls";
+import { useTableQuery } from "@/lib/use-table-query";
+import { RowActionsMenu } from "@/components/admin/row-actions-menu";
 
 type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 
@@ -39,11 +41,7 @@ export default function AdminUsersPage() {
   const [admins, setAdmins] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("createdAt");
-  const [direction, setDirection] = useState<"asc" | "desc">("desc");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const { search, sortBy, direction, page, pageSize, setSearch, setSortBy, setDirection, setPage, setPageSize } = useTableQuery(10);
   const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Add Admin Dialog state
@@ -205,7 +203,7 @@ export default function AdminUsersPage() {
         </div>
       )}
 
-      {!loading && !error && <TableControls search={search} onSearch={(value) => { setSearch(value); setPage(1); }} sortBy={sortBy} onSortBy={(value) => { setSortBy(value); setPage(1); }} sortOptions={[{ value: "createdAt", label: "Added date" }, { value: "name", label: "Name" }, { value: "email", label: "Email" }]} direction={direction} onDirection={(value) => { setDirection(value); setPage(1); }} filter="" onFilter={() => {}} page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={(value) => { setPageSize(value); setPage(1); }} />}
+      {!loading && !error && <TableControls search={search} onSearch={setSearch} sortBy={sortBy} onSortBy={setSortBy} sortOptions={[{ value: "createdAt", label: "Added date" }, { value: "name", label: "Name" }, { value: "email", label: "Email" }]} direction={direction} onDirection={setDirection} filter="" onFilter={() => {}} />}
 
       {/* Table */}
       {loading ? (
@@ -245,22 +243,13 @@ export default function AdminUsersPage() {
                     day: "numeric",
                   })}
                 </TableCell>
-                <TableCell className="text-right">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setDeleteTarget(admin)}
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50 p-1.5"
-                    title="Delete admin account"
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
-                </TableCell>
+                <TableCell className="text-right"><RowActionsMenu actions={[{ label: "Delete administrator", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(admin), destructive: true }]}/></TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       )}
+      {!loading && !error && <TablePagination page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={setPageSize}/>}
 
       {/* Add Admin Dialog */}
       <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>

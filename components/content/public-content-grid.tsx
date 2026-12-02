@@ -24,8 +24,8 @@ export function PublicContentGrid({
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((entry) => {
-        const documentUrl = kind === "notice" ? entry.mediaUrl : entry.images[0];
-        const imageUrl = entry.images.find((image) => !/\.pdf(?:$|\?)/i.test(image));
+        const documentUrl = kind === "notice" ? entry.mediaUrl : kind === "certificate" ? entry.mediaUrl || entry.images[0] : entry.images[0];
+        const imageUrl = (kind === "blog" && entry.mediaUrl ? entry.mediaUrl : "") || entry.images.find((image) => !/\.pdf(?:$|\?)/i.test(image));
         const heading = entry.title || entry.companyName || "Untitled";
         const date = entry.publishedAt
           ? new Date(entry.publishedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
@@ -68,7 +68,7 @@ export function PublishedProjectCard({ entry }: { entry: PublicContentEntry }) {
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image alt={entry.title} className="object-cover saturate-[.82] transition duration-700 group-hover:scale-[1.04]" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" src={image} />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-carbon via-carbon/10 to-transparent" />
-        <span className="section-label absolute left-4 top-4 z-10 border border-amber/55 bg-carbon/86 px-3 py-2 text-amber">Published</span>
+        <span className="section-label absolute left-4 top-4 z-10 border border-amber/55 bg-carbon/86 px-3 py-2 text-amber">{entry.projectStatus}</span>
       </div>
       <div className="relative z-10 p-6">
         <p className="section-label text-amber">{entry.category || entry.subcategory || "Project"}</p>

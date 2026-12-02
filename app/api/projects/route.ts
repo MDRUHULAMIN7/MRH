@@ -4,6 +4,8 @@ import { dbConnect } from "@/lib/dbConnect";
 import { Project } from "@/models/Project";
 import { getCurrentUser } from "@/lib/auth";
 import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
+import { migrateProjectStatusFields } from "@/lib/migrate-project-status";
+import { invalidatePublicContentCache } from "@/lib/public-content";
 
 function slugify(text: string): string {
   return text
@@ -20,7 +22,8 @@ const createProjectSchema = z.object({
   description: z.string().optional().default(""),
   coverImage: z.string().optional().default(""),
   images: z.array(z.string()).optional().default([]),
-  status: z.enum(["draft", "published"]).optional().default("draft"),
+  status: z.enum(["ONGOING", "COMPLETED", "UPCOMING"]).optional().default("UPCOMING"),
+  publicationStatus: z.enum(["draft", "published"]).optional().default("draft"),
   order: z.coerce.number().optional().default(0),
 });
 
@@ -31,8 +34,9 @@ export async function GET(request: NextRequest) {
     const pagination = getPageParams(searchParams);
 
     await dbConnect();
+    await migrateProjectStatusFields();
 
-    let query: Record<string, unknown> = { status: "published" };
+    let query: Record<string, unknown> = { publicationStatus: "published" };
     let canViewAll = false;
 
     if (showAll) {
@@ -50,9 +54,11 @@ export async function GET(request: NextRequest) {
         { slug: { $regex: searchTerm, $options: "i" } },
       ];
     }
-    const status = searchParams.get("status");
-    if (canViewAll && (status === "draft" || status === "published")) query.status = status;
-    const allowedSorts = new Set(["title", "status", "order", "createdAt", "updatedAt"]);
+    const publicationStatus = searchParams.get("publicationStatus");
+    const projectStatus = searchParams.get("status");
+    if (canViewAll && (publicationStatus === "draft" || publicationStatus === "published")) query.publicationStatus = publicationStatus;
+    if (canViewAll && ["ONGOING", "COMPLETED", "UPCOMING"].includes(projectStatus ?? "")) query.status = projectStatus;
+    const allowedSorts = new Set(["title", "status", "publicationStatus", "order", "createdAt", "updatedAt"]);
     const sortField = allowedSorts.has(pagination.sortBy) ? pagination.sortBy : "createdAt";
     const sort = { [sortField]: pagination.direction };
     const total = await Project.countDocuments(query);
@@ -96,6 +102,7 @@ export async function POST(request: NextRequest) {
     }
 
     await dbConnect();
+    await migrateProjectStatusFields();
 
     // Ensure unique slug
     let uniqueSlug = finalSlug;
@@ -109,6 +116,7 @@ export async function POST(request: NextRequest) {
       ...data,
       slug: uniqueSlug,
     });
+    invalidatePublicContentCache();
 
     return NextResponse.json({ project }, { status: 201 });
   } catch (err: unknown) {

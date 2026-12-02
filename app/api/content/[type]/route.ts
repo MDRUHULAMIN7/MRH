@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ContentEntry, contentTypes, type ContentType } from "@/models/ContentEntry";
 import { sanitizeRichText } from "@/lib/sanitizeRichText";
 import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
+import { invalidatePublicContentCache } from "@/lib/public-content";
 
 const entrySchema = z.object({
   title: z.string().max(180).optional().default(""),
@@ -19,6 +20,7 @@ const entrySchema = z.object({
   subcategory: z.string().max(100).optional().default(""),
   companyName: z.string().max(180).optional().default(""),
   author: z.string().max(120).optional().default(""),
+  projectStatus: z.enum(["ONGOING", "COMPLETED", "UPCOMING"]).optional().default("UPCOMING"),
   status: z.enum(["draft", "published"]).optional().default("draft"),
   publishedAt: z.coerce.date().optional(),
   name: z.string().max(120).optional().default(""),
@@ -59,12 +61,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const status = searchParams.get("status");
     if (type === "contact" && (status === "read" || status === "unread")) query.readStatus = status;
     if (type !== "contact" && (status === "draft" || status === "published")) query.status = status;
-    const allowedSorts = new Set(["title", "companyName", "status", "createdAt", "updatedAt"]);
+    const projectStatus = searchParams.get("projectStatus");
+    if (type === "project" && ["ONGOING", "COMPLETED", "UPCOMING"].includes(projectStatus ?? "")) query.projectStatus = projectStatus;
+    const allowedSorts = new Set(["title", "companyName", "status", "projectStatus", "createdAt", "updatedAt"]);
     const sortField = allowedSorts.has(pagination.sortBy) ? pagination.sortBy : "createdAt";
+    const databaseSortField = type === "contact" && sortField === "status" ? "readStatus" : sortField;
     await dbConnect();
     const total = await ContentEntry.countDocuments(query);
     const entries = await ContentEntry.find(query)
-      .sort({ [sortField]: pagination.direction })
+      .sort({ [databaseSortField]: pagination.direction })
       .skip(pagination.skip)
       .limit(pagination.pageSize)
       .lean();
@@ -86,9 +91,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const data = { ...parsed.data, description: sanitizeRichText(parsed.data.description) };
     if (["certificate", "project", "product", "gallery", "client", "tender", "blog"].includes(type) && !data.title && !data.companyName) return NextResponse.json({ error: "Title is required" }, { status: 400 });
     if (type === "blog" && data.images.length > 4) return NextResponse.json({ error: "Blog entries can have up to 4 additional photos" }, { status: 400 });
-    if (type === "certificate" && data.images.length > 1) return NextResponse.json({ error: "Certificates can have one image" }, { status: 400 });
+    if (type === "certificate" && data.images.length > 1) return NextResponse.json({ error: "Upload one certificate image or one PDF document" }, { status: 400 });
     if (type === "client" && data.images.length > 1) return NextResponse.json({ error: "Clients can have one logo" }, { status: 400 });
-    if (type === "certificate" && data.images.length !== 1) return NextResponse.json({ error: "Upload one certificate image" }, { status: 400 });
+    if (type === "certificate" && data.mediaUrl && !/\.pdf(?:\?|#|$)/i.test(data.mediaUrl)) return NextResponse.json({ error: "Certificate attachments must be PDF documents" }, { status: 400 });
+    if (type === "certificate" && data.images.length !== 1 && !data.mediaUrl) return NextResponse.json({ error: "Upload one certificate image or PDF" }, { status: 400 });
     if (type === "client" && data.images.length !== 1) return NextResponse.json({ error: "Upload one client logo" }, { status: 400 });
     if (type === "tender" && !data.mediaUrl) return NextResponse.json({ error: "Upload a notice or tender attachment" }, { status: 400 });
     if (type === "gallery" && !["Photos", "Video"].includes(data.category)) return NextResponse.json({ error: "Gallery type must be Photos or Video" }, { status: 400 });
@@ -106,6 +112,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       }
     }
     const entry = await ContentEntry.create({ ...data, type: contentType });
+    invalidatePublicContentCache();
     return NextResponse.json({ entry }, { status: 201 });
   } catch (error) {
     console.error("Content create error:", error);

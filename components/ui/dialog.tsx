@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface DialogContextType {
@@ -129,14 +128,6 @@ export function DialogContent({
           className,
         )}
       >
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          className="absolute right-3 top-3 grid size-9 place-items-center text-carbon/60 transition-colors hover:bg-graphite/5 hover:text-carbon sm:right-4 sm:top-4"
-          aria-label="Close"
-        >
-          <X className="size-5" />
-        </button>
         {children}
       </div>
     </div>

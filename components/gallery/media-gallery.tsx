@@ -2,11 +2,8 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryItem } from "@/data/public-content";
-import { cn } from "@/lib/utils";
-
-type Filter = "all" | "photo" | "video";
 
 function youtubeEmbed(url: string) {
   try {
@@ -25,24 +22,10 @@ export function MediaGallery({
 }: {
   readonly items: readonly GalleryItem[];
 }) {
-  const [filter, setFilter] = useState<Filter>("all");
-  const [category, setCategory] = useState("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-  const categories = useMemo(
-    () => [...new Set(items.map((item) => item.category))],
-    [items],
-  );
-  const visible = useMemo(
-    () =>
-      items.filter(
-        (item) =>
-          (filter === "all" || item.type === filter) &&
-          (category === "all" || item.category === category),
-      ),
-    [category, filter, items],
-  );
+  const visible = items;
   const activeIndex = visible.findIndex((item) => item.id === activeId);
   const active = activeIndex >= 0 ? visible[activeIndex] : null;
 
@@ -96,65 +79,6 @@ export function MediaGallery({
 
   return (
     <div>
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label="Filter gallery media"
-      >
-        {(["all", "photo", "video"] as const).map((value) => (
-          <button
-            aria-pressed={filter === value}
-            className={cn(
-              "min-h-11 border px-5 text-sm font-bold capitalize transition-colors",
-              filter === value
-                ? "border-amber bg-amber text-carbon"
-                : "border-carbon/24 hover:border-amber-deep hover:text-amber-deep",
-            )}
-            key={value}
-            onClick={() => {
-              setFilter(value);
-              setActiveId(null);
-            }}
-            type="button"
-          >
-            {value === "photo"
-              ? "Photos"
-              : value === "video"
-                ? "Videos"
-                : "All"}
-          </button>
-        ))}
-      </div>
-      {categories.length > 1 ? (
-        <div
-          className="mt-4 flex flex-wrap items-center gap-2"
-          role="group"
-          aria-label="Filter gallery by category"
-        >
-          <span className="section-label mr-2 text-graphite/60">
-            Categories
-          </span>
-          {["all", ...categories].map((value) => (
-            <button
-              aria-pressed={category === value}
-              className={cn(
-                "min-h-10 border px-4 text-xs font-bold transition-colors",
-                category === value
-                  ? "border-carbon bg-carbon text-paper"
-                  : "border-carbon/18 hover:border-amber-deep hover:text-amber-deep",
-              )}
-              key={value}
-              onClick={() => {
-                setCategory(value);
-                setActiveId(null);
-              }}
-              type="button"
-            >
-              {value === "all" ? "All categories" : value}
-            </button>
-          ))}
-        </div>
-      ) : null}
       {visible.length > 0 ? (
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
@@ -204,8 +128,8 @@ export function MediaGallery({
             No matching media is available yet.
           </h2>
           <p className="mt-3 text-sm leading-6 text-graphite/70">
-            Try another filter. Client-approved video files or additional
-            gallery items can be added through the centralized gallery data.
+            Choose another media type or category above, or check back after
+            more gallery items are published.
           </p>
         </div>
       )}

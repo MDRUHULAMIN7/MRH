@@ -79,6 +79,20 @@ summary {
   -webkit-tap-highlight-color: transparent;
 }
 
+a,
+button:not(:disabled),
+select:not(:disabled),
+summary,
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -86,7 +100,7 @@ select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--color-amber);
-  outline-offset: 4px;
+  outline-offset: 1px;
 }
 
 img {
@@ -104,6 +118,18 @@ img {
   letter-spacing: -0.03em;
   word-spacing: 0.08em;
   text-wrap: balance;
+}
+
+h1.display-heading {
+  font-size: clamp(1.9rem, 4vw, 3.6rem);
+}
+
+h2.display-heading {
+  font-size: clamp(1.9rem, 3.8vw, 3.9rem);
+}
+
+h3.display-heading {
+  font-size: clamp(1.75rem, 3.2vw, 2.8rem);
 }
 
 .home-page h1.display-heading {
@@ -309,8 +335,12 @@ img {
 .field-control:focus {
   border-color: var(--color-amber-deep);
   background: white;
-  box-shadow: 0 0 0 3px rgb(231 165 43 / 0.15);
-  outline: none;
+  outline: 2px solid var(--color-amber);
+  outline-offset: 1px;
+}
+
+[data-color-scheme="dark"] {
+  color-scheme: dark;
 }
 
 .field-control[aria-invalid="true"] {
@@ -396,11 +426,18 @@ details.faq-item[open]::details-content {
   .hero-grid-dark {
     background-size: 2rem 100%;
   }
-}
 
-@supports (height: 100svh) {
   .home-hero-height {
-    height: 92svh;
+    height: auto;
+    min-height: min(40rem, 100svh);
+    max-height: none;
+  }
+
+  .home-hero-height > .site-container {
+    height: auto;
+    min-height: inherit;
+    padding-top: calc(var(--header-height) + 1.25rem);
+    padding-bottom: 2.25rem;
   }
 }
 

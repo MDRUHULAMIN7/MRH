@@ -1,11 +1,10 @@
-import { ProjectCard } from "@/components/projects/project-card";
 import { LinkButton } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { projectShowcases } from "@/data/public-content";
 import { PublishedProjectCard } from "@/components/content/public-content-grid";
 import type { PublicContentEntry } from "@/lib/public-content";
 
 export function FeaturedProjects({ entries = [] }: { entries?: PublicContentEntry[] }) {
+  if (entries.length === 0) return null;
   return (
     <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
       <div
@@ -33,9 +32,7 @@ export function FeaturedProjects({ entries = [] }: { entries?: PublicContentEntr
           </div>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-16 xl:grid-cols-3">
-          {entries.length ? entries.map((entry) => <PublishedProjectCard entry={entry} key={entry.id} />) : projectShowcases.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+          {entries.map((entry) => <PublishedProjectCard entry={entry} key={entry.id} />)}
         </div>
       </Container>
     </section>

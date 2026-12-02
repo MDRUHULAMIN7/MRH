@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
-export type ProjectStatus = "draft" | "published";
+export type ProjectStatus = "ONGOING" | "COMPLETED" | "UPCOMING";
+export type ProjectPublicationStatus = "draft" | "published";
 
 export interface IProject extends Document {
   title: string;
@@ -9,6 +10,7 @@ export interface IProject extends Document {
   coverImage?: string;
   images: string[];
   status: ProjectStatus;
+  publicationStatus: ProjectPublicationStatus;
   order: number;
   createdAt: Date;
   updatedAt: Date;
@@ -41,6 +43,11 @@ const ProjectSchema = new Schema<IProject>(
       default: [],
     },
     status: {
+      type: String,
+      enum: ["ONGOING", "COMPLETED", "UPCOMING"],
+      default: "UPCOMING",
+    },
+    publicationStatus: {
       type: String,
       enum: ["draft", "published"],
       default: "draft",

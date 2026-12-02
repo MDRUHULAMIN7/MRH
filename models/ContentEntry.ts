@@ -19,6 +19,7 @@ export interface IContentEntry extends Document {
   subcategory: string;
   companyName: string;
   author: string;
+  projectStatus: "ONGOING" | "COMPLETED" | "UPCOMING";
   status: string;
   publishedAt?: Date;
   name: string;
@@ -46,6 +47,7 @@ const ContentEntrySchema = new Schema<IContentEntry>(
     subcategory: { type: String, default: "" },
     companyName: { type: String, default: "" },
     author: { type: String, default: "" },
+    projectStatus: { type: String, enum: ["ONGOING", "COMPLETED", "UPCOMING"], default: "UPCOMING" },
     status: { type: String, enum: ["draft", "published"], default: "draft" },
     publishedAt: { type: Date },
     name: { type: String, default: "" },

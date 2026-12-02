@@ -1,5 +1,6 @@
 import { dbConnect } from "@/lib/dbConnect";
 import { connection } from "next/server";
+import { revalidateTag, unstable_cache } from "next/cache";
 import { escapeSearchTerm } from "@/lib/admin-pagination";
 import { ContentEntry, type ContentType } from "@/models/ContentEntry";
 
@@ -19,6 +20,7 @@ export type PublicContentEntry = {
   subcategory: string;
   companyName: string;
   author: string;
+  projectStatus: "ONGOING" | "COMPLETED" | "UPCOMING";
   status: "published";
   publishedAt: string;
   createdAt: string;
@@ -30,6 +32,8 @@ export type PublicContentOptions = {
   pageSize?: number;
   search?: string;
   category?: string;
+  projectStatus?: "ONGOING" | "COMPLETED" | "UPCOMING" | "";
+  mediaType?: "Photos" | "Video" | "";
   sortBy?: string;
   direction?: "asc" | "desc";
 };
@@ -42,6 +46,10 @@ export type PublicContentPage = {
 };
 
 const allowedSorts = new Set(["publishedAt", "title", "createdAt", "updatedAt"]);
+export const PUBLIC_CONTENT_CACHE_TAG = "mrh-public-content";
+export function invalidatePublicContentCache() {
+  revalidateTag(PUBLIC_CONTENT_CACHE_TAG, { expire: 0 });
+}
 
 function slugify(value: string) {
   return value
@@ -56,6 +64,32 @@ function categoryField(type: PublicContentType) {
   if (type === "gallery") return "subcategory";
   return "category";
 }
+
+async function queryPublishedContent(type: PublicContentType, queryJson: string, categoryKey: string, page: number, pageSize: number, sortBy: string, direction: 1 | -1) {
+  await dbConnect();
+  const query = JSON.parse(queryJson) as Record<string, unknown>;
+  const [total, categoryValues, entries] = await Promise.all([
+    ContentEntry.countDocuments(query),
+    ContentEntry.distinct(categoryKey, { type, status: "published" }),
+    ContentEntry.find(query).sort({ [sortBy]: direction, createdAt: -1 }).skip((page - 1) * pageSize).limit(pageSize).lean(),
+  ]);
+  const items = entries.map((entry) => {
+    const title = entry.title || entry.companyName || "Untitled";
+    const slug = entry.slug || slugify(title) || entry._id.toString();
+    const createdAt = entry.createdAt?.toISOString?.() ?? "";
+    return {
+      id: entry._id.toString(), type, slug, title, subtitle: entry.subtitle || "",
+      description: entry.description || "", features: Array.isArray(entry.features) ? entry.features : [],
+      images: Array.isArray(entry.images) ? entry.images : [], mediaUrl: entry.mediaUrl || "",
+      productType: entry.productType || "other", category: entry.category || "", subcategory: entry.subcategory || "",
+      companyName: entry.companyName || "", author: entry.author || "", projectStatus: entry.projectStatus || "UPCOMING",
+      status: "published" as const, publishedAt: entry.publishedAt?.toISOString?.() ?? createdAt,
+      createdAt, updatedAt: entry.updatedAt?.toISOString?.() ?? createdAt,
+    };
+  });
+  return { items, categories: categoryValues.filter((value): value is string => Boolean(value)).sort((a, b) => a.localeCompare(b)), pagination: { page, pageSize, total, totalPages: Math.ceil(total / pageSize) } };
+}
+const cachedPublishedContent = unstable_cache(queryPublishedContent, ["mrh-cms-public-v3"], { tags: [PUBLIC_CONTENT_CACHE_TAG], revalidate: 300 });
 
 export async function listPublishedContent(
   type: PublicContentType,
@@ -82,49 +116,12 @@ export async function listPublishedContent(
     ];
   }
   if (options.category) query[entryCategoryField] = options.category;
+  if (type === "gallery" && options.mediaType) query.category = options.mediaType;
+  if (type === "project" && options.projectStatus) query.projectStatus = options.projectStatus;
 
   await connection();
   try {
-    await dbConnect();
-    const [total, categoryValues, entries] = await Promise.all([
-      ContentEntry.countDocuments(query),
-      ContentEntry.distinct(entryCategoryField, { type, status: "published" }),
-      ContentEntry.find(query)
-        .sort({ [sortBy]: direction, createdAt: -1 })
-        .skip((page - 1) * pageSize)
-        .limit(pageSize)
-        .lean(),
-    ]);
-    const items = entries.map((entry) => {
-      const title = entry.title || entry.companyName || "Untitled";
-      const slug = entry.slug || slugify(title) || entry._id.toString();
-      const createdAt = entry.createdAt?.toISOString?.() ?? "";
-      return {
-        id: entry._id.toString(),
-        type,
-        slug,
-        title,
-        subtitle: entry.subtitle || "",
-        description: entry.description || "",
-        features: Array.isArray(entry.features) ? entry.features : [],
-        images: Array.isArray(entry.images) ? entry.images : [],
-        mediaUrl: entry.mediaUrl || "",
-        productType: entry.productType || "other",
-        category: entry.category || "",
-        subcategory: entry.subcategory || "",
-        companyName: entry.companyName || "",
-        author: entry.author || "",
-        status: "published" as const,
-        publishedAt: entry.publishedAt?.toISOString?.() ?? createdAt,
-        createdAt,
-        updatedAt: entry.updatedAt?.toISOString?.() ?? createdAt,
-      };
-    });
-    return {
-      items,
-      categories: categoryValues.filter((value): value is string => Boolean(value)).sort((a, b) => a.localeCompare(b)),
-      pagination: { page, pageSize, total, totalPages: Math.ceil(total / pageSize) },
-    };
+    return await cachedPublishedContent(type, JSON.stringify(query), entryCategoryField, page, pageSize, sortBy, direction);
   } catch (error) {
     console.error(`Public ${type} content query failed:`, error);
     return {
@@ -136,8 +133,7 @@ export async function listPublishedContent(
   }
 }
 
-export async function getPublishedContentBySlug(type: PublicContentType, slug: string) {
-  await connection();
+async function queryPublishedBySlug(type: PublicContentType, slug: string) {
   await dbConnect();
   const entry = await ContentEntry.findOne({ type, status: "published", slug }).lean();
   if (!entry) return null;
@@ -150,10 +146,15 @@ export async function getPublishedContentBySlug(type: PublicContentType, slug: s
     images: Array.isArray(entry.images) ? entry.images : [], mediaUrl: entry.mediaUrl || "",
     productType: entry.productType || "other", category: entry.category || "",
     subcategory: entry.subcategory || "", companyName: entry.companyName || "",
-    author: entry.author || "", status: "published" as const,
+    author: entry.author || "", projectStatus: entry.projectStatus || "UPCOMING", status: "published" as const,
     publishedAt: entry.publishedAt?.toISOString?.() ?? createdAt,
     createdAt, updatedAt: entry.updatedAt?.toISOString?.() ?? createdAt,
   } satisfies PublicContentEntry;
+}
+const cachedPublishedBySlug = unstable_cache(queryPublishedBySlug, ["mrh-cms-detail-v2"], { tags: [PUBLIC_CONTENT_CACHE_TAG], revalidate: 300 });
+export async function getPublishedContentBySlug(type: PublicContentType, slug: string) {
+  await connection();
+  return cachedPublishedBySlug(type, slug);
 }
 
 export function getPublicListOptions(searchParams: Record<string, string | string[] | undefined>) {
@@ -169,6 +170,8 @@ export function getPublicListOptions(searchParams: Record<string, string | strin
     pageSize: Number.isFinite(pageSize) ? Math.min(24, Math.max(1, pageSize)) : 9,
     search: value("search") ?? "",
     category: value("category") ?? "",
+    projectStatus: ["ONGOING", "COMPLETED", "UPCOMING"].includes(value("projectStatus") ?? "") ? value("projectStatus") as "ONGOING" | "COMPLETED" | "UPCOMING" : "",
+    mediaType: ["Photos", "Video"].includes(value("mediaType") ?? "") ? value("mediaType") as "Photos" | "Video" : "",
     sortBy: value("sortBy") ?? "publishedAt",
     direction,
   } as const;
