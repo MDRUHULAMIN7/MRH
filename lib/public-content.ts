@@ -122,7 +122,32 @@ export async function listPublishedContent(
     ];
   }
   if (options.category && type !== "gallery") query[entryCategoryField] = options.category;
-  if (type === "gallery") query["images.0"] = { $exists: true, $not: /\.pdf(?:$|\?)/i };
+  if (type === "gallery") {
+    query.category = { $ne: "Video" };
+    query.$expr = {
+      $and: [
+        { $gt: [{ $cond: [{ $isArray: "$images" }, { $size: "$images" }, 0] }, 0] },
+        {
+          $not: [
+            {
+              $regexMatch: {
+                input: {
+                  $convert: {
+                    input: { $arrayElemAt: ["$images", 0] },
+                    to: "string",
+                    onError: "",
+                    onNull: "",
+                  },
+                },
+                regex: "\\.pdf($|[?#])",
+                options: "i",
+              },
+            },
+          ],
+        },
+      ],
+    };
+  }
   if (type === "project" && options.projectStatus) query.projectStatus = options.projectStatus;
 
   await connection();
