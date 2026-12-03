@@ -139,7 +139,7 @@ export default function AdminLayout({
   return (
     <div className="min-h-screen bg-canvas text-carbon flex flex-col md:flex-row">
       {/* Mobile Top Header */}
-      <div className="md:hidden flex items-center justify-between border-b border-graphite/20 bg-carbon text-paper px-4 py-3">
+      <div className="md:hidden flex items-center justify-between border-b border-graphite/20 bg-brand-dark text-paper px-4 py-3">
         <span className="font-heading font-bold text-sm uppercase tracking-wider text-amber">
           MRH Admin
         </span>
@@ -155,7 +155,7 @@ export default function AdminLayout({
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-[min(18rem,86vw)] flex-col overflow-y-auto bg-carbon text-paper transition-transform duration-300 ease-out md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:self-start md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-[min(18rem,86vw)] flex-col overflow-y-auto bg-brand-dark text-paper transition-transform duration-300 ease-out md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:self-start md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -181,7 +181,7 @@ export default function AdminLayout({
                 className={`flex items-center gap-3 px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                   item.active
                     ? "bg-amber text-carbon font-extrabold"
-                    : "text-steel hover:bg-graphite hover:text-paper"
+                    : "text-steel hover:bg-brand-deep hover:text-paper"
                 }`}
               >
                 <Icon className="size-4 shrink-0" />
@@ -207,7 +207,7 @@ export default function AdminLayout({
       {/* Backdrop for mobile */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 transition-opacity duration-300 md:hidden"
+          className="fixed inset-0 z-30 bg-brand-deep/60 transition-opacity duration-300 md:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
@@ -216,7 +216,7 @@ export default function AdminLayout({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
-        <header className="flex min-h-16 items-center justify-between gap-3 border-b border-graphite/15 bg-paper px-3 py-3 sm:px-6">
+        <header className="flex min-h-16 items-center justify-between gap-3 border-b border-graphite/15 bg-surface px-3 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <span className="text-xs font-bold uppercase tracking-widest text-carbon/50">
               Admin Portal

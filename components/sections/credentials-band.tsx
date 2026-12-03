@@ -40,7 +40,7 @@ export function CredentialsBand() {
               assignment requires.
             </p>
           </div>
-          <ul className="grid gap-px bg-carbon/15 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid gap-px bg-brand-dark/15 sm:grid-cols-2 xl:grid-cols-4">
             {credentials.map(({ Icon, title, text }) => (
               <li className="bg-canvas p-5" key={title}>
                 <Icon aria-hidden="true" className="size-5 text-amber-deep" />

@@ -28,15 +28,15 @@ const sizes: Record<ButtonSize, string> = {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-amber bg-amber text-carbon hover:border-white hover:bg-white hover:-translate-y-0.5",
-  light: "border-paper bg-paper text-carbon hover:border-amber hover:bg-amber hover:-translate-y-0.5",
+    "border-amber bg-amber text-carbon hover:border-white hover:bg-surface hover:-translate-y-0.5",
+  light: "border-paper bg-surface text-carbon hover:border-amber hover:bg-amber hover:-translate-y-0.5",
   outline:
     "border-current bg-transparent text-current hover:border-amber hover:bg-amber hover:text-carbon hover:-translate-y-0.5",
   ghost: "border-transparent bg-transparent text-current hover:text-amber",
   destructive:
     "border-red-600 bg-red-600 text-white hover:bg-red-700 hover:border-red-700 hover:-translate-y-0.5",
   secondary:
-    "border-graphite/20 bg-graphite/5 text-carbon hover:bg-graphite/10 hover:border-graphite/30 hover:-translate-y-0.5",
+    "border-graphite/20 bg-brand-deep/5 text-carbon hover:bg-brand-deep/10 hover:border-graphite/30 hover:-translate-y-0.5",
 };
 
 type LinkButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {

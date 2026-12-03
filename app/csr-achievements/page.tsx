@@ -82,17 +82,17 @@ export default function CsrAchievementsPage() {
         titleSize="compact"
       />
 
-      <section className="bg-paper py-16 md:py-24">
+      <section className="bg-surface py-16 md:py-24">
         <Container>
           <SectionHeading
             eyebrow="Our Commitment"
             title="Better outcomes start with responsible choices."
           />
-          <div className="mt-12 grid gap-px bg-carbon/14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-px bg-brand-dark/14 sm:grid-cols-2 lg:grid-cols-4">
             {commitments.map(({ Icon, title, text }, index) => (
-              <article className="group bg-white/75 p-7 md:p-8" key={title}>
+              <article className="group bg-surface/75 p-7 md:p-8" key={title}>
                 <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center bg-carbon text-amber transition-colors group-hover:bg-amber group-hover:text-carbon">
+                  <span className="grid size-12 place-items-center bg-brand-dark text-amber transition-colors group-hover:bg-amber group-hover:text-carbon">
                     <Icon aria-hidden="true" className="size-6" />
                   </span>
                   <span className="section-label text-carbon/35">
@@ -111,7 +111,7 @@ export default function CsrAchievementsPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-24">
+      <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-24">
         <div
           aria-hidden="true"
           className="blueprint-grid-dark absolute inset-0 opacity-55"
@@ -131,9 +131,9 @@ export default function CsrAchievementsPage() {
                 initiatives focused, practical and reviewable.
               </p>
             </div>
-            <ol className="grid gap-px bg-white/14 sm:grid-cols-2">
+            <ol className="grid gap-px bg-surface/14 sm:grid-cols-2">
               {impactSteps.map((step) => (
-                <li className="bg-carbon/95 p-7" key={step.number}>
+                <li className="bg-brand-dark/95 p-7" key={step.number}>
                   <div className="flex items-center justify-between">
                     <span className="section-label text-amber">
                       {step.number}
@@ -176,7 +176,7 @@ export default function CsrAchievementsPage() {
               View Credentials
             </LinkButton>
           </div>
-          <div className="border border-carbon/14 bg-paper p-7 md:p-9">
+          <div className="border border-carbon/14 bg-surface p-7 md:p-9">
             <ClipboardCheck
               aria-hidden="true"
               className="size-10 text-amber-deep"

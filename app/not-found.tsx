@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 
 export default function NotFound() {
   return (
-    <section className="relative grid min-h-[70vh] place-items-center overflow-hidden bg-carbon pb-16 pt-[calc(var(--header-height)+4rem)] text-paper">
+    <section className="relative grid min-h-[70vh] place-items-center overflow-hidden bg-brand-dark pb-16 pt-[calc(var(--header-height)+4rem)] text-paper">
       <div
         aria-hidden="true"
         className="blueprint-grid-dark absolute inset-0"
@@ -18,7 +18,7 @@ export default function NotFound() {
           approved for publication.
         </p>
         <Link
-          className="mt-8 inline-flex min-h-12 items-center justify-center border border-amber bg-amber px-6 font-bold text-carbon hover:bg-paper"
+          className="mt-8 inline-flex min-h-12 items-center justify-center border border-amber bg-amber px-6 font-bold text-carbon hover:bg-surface"
           href="/"
         >
           Return Home

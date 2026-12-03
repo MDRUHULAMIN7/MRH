@@ -1,8 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Container } from "@/components/ui/container";
-import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 
 function SocialIcon({ label }: { readonly label: string }) {
@@ -47,12 +47,20 @@ function SocialIcon({ label }: { readonly label: string }) {
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden bg-carbon pb-8 pt-16 text-paper md:pt-20">
+    <footer className="relative overflow-hidden bg-brand-dark pb-8 pt-16 text-paper md:pt-20">
       <div
         aria-hidden="true"
         className="blueprint-grid-dark absolute inset-0 opacity-60"
       />
-      <Container className="relative">
+      <Image
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[28rem] w-[25rem] -translate-x-1/2 -translate-y-1/2 object-contain opacity-[0.12] mix-blend-screen"
+        height={1365}
+        src="/media/bangladesh-outline-ivory.png"
+        width={1200}
+      />
+      <Container className="relative z-10">
         <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.2fr_0.7fr_0.75fr_1.1fr]">
           <div>
             <BrandLogo prominent />
@@ -99,16 +107,6 @@ export function SiteFooter() {
                     href={item.href}
                   >
                     {item.label}
-                  </Link>
-                </li>
-              ))}
-              {services.filter((service) => !["construction", "infrastructure", "supply-procurement"].includes(service.id)).map((service) => (
-                <li key={service.id}>
-                  <Link
-                    className="transition-colors hover:text-amber"
-                    href={`/services/${service.id}`}
-                  >
-                    {service.shortTitle}
                   </Link>
                 </li>
               ))}

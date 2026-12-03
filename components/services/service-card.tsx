@@ -13,7 +13,7 @@ export function ServiceCard({
   return (
     <article
       className={cn(
-        "group relative h-full overflow-hidden border border-carbon/14 bg-white/55 p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-amber-deep/45 hover:shadow-[0_20px_50px_rgb(11_13_15/.1)]",
+        "group relative h-full overflow-hidden border border-carbon/14 bg-surface/55 p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-amber-deep/45 hover:shadow-[0_20px_50px_rgb(11_13_15/.1)]",
         !compact && "md:p-8",
       )}
     >

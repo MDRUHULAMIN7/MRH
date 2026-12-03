@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 export type TableOption = { value: string; label: string };
-const controlClass = "min-h-10 w-full border border-graphite/20 bg-paper px-3 text-sm text-carbon outline-none transition-colors sm:w-auto";
+const controlClass = "min-h-10 w-full border border-graphite/20 bg-surface px-3 text-sm text-carbon outline-none transition-colors sm:w-auto";
 
 export function TableControls({
   search, onSearch, sortBy, onSortBy, sortOptions, direction, onDirection,
@@ -16,7 +16,7 @@ export function TableControls({
   filter: string; onFilter: (value: string) => void; filterOptions?: TableOption[];
   extraFilter?: string; onExtraFilter?: (value: string) => void; extraFilterOptions?: TableOption[];
 }) {
-  return <div className="grid gap-2 border border-graphite/12 bg-paper p-3 sm:grid-cols-2 sm:p-4 lg:flex lg:flex-wrap">
+  return <div className="grid gap-2 border border-graphite/12 bg-surface p-3 sm:grid-cols-2 sm:p-4 lg:flex lg:flex-wrap">
     <SearchField key={search} search={search} onSearch={onSearch}/>
     {filterOptions?.length ? <select aria-label="Filter records" className={controlClass} onChange={(event) => onFilter(event.target.value)} value={filter}>{filterOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select> : null}
     {extraFilterOptions?.length && onExtraFilter ? <select aria-label="Filter by project status" className={controlClass} onChange={(event) => onExtraFilter(event.target.value)} value={extraFilter ?? ""}>{extraFilterOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select> : null}
@@ -39,7 +39,7 @@ export function TablePagination({ page, totalPages, total, onPage, pageSize, onP
   page: number; totalPages: number; total: number; onPage: (page: number) => void;
   pageSize: number; onPageSize: (value: number) => void;
 }) {
-  return <div className="flex flex-col gap-3 border border-graphite/12 bg-paper p-3 text-xs text-carbon/65 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+  return <div className="flex flex-col gap-3 border border-graphite/12 bg-surface p-3 text-xs text-carbon/65 sm:flex-row sm:items-center sm:justify-between sm:p-4">
     <span>{total === 0 ? "No records" : `Showing ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total}`}</span>
     <div className="flex flex-wrap items-center gap-2 sm:justify-end">
       <label className="flex items-center gap-2">Rows per page<select aria-label="Rows per page" className={controlClass} onChange={(event) => onPageSize(Number(event.target.value))} value={pageSize}>{[10, 25, 50].map((size) => <option key={size} value={size}>{size}</option>)}</select></label>

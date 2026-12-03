@@ -18,6 +18,29 @@ export function SiteChrome({ children }: { readonly children: ReactNode }) {
   const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
 
   useEffect(() => {
+    let active = true;
+    const applyTheme = (theme: { darkStart: string; darkEnd: string; lightSurface: string }) => {
+      const root = document.documentElement;
+      root.style.setProperty("--mrh-dark-start", theme.darkStart);
+      root.style.setProperty("--mrh-dark-end", theme.darkEnd);
+      root.style.setProperty("--mrh-light-surface", theme.lightSurface);
+    };
+    const onThemeChange = (event: Event) => {
+      const theme = (event as CustomEvent<{ darkStart: string; darkEnd: string; lightSurface: string }>).detail;
+      if (theme) applyTheme(theme);
+    };
+    window.addEventListener("mrh-theme-change", onThemeChange);
+    void fetch("/api/site/theme", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((theme) => { if (active && theme) applyTheme(theme); })
+      .catch(() => {});
+    return () => {
+      active = false;
+      window.removeEventListener("mrh-theme-change", onThemeChange);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     const onToast = (event: Event) => {
       const detail = (event as CustomEvent<{ message: string; tone?: "success" | "error" }>).detail;
       setToast({ message: detail.message, tone: detail.tone ?? "success" });
@@ -145,7 +168,7 @@ export function SiteChrome({ children }: { readonly children: ReactNode }) {
       <main id="main-content">{children}</main>
       <SiteFooter />
       <ContactLauncher />
-      {toast ? <div className={`fixed right-5 top-5 z-[120] max-w-sm border px-5 py-4 text-sm font-semibold shadow-lg ${toast.tone === "error" ? "border-red-300 bg-red-50 text-red-800" : "border-amber-deep bg-paper text-carbon"}`} role="status" aria-live="polite">{toast.message}</div> : null}
+      {toast ? <div className={`fixed right-5 top-5 z-[120] max-w-sm border px-5 py-4 text-sm font-semibold shadow-lg ${toast.tone === "error" ? "border-red-300 bg-red-50 text-red-800" : "border-amber-deep bg-surface text-carbon"}`} role="status" aria-live="polite">{toast.message}</div> : null}
     </>
   );
 }

@@ -3,7 +3,7 @@ import { ProcessLine } from "@/components/motion/process-line";
 
 export function HowWeWork() {
   return (
-    <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
       <div
         aria-hidden="true"
         className="blueprint-grid-dark absolute inset-0"

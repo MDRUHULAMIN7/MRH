@@ -5,10 +5,10 @@ import { LinkButton } from "@/components/ui/button";
 
 export function LeadershipNote() {
   return (
-    <section className="overflow-hidden bg-paper py-16 md:py-20 lg:py-24">
+    <section className="overflow-hidden bg-surface py-16 md:py-20 lg:py-24">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-center lg:gap-20">
-          <div className="clip-angle-reverse blueprint-grid relative aspect-[4/5] overflow-hidden bg-graphite text-amber">
+          <div className="clip-angle-reverse blueprint-grid relative aspect-[4/5] overflow-hidden bg-brand-deep text-amber">
             <BlueprintMark className="absolute -right-12 -top-12 w-[90%] opacity-30" />
             <div className="absolute inset-0 grid place-items-center">
               <div className="grid size-40 place-items-center border border-amber/60 font-heading text-6xl font-black tracking-[-0.08em] text-paper md:size-52 md:text-8xl">

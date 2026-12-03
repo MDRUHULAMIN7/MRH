@@ -42,10 +42,10 @@ function MetricCard({ title, value, detail, icon: Icon, href, loading, accent = 
   accent?: boolean;
 }) {
   return (
-    <article className={`group relative overflow-hidden border p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgb(11_13_15/.08)] sm:p-5 ${accent ? "border-amber/35 bg-carbon text-paper" : "border-carbon/12 bg-paper text-carbon"}`}>
+    <article className={`group relative overflow-hidden border p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgb(11_13_15/.08)] sm:p-5 ${accent ? "border-amber/35 bg-brand-dark text-paper" : "border-carbon/12 bg-surface text-carbon"}`}>
       <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-0.5 ${accent ? "bg-amber" : "bg-transparent transition-colors group-hover:bg-amber"}`} />
       <div className="flex items-start justify-between gap-3">
-        <div className={`grid size-9 place-items-center border ${accent ? "border-amber/20 bg-amber/10 text-amber" : "border-carbon/8 bg-white text-amber-deep"}`}><Icon aria-hidden="true" className="size-4.5" /></div>
+        <div className={`grid size-9 place-items-center border ${accent ? "border-amber/20 bg-amber/10 text-amber" : "border-carbon/8 bg-surface text-amber-deep"}`}><Icon aria-hidden="true" className="size-4.5" /></div>
         <ArrowUpRight aria-hidden="true" className={`size-4 ${accent ? "text-paper/35" : "text-carbon/30"}`} />
       </div>
       <p className={`mt-4 text-[11px] font-bold uppercase tracking-[.13em] ${accent ? "text-paper/60" : "text-carbon/55"}`}>{title}</p>
@@ -124,12 +124,12 @@ export default function AdminDashboardPage() {
 
       {data ? <DashboardAnalytics activity={data.publishingActivity} contentMix={data.contentMix} /> : loading ? (
         <section aria-label="Loading analytics" className="grid gap-4 xl:grid-cols-[1.35fr_1fr]">
-          {[0, 1].map((item) => <div aria-hidden="true" className="h-[21rem] animate-pulse border border-carbon/10 bg-white/50" key={item} />)}
+          {[0, 1].map((item) => <div aria-hidden="true" className="h-[21rem] animate-pulse border border-carbon/10 bg-surface/50" key={item} />)}
         </section>
       ) : null}
 
       <section className="grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
-        <div className="border border-carbon/12 bg-paper p-5 sm:p-6">
+        <div className="border border-carbon/12 bg-surface p-5 sm:p-6">
           <div className="flex items-center gap-2"><Sparkles aria-hidden="true" className="size-4 text-amber-deep" /><h2 className="font-heading text-sm font-bold uppercase tracking-wide text-carbon">Publishing workflow</h2></div>
           <ul className="mt-4 grid gap-3 text-sm leading-6 text-carbon/70 sm:grid-cols-2">
             <li><span className="font-semibold text-carbon">Draft</span> content stays in the admin portal until it is published.</li>
@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
             <li>Review contact messages in the inbox card above.</li>
           </ul>
         </div>
-        <div className="flex flex-col justify-between gap-4 border border-graphite bg-carbon p-5 text-paper sm:p-6">
+        <div className="flex flex-col justify-between gap-4 border border-graphite bg-brand-dark p-5 text-paper sm:p-6">
           <div><p className="section-label text-amber">Quick access</p><h2 className="mt-2 font-heading text-lg font-bold">Keep your sections current.</h2></div>
           <div className="grid grid-cols-2 gap-2 text-sm">
             {[

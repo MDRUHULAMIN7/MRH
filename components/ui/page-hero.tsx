@@ -16,8 +16,8 @@ type PageHeroProps = {
   readonly eyebrow: string;
   readonly title: string;
   readonly description?: string;
-  readonly image: string;
-  readonly imageAlt: string;
+  readonly image?: string;
+  readonly imageAlt?: string;
   readonly coordinate?: string;
   readonly breadcrumbs?: readonly BreadcrumbItem[];
   readonly breadcrumbSize?: BreadcrumbSize;
@@ -94,15 +94,15 @@ export function PageHero({
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden bg-carbon text-paper",
+        "relative overflow-hidden bg-brand-dark text-paper",
         spacing === "roomy"
           ? "pb-14 pt-[calc(var(--header-height)+4rem)] md:pb-20 md:pt-[calc(var(--header-height)+5rem)]"
           : "pb-10 pt-[calc(var(--header-height)+3rem)] md:pb-14 md:pt-[calc(var(--header-height)+4rem)]",
       )}
     >
-      <Image
+      {image ? <Image
         ref={imageRef}
-        alt={imageAlt}
+        alt={imageAlt ?? ""}
         className={cn(
           "object-cover object-center will-change-transform",
           imageTreatment === "light" ? "opacity-55" : "opacity-28",
@@ -111,14 +111,14 @@ export function PageHero({
         priority
         sizes="100vw"
         src={image}
-      />
+      /> : null}
       <div
         aria-hidden="true"
         className={cn(
           "absolute inset-0 bg-linear-to-r",
           imageTreatment === "light"
-            ? "from-carbon/80 via-carbon/64 to-carbon/22"
-            : "from-carbon via-carbon/92 to-carbon/42",
+            ? "from-brand-deep/80 via-brand-deep/64 to-brand-deep/22"
+            : "from-brand-deep via-brand-deep/92 to-brand-deep/42",
         )}
       />
       <div

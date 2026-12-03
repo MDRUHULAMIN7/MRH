@@ -121,7 +121,7 @@ export default function AboutPage() {
         titleSize="compact"
       />
 
-      <section className="bg-paper py-16 md:py-20 lg:py-24">
+      <section className="bg-surface py-16 md:py-20 lg:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -184,7 +184,7 @@ export default function AboutPage() {
               <h2 className="display-heading mt-6 text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[0.97]">
                 From Jashore to Projects Across Bangladesh
               </h2>
-              <div className="relative mt-9 aspect-[4/3] overflow-hidden bg-graphite">
+              <div className="relative mt-9 aspect-[4/3] overflow-hidden bg-brand-deep">
                 <Image
                   alt="Bridge and approach road representing infrastructure delivery in Bangladesh"
                   className="object-cover saturate-[.78]"
@@ -220,7 +220,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
         <div
           aria-hidden="true"
           className="blueprint-grid-dark absolute inset-0 opacity-45"
@@ -258,7 +258,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden border border-white/14 bg-graphite">
+              <div className="relative aspect-[4/3] overflow-hidden border border-white/14 bg-brand-deep">
                 <Image
                   alt="Construction professionals reviewing a project plan"
                   className="object-cover saturate-[.68]"
@@ -268,7 +268,7 @@ export default function AboutPage() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-carbon/62 via-transparent to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-brand-deep/62 via-transparent to-transparent"
                 />
               </div>
             </div>
@@ -276,10 +276,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-16 md:py-20 lg:py-24">
+      <section className="bg-surface py-16 md:py-20 lg:py-24">
         <Container>
           <SectionKicker>Vision, Mission &amp; Philosophy</SectionKicker>
-          <div className="mt-8 grid gap-px border border-carbon/16 bg-carbon/16 lg:grid-cols-3">
+          <div className="mt-8 grid gap-px border border-carbon/16 bg-brand-dark/16 lg:grid-cols-3">
             {principles.map((item) => (
               <article className="bg-canvas p-7 md:p-8" key={item.label}>
                 <h2 className="section-label text-amber-deep">{item.label}</h2>
@@ -297,7 +297,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-carbon py-16 text-paper md:py-20 lg:py-24">
+      <section className="bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
         <Container>
           <SectionKicker dark>Company Strengths</SectionKicker>
           <div className="mt-8 border-y border-white/14">

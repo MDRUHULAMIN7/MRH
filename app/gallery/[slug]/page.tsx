@@ -54,15 +54,15 @@ export default async function GalleryDetailsPage({ params }: Props) {
         title={media.title}
         titleSize="compact"
       />
-      <section className="bg-paper py-12 md:py-20">
+      <section className="bg-surface py-12 md:py-20">
         <Container className="max-w-5xl">
           {isVideo && media.mediaUrl ? (
             embedUrl ? (
-              <div className="aspect-video overflow-hidden bg-carbon">
+              <div className="aspect-video overflow-hidden bg-brand-dark">
                 <iframe className="size-full" src={embedUrl} title={media.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
               </div>
             ) : (
-              <video className="aspect-video w-full bg-carbon" controls poster={image} src={media.mediaUrl} />
+              <video className="aspect-video w-full bg-brand-dark" controls poster={image} src={media.mediaUrl} />
             )
           ) : media.images.length ? (
             <ImageSlider images={media.images} title={media.title} />

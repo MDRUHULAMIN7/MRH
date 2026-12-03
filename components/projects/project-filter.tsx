@@ -56,7 +56,7 @@ export function ProjectFilter({
       ) : (
         <div
           aria-live="polite"
-          className="mt-10 border border-white/14 bg-white/5 p-8 text-paper"
+          className="mt-10 border border-white/14 bg-surface/5 p-8 text-paper"
         >
           <h2 className="font-heading text-2xl font-bold">
             No verified {active} projects are published yet.

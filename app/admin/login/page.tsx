@@ -46,9 +46,9 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-canvas flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-paper border border-graphite/20 p-8 shadow-sm">
+      <div className="w-full max-w-md bg-surface border border-graphite/20 p-8 shadow-sm">
         <div className="mb-8 text-center">
-          <div className="inline-flex items-center justify-center size-12 bg-carbon text-amber mb-3">
+          <div className="inline-flex items-center justify-center size-12 bg-brand-dark text-amber mb-3">
             <Lock className="size-5" />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-carbon uppercase font-heading">

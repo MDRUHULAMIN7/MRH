@@ -69,17 +69,17 @@ export function DashboardAnalytics({ activity, contentMix }: { activity: Activit
         <p className="text-xs font-medium text-carbon/55">Live CMS totals · last 6 months</p>
       </div>
       <div className="grid gap-4 xl:grid-cols-[1.35fr_1fr]">
-        <article className="border border-carbon/12 bg-paper p-4 sm:p-6">
+        <article className="border border-carbon/12 bg-surface p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div><h3 className="font-heading text-base font-bold text-carbon">Publishing activity</h3><p className="mt-1 text-xs text-carbon/55">Published items by month</p></div>
-            <span className="border border-carbon/10 bg-white px-2.5 py-1 text-[11px] font-semibold text-carbon/65">6 months</span>
+            <span className="border border-carbon/10 bg-surface px-2.5 py-1 text-[11px] font-semibold text-carbon/65">6 months</span>
           </div>
           <div aria-label="Bar chart of published items by month" className="relative mt-5 h-56 sm:h-64" role="img"><Bar aria-hidden="true" data={monthData} options={barOptions} />{activity.every((month) => month.count === 0) && <span className="pointer-events-none absolute inset-0 grid place-items-center text-xs font-medium text-carbon/45">No publishing activity in this period</span>}</div>
         </article>
-        <article className="border border-graphite bg-carbon p-4 text-paper shadow-[0_16px_40px_rgb(11_13_15/.12)] sm:p-6">
+        <article className="border border-graphite bg-brand-dark p-4 text-paper shadow-[0_16px_40px_rgb(11_13_15/.12)] sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div><h3 className="font-heading text-base font-bold">Content mix</h3><p className="mt-1 text-xs text-paper/55">Records across CMS sections</p></div>
-            <span className="border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-paper/75">{total} total</span>
+            <span className="border border-white/12 bg-surface/5 px-2.5 py-1 text-[11px] font-semibold text-paper/75">{total} total</span>
           </div>
           <div aria-label="Doughnut chart of content records by section" className="relative mt-5 h-64" role="img"><Doughnut aria-hidden="true" data={mixData} options={doughnutOptions} />{total === 0 && <span className="pointer-events-none absolute inset-0 grid place-items-center text-xs font-medium text-paper/55">No content added yet</span>}</div>
         </article>

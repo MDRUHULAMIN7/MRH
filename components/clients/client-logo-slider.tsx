@@ -14,7 +14,7 @@ export function ClientLogoSlider({
   return (
     <section
       aria-label="Clients and business associates"
-      className="border-y border-carbon/14 bg-paper py-8 md:py-10"
+      className="border-y border-carbon/14 bg-surface py-8 md:py-10"
     >
       <Container>
         <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
@@ -41,7 +41,7 @@ export function ClientLogoSlider({
               return (
                 <li
                   aria-hidden={duplicate || undefined}
-                  className="grid h-28 w-64 shrink-0 place-items-center border border-carbon/12 bg-white px-8 md:h-32"
+                  className="grid h-28 w-64 shrink-0 place-items-center border border-carbon/12 bg-surface px-8 md:h-32"
                   key={`${logo.id}-${index}`}
                 >
                   <Image

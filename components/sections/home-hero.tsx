@@ -169,7 +169,7 @@ export function HomeHero() {
       aria-label="Featured services"
       aria-live="off"
       aria-roledescription="automatic slideshow"
-      className="home-hero-height noise-overlay relative isolate flex items-center overflow-hidden bg-carbon text-paper"
+      className="home-hero-height noise-overlay relative isolate flex items-center overflow-hidden bg-brand-dark text-paper"
       data-active-slide={activeSlide.id}
       role="region"
     >
@@ -272,7 +272,7 @@ export function HomeHero() {
             data-hero-copy
           >
             <Link
-              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-amber bg-amber px-4 py-2.5 text-sm font-bold text-carbon transition-colors hover:border-paper hover:bg-paper sm:min-h-12 sm:justify-start sm:px-5 sm:py-3"
+              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-amber bg-amber px-4 py-2.5 text-sm font-bold text-carbon transition-colors hover:border-paper hover:bg-surface sm:min-h-12 sm:justify-start sm:px-5 sm:py-3"
               href={activeSlide.primaryCta.href}
             >
               {activeSlide.primaryCta.label}
@@ -282,7 +282,7 @@ export function HomeHero() {
               />
             </Link>
             <Link
-              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-paper/70 bg-carbon/18 px-4 py-2.5 text-sm font-bold text-paper backdrop-blur-[2px] transition-colors hover:border-amber hover:bg-amber hover:text-carbon sm:min-h-12 sm:justify-start sm:px-5 sm:py-3"
+              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 border border-paper/70 bg-brand-dark/18 px-4 py-2.5 text-sm font-bold text-paper backdrop-blur-[2px] transition-colors hover:border-amber hover:bg-amber hover:text-carbon sm:min-h-12 sm:justify-start sm:px-5 sm:py-3"
               href={activeSlide.secondaryCta.href}
             >
               {activeSlide.secondaryCta.label}
@@ -296,7 +296,7 @@ export function HomeHero() {
       </div>
 
       <div className="absolute inset-x-0 bottom-0 z-30">
-        <div aria-hidden="true" className="h-px bg-white/20">
+        <div aria-hidden="true" className="h-px bg-surface/20">
           <div ref={progressRef} className="h-px origin-left bg-amber" />
         </div>
       </div>

@@ -92,8 +92,8 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 text-paper transition-[background-color,border-color,box-shadow] duration-300",
         prominent
-          ? "bg-linear-to-b from-carbon/80 to-transparent"
-          : "border-b border-white/10 bg-carbon/94 shadow-[0_10px_35px_rgb(0_0_0/.18)] backdrop-blur-xl",
+          ? "bg-linear-to-b from-brand-deep/80 to-transparent"
+          : "forest-gradient-glass border-b border-white/10 shadow-[0_10px_35px_rgb(0_0_0/.18)] backdrop-blur-xl",
       )}
       data-scrolled={!prominent}
     >
@@ -134,7 +134,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            className="ml-3 inline-flex min-h-11 items-center border border-amber bg-amber px-4 text-sm font-extrabold text-carbon transition-colors hover:border-paper hover:bg-paper"
+            className="ml-3 inline-flex min-h-11 items-center border border-amber bg-amber px-4 text-sm font-extrabold text-carbon transition-colors hover:border-paper hover:bg-surface"
             href="/quotation"
           >
             Request a Quotation
@@ -164,7 +164,7 @@ export function SiteHeader() {
         ref={panelRef}
         aria-hidden={!menuOpen}
         aria-modal={menuOpen ? "true" : undefined}
-        className="mobile-navigation-panel fixed left-0 top-20 z-40 h-[calc(100dvh-5rem)] w-screen overflow-y-auto bg-carbon px-[calc(var(--page-gutter)+0.35rem)] pb-10 pt-4 text-paper xl:hidden"
+        className="mobile-navigation-panel fixed left-0 top-20 z-40 h-[calc(100dvh-5rem)] w-screen overflow-y-auto bg-brand-dark px-[calc(var(--page-gutter)+0.35rem)] pb-10 pt-4 text-paper xl:hidden"
         data-open={menuOpen}
         id="mobile-navigation"
         inert={!menuOpen}
@@ -197,7 +197,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            className="group mt-5 inline-flex min-h-14 items-center justify-between gap-4 bg-amber px-5 font-heading text-base font-extrabold text-carbon transition-colors hover:bg-paper"
+            className="group mt-5 inline-flex min-h-14 items-center justify-between gap-4 bg-amber px-5 font-heading text-base font-extrabold text-carbon transition-colors hover:bg-surface"
             href="/quotation"
             onClick={() => setMenuOpen(false)}
           >

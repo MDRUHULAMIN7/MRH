@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         title={service.title}
         titleSize="compact"
       />
-      <section className="bg-paper py-16 md:py-24">
+      <section className="bg-surface py-16 md:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch lg:gap-20">
           <div>
             <p className="section-label text-amber-deep">Service Overview</p>
@@ -108,7 +108,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
           </div>
           <aside className="h-full">
-            <div className="relative aspect-[4/5] overflow-hidden bg-graphite lg:h-full lg:aspect-auto">
+            <div className="relative aspect-[4/5] overflow-hidden bg-brand-deep lg:h-full lg:aspect-auto">
               <Image
                 alt={service.imageAlt}
                 className="object-cover saturate-[.78]"

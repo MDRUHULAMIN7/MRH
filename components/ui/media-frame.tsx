@@ -21,7 +21,7 @@ export function MediaFrame({
   sizes = "(max-width: 768px) 100vw, 50vw",
 }: MediaFrameProps) {
   return (
-    <figure className={cn("relative overflow-hidden bg-graphite", className)}>
+    <figure className={cn("relative overflow-hidden bg-brand-deep", className)}>
       <Image
         alt={alt}
         className={cn("object-cover", imageClassName)}
@@ -32,7 +32,7 @@ export function MediaFrame({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-carbon/55 via-transparent to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-brand-deep/55 via-transparent to-transparent"
       />
       <span
         aria-hidden="true"

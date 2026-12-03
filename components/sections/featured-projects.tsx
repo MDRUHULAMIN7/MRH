@@ -6,7 +6,7 @@ import type { PublicContentEntry } from "@/lib/public-content";
 export function FeaturedProjects({ entries = [] }: { entries?: PublicContentEntry[] }) {
   if (entries.length === 0) return null;
   return (
-    <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
       <div
         aria-hidden="true"
         className="blueprint-grid-dark absolute inset-0 opacity-70"

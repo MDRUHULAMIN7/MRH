@@ -56,7 +56,7 @@ export function QuotationForm() {
 
   return (
     <form
-      className="border border-carbon/18 bg-white/65 p-5 shadow-[12px_12px_0_rgb(11_13_15/.07)] sm:p-8 lg:p-10"
+      className="border border-carbon/18 bg-surface/65 p-5 shadow-[12px_12px_0_rgb(11_13_15/.07)] sm:p-8 lg:p-10"
       noValidate
       onSubmit={handleSubmit(async (values) => {
         setSubmitting(true);

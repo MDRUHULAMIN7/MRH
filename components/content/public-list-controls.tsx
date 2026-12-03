@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import type { PublicContentPage } from "@/lib/public-content";
 
-const lightFieldClass = "min-h-11 w-full border border-carbon/18 bg-white px-3 text-sm text-carbon outline-none sm:w-auto";
-const darkFieldClass = "min-h-11 w-full border border-white/18 bg-carbon px-3 text-sm text-paper outline-none sm:w-auto";
+const lightFieldClass = "min-h-11 w-full border border-carbon/18 bg-surface px-3 text-sm text-carbon outline-none sm:w-auto";
+const darkFieldClass = "min-h-11 w-full border border-white/18 bg-brand-dark px-3 text-sm text-paper outline-none sm:w-auto";
 
 export function PublicListControls({
   action, search, category, categories, sortBy, direction, pageSize,
@@ -28,7 +28,7 @@ export function PublicListControls({
     <form
       action={action}
       data-color-scheme={dark ? "dark" : undefined}
-      className={`mb-6 grid gap-2 border p-3 sm:grid-cols-2 sm:p-4 lg:flex lg:flex-wrap ${dark ? "border-white/12 bg-graphite/70" : "border-carbon/12 bg-white/65"}`}
+      className={`mb-6 grid gap-2 border p-3 sm:grid-cols-2 sm:p-4 lg:flex lg:flex-wrap ${dark ? "border-white/12 bg-brand-deep/70" : "border-carbon/12 bg-surface/65"}`}
     >
       <input name="projectStatus" type="hidden" value={projectStatus} />
       {action !== "/gallery" && <input name="mediaType" type="hidden" value={mediaType} />}
@@ -90,7 +90,7 @@ export function PublicPagination({
     return `${action}?${params.toString()}`;
   };
   return (
-    <div data-color-scheme={dark ? "dark" : undefined} className={`mt-8 flex flex-col gap-3 border p-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:p-4 ${dark ? "border-white/12 bg-graphite/70 text-paper/70" : "border-carbon/12 bg-white/65 text-carbon/65"}`}>
+    <div data-color-scheme={dark ? "dark" : undefined} className={`mt-8 flex flex-col gap-3 border p-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:p-4 ${dark ? "border-white/12 bg-brand-deep/70 text-paper/70" : "border-carbon/12 bg-surface/65 text-carbon/65"}`}>
       <span>{pagination.total === 0 ? "No results" : `Showing ${(pagination.page - 1) * pageSize + 1}–${Math.min(pagination.page * pageSize, pagination.total)} of ${pagination.total}`}</span>
       <div className="flex flex-wrap items-center gap-2 sm:justify-end">
         <form action={action} className="flex flex-wrap items-center gap-2">
@@ -110,5 +110,5 @@ export function PublicPagination({
 }
 
 export function ContentUnavailable({ message }: { message?: string }) {
-  return <div role={message ? "alert" : undefined} className="border border-carbon/14 bg-white/60 px-5 py-12 text-center"><p className="font-heading text-xl font-bold text-carbon">{message ? "Content could not be loaded" : "Nothing published here yet"}</p><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-graphite/65">{message ?? "New items appear here after an administrator publishes them."}</p></div>;
+  return <div role={message ? "alert" : undefined} className="border border-carbon/14 bg-surface/60 px-5 py-12 text-center"><p className="font-heading text-xl font-bold text-carbon">{message ? "Content could not be loaded" : "Nothing published here yet"}</p><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-graphite/65">{message ?? "New items appear here after an administrator publishes them."}</p></div>;
 }

@@ -252,11 +252,11 @@ export default function AdminGalleryPage() {
 
       {/* Media Grid */}
       {loading ? (
-        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-paper text-sm text-carbon/65">
+        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-surface text-sm text-carbon/65">
           <Loader2 className="size-5 animate-spin text-amber-deep" /> Loading gallery…
         </div>
       ) : error ? null : items.length === 0 ? (
-        <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
+        <div className="border border-graphite/15 bg-surface px-5 py-12 text-center">
           <ImageIcon className="size-8 text-carbon/30 mx-auto mb-2" />
           <p className="text-sm font-semibold text-carbon">{search ? "No matching gallery assets" : "No gallery assets yet"}</p>
           <p className="text-xs text-carbon/60 mt-1">
@@ -268,9 +268,9 @@ export default function AdminGalleryPage() {
           {items.map((item) => (
             <div
               key={item._id}
-              className="border border-graphite/20 bg-paper overflow-hidden flex flex-col group transition-shadow hover:shadow-md"
+              className="border border-graphite/20 bg-surface overflow-hidden flex flex-col group transition-shadow hover:shadow-md"
             >
-              <div className="relative aspect-video bg-graphite/10">
+              <div className="relative aspect-video bg-brand-deep/10">
                 <Image
                   src={item.imageUrl}
                   alt={item.caption || "Gallery asset"}
@@ -279,7 +279,7 @@ export default function AdminGalleryPage() {
                   unoptimized
                 />
                 <div className="absolute top-2 left-2">
-                  <Badge variant="outline" className="bg-paper/90 text-[10px]">
+                  <Badge variant="outline" className="bg-surface/90 text-[10px]">
                     {item.category || "General"}
                   </Badge>
                 </div>
@@ -327,7 +327,7 @@ export default function AdminGalleryPage() {
             <div>
               <Label>Image Source *</Label>
               {imagePreview || imageUrl ? (
-                <div className="mb-2 relative aspect-video border border-graphite/20 bg-graphite/10 overflow-hidden">
+                <div className="mb-2 relative aspect-video border border-graphite/20 bg-brand-deep/10 overflow-hidden">
                   <Image
                     src={imagePreview || imageUrl}
                     alt="Upload Preview"
@@ -340,7 +340,7 @@ export default function AdminGalleryPage() {
 
               <div className="space-y-2">
                 <p className="text-xs text-carbon/55">{imageUrl ? "Image is stored in Cloudinary. Upload another file to replace it." : "Choose an image file to upload it to Cloudinary."}</p>
-                <label className="cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-2 text-xs font-semibold bg-paper hover:border-amber text-carbon">
+                <label className="cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-2 text-xs font-semibold bg-surface hover:border-amber text-carbon">
                   <Upload className="size-3.5" />
                   <span>{uploading ? "Uploading..." : "Upload Image File"}</span>
                   <input
@@ -421,7 +421,7 @@ export default function AdminGalleryPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-xl" titleId="gallery-details-title"><DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Complete media record and image.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4"><Image alt={detailsTarget.caption || "Gallery media"} className="max-h-72 w-full object-contain bg-carbon" height={480} src={detailsTarget.imageUrl} unoptimized width={960}/><dl className="grid gap-3 sm:grid-cols-2">{[["Caption", detailsTarget.caption || "No caption"], ["Category", detailsTarget.category || "General"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Image URL", detailsTarget.imageUrl]].map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div> : null}</DialogContent></Dialog>
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-xl" titleId="gallery-details-title"><DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Complete media record and image.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4"><Image alt={detailsTarget.caption || "Gallery media"} className="max-h-72 w-full object-contain bg-brand-dark" height={480} src={detailsTarget.imageUrl} unoptimized width={960}/><dl className="grid gap-3 sm:grid-cols-2">{[["Caption", detailsTarget.caption || "No caption"], ["Category", detailsTarget.category || "General"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Image URL", detailsTarget.imageUrl]].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div> : null}</DialogContent></Dialog>
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

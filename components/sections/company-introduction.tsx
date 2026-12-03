@@ -21,7 +21,7 @@ const principles = [
 
 export function CompanyIntroduction() {
   return (
-    <section className="overflow-hidden bg-paper pb-10 pt-16 md:pb-12 md:pt-20 lg:pb-14 lg:pt-24">
+    <section className="overflow-hidden bg-surface pb-10 pt-16 md:pb-12 md:pt-20 lg:pb-14 lg:pt-24">
       <Container>
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="flex h-full flex-col lg:col-span-5">
@@ -55,7 +55,7 @@ export function CompanyIntroduction() {
           </Reveal>
 
           <Reveal className="lg:col-span-7" delay={0.12}>
-            <div className="clip-angle relative aspect-4/3 overflow-hidden bg-graphite sm:aspect-16/10 lg:h-full lg:aspect-auto">
+            <div className="clip-angle relative aspect-4/3 overflow-hidden bg-brand-deep sm:aspect-16/10 lg:h-full lg:aspect-auto">
               <Image
                 alt="Civil infrastructure serving a local river community"
                 className="object-cover saturate-[.82]"
@@ -67,7 +67,7 @@ export function CompanyIntroduction() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-px border border-carbon/14 bg-carbon/14 md:grid-cols-3 lg:mt-16">
+        <div className="mt-12 grid gap-px border border-carbon/14 bg-brand-dark/14 md:grid-cols-3 lg:mt-16">
           {principles.map((item) => (
             <article className="bg-canvas p-6 md:p-7" key={item.label}>
               <p className="section-label text-amber-deep">{item.label}</p>

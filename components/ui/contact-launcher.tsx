@@ -77,7 +77,7 @@ export function ContactLauncher() {
         >
           <a
             aria-label={`Call ${siteConfig.contact.phone.display}`}
-            className="quick-contact-action group relative grid size-12 place-items-center rounded-full border-2 border-paper bg-carbon text-paper shadow-[0_10px_28px_rgb(0_0_0/.28)] hover:border-amber hover:bg-amber hover:text-carbon"
+            className="quick-contact-action group relative grid size-12 place-items-center rounded-full border-2 border-paper bg-brand-dark text-paper shadow-[0_10px_28px_rgb(0_0_0/.28)] hover:border-amber hover:bg-amber hover:text-carbon"
             href={siteConfig.contact.phone.href}
             tabIndex={open ? 0 : -1}
             title="Call MRH"
@@ -128,7 +128,7 @@ export function ContactLauncher() {
 
       <button
         aria-label="Back to top"
-        className="group grid size-11 cursor-pointer place-items-center border border-carbon/25 bg-paper text-carbon shadow-[0_8px_24px_rgb(0_0_0/.2)] transition-[background-color,border-color,color,transform] hover:-translate-y-0.5 hover:border-amber hover:bg-amber focus-visible:-translate-y-0.5 focus-visible:border-amber focus-visible:bg-amber"
+        className="group grid size-11 cursor-pointer place-items-center border border-carbon/25 bg-surface text-carbon shadow-[0_8px_24px_rgb(0_0_0/.2)] transition-[background-color,border-color,color,transform] hover:-translate-y-0.5 hover:border-amber hover:bg-amber focus-visible:-translate-y-0.5 focus-visible:border-amber focus-visible:bg-amber"
         onClick={scrollToTop}
         title="Back to top"
         type="button"

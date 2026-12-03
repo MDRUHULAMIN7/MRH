@@ -51,7 +51,7 @@ export default function ContactPage() {
         titleSize="compact"
       />
 
-      <section className="bg-paper py-16 md:py-24" id="inquiry">
+      <section className="bg-surface py-16 md:py-24" id="inquiry">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 xl:gap-24">
             <aside className="lg:sticky lg:top-28 lg:self-start">
@@ -137,7 +137,7 @@ export default function ContactPage() {
       <section className="bg-canvas py-16 md:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-stretch">
-            <div className="bg-carbon p-7 text-paper sm:p-10">
+            <div className="bg-brand-dark p-7 text-paper sm:p-10">
               <MapPin aria-hidden="true" className="size-8 text-amber" />
               <p className="section-label mt-10 text-amber">Office Location</p>
               <h2 className="display-heading mt-4 text-[clamp(2.3rem,4vw,4.5rem)] leading-[0.98]">
@@ -155,7 +155,7 @@ export default function ContactPage() {
                 Open in Google Maps
               </LinkButton>
             </div>
-            <div className="min-h-[24rem] overflow-hidden border border-carbon/15 bg-white">
+            <div className="min-h-[24rem] overflow-hidden border border-carbon/15 bg-surface">
               <iframe
                 className="h-full min-h-[24rem] w-full"
                 loading="lazy"

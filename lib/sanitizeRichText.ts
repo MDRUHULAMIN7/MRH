@@ -1,4 +1,4 @@
-const ALLOWED_TAGS = new Set(["p", "br", "strong", "b", "em", "i", "u", "ul", "ol", "li", "a", "h2", "h3", "blockquote"]);
+const ALLOWED_TAGS = new Set(["p", "br", "strong", "b", "em", "i", "u", "s", "strike", "del", "hr", "ul", "ol", "li", "a", "h2", "h3", "blockquote"]);
 
 export function sanitizeRichText(value: string): string {
   return value
@@ -8,7 +8,7 @@ export function sanitizeRichText(value: string): string {
       const name = rawName.toLowerCase();
       if (!ALLOWED_TAGS.has(name)) return "";
       if (tag.startsWith("</")) return `</${name}>`;
-      if (name === "br") return "<br>";
+      if (name === "br" || name === "hr") return `<${name}>`;
       if (name !== "a") return `<${name}>`;
       const href = rawAttributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2] ?? "";
       const safeHref = /^(https?:\/\/|mailto:)/i.test(href) ? href.replace(/["<>]/g, "") : "";

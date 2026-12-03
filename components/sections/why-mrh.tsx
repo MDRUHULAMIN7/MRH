@@ -43,7 +43,7 @@ const strengths = [
 
 export function WhyMrh() {
   return (
-    <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
       <div
         aria-hidden="true"
         className="blueprint-grid-dark absolute inset-0"
@@ -62,10 +62,10 @@ export function WhyMrh() {
           </h2>
         </div>
 
-        <div className="mt-16 grid gap-px border border-white/12 bg-white/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <div className="mt-16 grid gap-px border border-white/12 bg-surface/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {strengths.map(({ Icon, title, text }) => (
             <article
-              className="bg-carbon p-6 transition-colors hover:bg-graphite md:p-7"
+              className="bg-brand-dark p-6 transition-colors hover:bg-brand-deep md:p-7"
               key={title}
             >
               <Icon

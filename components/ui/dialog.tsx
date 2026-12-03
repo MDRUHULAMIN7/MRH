@@ -112,7 +112,7 @@ export function DialogContent({
     >
       {/* Backdrop */}
       <div
-        className={cn("dialog-backdrop fixed inset-0 bg-carbon/70 backdrop-blur-xs transition-opacity duration-300 motion-reduce:duration-[0.01ms]", open ? "opacity-100" : "opacity-0")}
+        className={cn("dialog-backdrop fixed inset-0 bg-brand-dark/70 backdrop-blur-xs transition-opacity duration-300 motion-reduce:duration-[0.01ms]", open ? "opacity-100" : "opacity-0")}
         onClick={() => setOpen(false)}
         aria-hidden="true"
       />
@@ -123,7 +123,7 @@ export function DialogContent({
         aria-labelledby={titleId}
         data-state={open ? "open" : "closed"}
         className={cn(
-          "dialog-panel relative z-50 max-h-[calc(100dvh-1rem)] w-full max-w-lg touch-pan-y overscroll-contain overflow-y-auto border border-graphite/20 bg-paper p-5 shadow-2xl transition-[opacity,transform] duration-300 motion-reduce:duration-[0.01ms] sm:max-h-[90dvh] sm:p-6",
+          "dialog-panel relative z-50 max-h-[calc(100dvh-1rem)] w-full max-w-lg touch-pan-y overscroll-contain overflow-y-auto border border-graphite/20 bg-surface p-5 shadow-2xl transition-[opacity,transform] duration-300 motion-reduce:duration-[0.01ms] sm:max-h-[90dvh] sm:p-6",
           open ? "translate-y-0 scale-100 opacity-100" : "translate-y-4 scale-[.985] opacity-0",
           className,
         )}

@@ -5,10 +5,10 @@ import { siteConfig } from "@/data/site-config";
 
 export function MeetingContact() {
   return (
-    <section className="bg-paper py-16 md:py-20 lg:py-24">
+    <section className="bg-surface py-16 md:py-20 lg:py-24">
       <Container>
         <div className="grid overflow-hidden border border-carbon/15 lg:grid-cols-2">
-          <div className="bg-carbon p-7 text-paper sm:p-10 lg:p-12">
+          <div className="bg-brand-dark p-7 text-paper sm:p-10 lg:p-12">
             <p className="section-label text-amber">Get in Touch</p>
             <h2 className="display-heading mt-5 text-[clamp(2.5rem,5vw,5rem)] leading-[0.97]">
               Tell Us What Your Project Needs

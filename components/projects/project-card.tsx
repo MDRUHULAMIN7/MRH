@@ -26,7 +26,7 @@ export function ProjectCard({
 
   return (
     <article
-      className="project-card-glow group relative h-full overflow-hidden border border-white/14 bg-carbon text-paper shadow-[0_20px_60px_rgb(11_13_15/.16)]"
+      className="project-card-glow group relative h-full overflow-hidden border border-white/14 bg-brand-dark text-paper shadow-[0_20px_60px_rgb(11_13_15/.16)]"
       onPointerMove={onPointerMove}
     >
       <div className="relative aspect-[4/3] overflow-hidden">
@@ -39,9 +39,9 @@ export function ProjectCard({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-t from-carbon via-carbon/10 to-transparent"
+          className="absolute inset-0 bg-linear-to-t from-brand-deep via-brand-deep/10 to-transparent"
         />
-        <span className="section-label absolute left-4 top-4 z-10 border border-amber/55 bg-carbon/86 px-3 py-2 text-amber backdrop-blur-md">
+        <span className="section-label absolute left-4 top-4 z-10 border border-amber/55 bg-brand-dark/86 px-3 py-2 text-amber backdrop-blur-md">
           {project.statusLabel}
         </span>
       </div>

@@ -60,7 +60,7 @@ export function ContactForm() {
 
   return (
     <form
-      className="border border-carbon/18 bg-white/60 p-5 shadow-[12px_12px_0_rgb(11_13_15/.06)] sm:p-8 lg:p-10"
+      className="border border-carbon/18 bg-surface/60 p-5 shadow-[12px_12px_0_rgb(11_13_15/.06)] sm:p-8 lg:p-10"
       noValidate
       onSubmit={handleSubmit(async (values) => {
         setSubmitting(true);

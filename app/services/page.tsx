@@ -81,17 +81,17 @@ export default function ServicesPage() {
       />
       <ServiceIndex />
 
-      <section className="bg-paper py-16 md:py-20 lg:py-24">
+      <section className="bg-surface py-16 md:py-20 lg:py-24">
         <Container>
           <h2 className="sr-only">MRH services</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {services.map((service) => (
               <article
-                className="scroll-mt-36 overflow-hidden border border-carbon/15 bg-paper"
+                className="scroll-mt-36 overflow-hidden border border-carbon/15 bg-surface"
                 id={service.id}
                 key={service.id}
               >
-                <div className="group relative aspect-[16/9] overflow-hidden bg-graphite">
+                <div className="group relative aspect-[16/9] overflow-hidden bg-brand-deep">
                   <Image
                     alt={service.imageAlt}
                     className="object-cover saturate-[.76] transition duration-500 group-hover:scale-[1.025]"
@@ -100,7 +100,7 @@ export default function ServicesPage() {
                     sizes="(max-width: 767px) 100vw, 50vw"
                     src={service.image}
                   />
-                  <span className="section-label absolute left-5 top-5 bg-carbon px-3 py-2 text-amber">
+                  <span className="section-label absolute left-5 top-5 bg-brand-dark px-3 py-2 text-amber">
                     {service.number}
                   </span>
                 </div>
@@ -131,7 +131,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-carbon py-16 text-paper md:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
         <div
           aria-hidden="true"
           className="blueprint-grid-dark absolute inset-0 opacity-60"
@@ -164,7 +164,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="bg-paper py-16 md:py-20 lg:py-24">
+      <section className="bg-surface py-16 md:py-20 lg:py-24">
         <Container className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
             <p

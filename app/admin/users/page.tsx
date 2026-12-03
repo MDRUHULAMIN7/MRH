@@ -211,11 +211,11 @@ export default function AdminUsersPage() {
 
       {/* Table */}
       {loading ? (
-        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-paper text-sm text-carbon/65">
+        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-surface text-sm text-carbon/65">
           <Loader2 className="size-5 animate-spin text-amber-deep" /> Loading administrators…
         </div>
       ) : error ? null : admins.length === 0 ? (
-        <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
+        <div className="border border-graphite/15 bg-surface px-5 py-12 text-center">
           <p className="text-sm font-semibold text-carbon">
             {search ? "No matching administrators" : "No secondary administrators found"}
           </p>
@@ -343,7 +343,7 @@ export default function AdminUsersPage() {
       </Dialog>
 
       {/* Delete Confirmation Dialog */}
-      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-md" titleId="admin-details-title"><DialogHeader><DialogTitle id="admin-details-title">Administrator details</DialogTitle><DialogDescription>Account information available to this dashboard.</DialogDescription></DialogHeader>{detailsTarget ? <dl className="grid gap-3">{[["Name", detailsTarget.name], ["Email", detailsTarget.email], ["Role", detailsTarget.role.replace("_", " ")], ["Added", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()]].map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl> : null}</DialogContent></Dialog>
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-md" titleId="admin-details-title"><DialogHeader><DialogTitle id="admin-details-title">Administrator details</DialogTitle><DialogDescription>Account information available to this dashboard.</DialogDescription></DialogHeader>{detailsTarget ? <dl className="grid gap-3">{[["Name", detailsTarget.name], ["Email", detailsTarget.email], ["Role", detailsTarget.role.replace("_", " ")], ["Added", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()]].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl> : null}</DialogContent></Dialog>
       <ConfirmDialog
         open={!!deleteTarget}
         onOpenChange={(open) => {

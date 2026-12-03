@@ -5,7 +5,7 @@ export function ServiceIndex() {
   return (
     <nav
       aria-label="Services on this page"
-      className="sticky top-[var(--header-height)] z-30 border-y border-white/10 bg-carbon/95 text-paper backdrop-blur-lg"
+      className="sticky top-[var(--header-height)] z-30 border-y border-white/10 bg-brand-dark/95 text-paper backdrop-blur-lg"
     >
       <Container className="flex snap-x gap-7 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <span className="label-mono hidden shrink-0 text-amber md:inline">

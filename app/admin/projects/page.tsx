@@ -309,11 +309,11 @@ export default function AdminProjectsPage() {
 
       {/* Projects Table */}
       {loading ? (
-        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-paper text-sm text-carbon/65">
+        <div aria-live="polite" className="flex min-h-40 items-center justify-center gap-3 border border-graphite/15 bg-surface text-sm text-carbon/65">
           <Loader2 className="size-5 animate-spin text-amber-deep" /> Loading projects…
         </div>
       ) : error ? null : projects.length === 0 ? (
-        <div className="border border-graphite/15 bg-paper px-5 py-12 text-center">
+        <div className="border border-graphite/15 bg-surface px-5 py-12 text-center">
           <p className="text-sm font-semibold text-carbon">{search || statusFilter || projectStatusFilter ? "No matching projects" : "No projects added yet"}</p>
           <p className="text-xs text-carbon/60 mt-1">
             {search || statusFilter || projectStatusFilter ? "Adjust your search or filters and try again." : "Add a project to publish your first infrastructure or construction work."}
@@ -336,7 +336,7 @@ export default function AdminProjectsPage() {
             {projects.map((project) => (
               <TableRow key={project._id}>
                 <TableCell>
-                  <div className="size-12 bg-graphite/10 relative overflow-hidden border border-graphite/20">
+                  <div className="size-12 bg-brand-deep/10 relative overflow-hidden border border-graphite/20">
                     {project.coverImage ? (
                       <Image
                         src={project.coverImage}
@@ -378,7 +378,7 @@ export default function AdminProjectsPage() {
 
       {/* Create / Edit Project Dialog */}
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-5xl">
           <DialogHeader>
             <DialogTitle>
               {editingId ? "Edit Project" : "Create New Project"}
@@ -424,8 +424,8 @@ export default function AdminProjectsPage() {
             <RichTextEditor label="Project description" value={description} onChange={setDescription} disabled={formLoading}/>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><Label htmlFor="project-status">Project Status</Label><select id="project-status" value={status} onChange={(e) => setStatus(e.target.value as ProjectItem["status"])} disabled={formLoading} className="w-full h-11 border border-graphite/20 bg-paper px-3 text-sm text-carbon"><option value="ONGOING">Ongoing</option><option value="COMPLETED">Completed</option><option value="UPCOMING">Upcoming</option></select></div>
-              <div><Label htmlFor="project-publication-status">Publication Status</Label><select id="project-publication-status" value={publicationStatus} onChange={(e) => setPublicationStatus(e.target.value as "draft" | "published")} disabled={formLoading} className="w-full h-11 border border-graphite/20 bg-paper px-3 text-sm text-carbon"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+              <div><Label htmlFor="project-status">Project Status</Label><select id="project-status" value={status} onChange={(e) => setStatus(e.target.value as ProjectItem["status"])} disabled={formLoading} className="w-full h-11 border border-graphite/20 bg-surface px-3 text-sm text-carbon"><option value="ONGOING">Ongoing</option><option value="COMPLETED">Completed</option><option value="UPCOMING">Upcoming</option></select></div>
+              <div><Label htmlFor="project-publication-status">Publication Status</Label><select id="project-publication-status" value={publicationStatus} onChange={(e) => setPublicationStatus(e.target.value as "draft" | "published")} disabled={formLoading} className="w-full h-11 border border-graphite/20 bg-surface px-3 text-sm text-carbon"><option value="draft">Draft</option><option value="published">Published</option></select></div>
 
               <div>
                 <Label htmlFor="project-order">Display Order (Lower = First)</Label>
@@ -440,11 +440,11 @@ export default function AdminProjectsPage() {
             </div>
 
             {/* Cover Image Upload */}
-            <div className="border border-graphite/15 p-3.5 bg-graphite/5 space-y-2">
+            <div className="border border-graphite/15 p-3.5 bg-brand-deep/5 space-y-2">
               <Label>Cover Image</Label>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                 {coverPreview || coverImage ? (
-                  <div className="size-16 relative border border-graphite/20 bg-graphite/10 shrink-0">
+                  <div className="size-16 relative border border-graphite/20 bg-brand-deep/10 shrink-0">
                     <Image
                       src={coverPreview || coverImage}
                       alt="Cover Preview"
@@ -456,7 +456,7 @@ export default function AdminProjectsPage() {
                 ) : null}
                 <div className="flex-1 w-full">
                   <div className="flex items-center gap-2">
-                    <label className="min-h-10 cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-2 text-xs font-semibold bg-paper text-carbon transition-colors hover:border-amber">
+                    <label className="min-h-10 cursor-pointer inline-flex items-center gap-2 border border-graphite/20 px-3 py-2 text-xs font-semibold bg-surface text-carbon transition-colors hover:border-amber">
                       {uploadingCover ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
                       <span>{uploadingCover ? "Uploading..." : coverImage ? "Replace Cover Image" : "Upload Cover Image"}</span>
                       <input
@@ -484,10 +484,10 @@ export default function AdminProjectsPage() {
             </div>
 
             {/* Extra Project Images */}
-            <div className="border border-graphite/15 p-3.5 bg-graphite/5 space-y-2">
+            <div className="border border-graphite/15 p-3.5 bg-brand-deep/5 space-y-2">
               <div className="flex items-center justify-between">
                 <Label>Additional Gallery Images ({galleryImages.length})</Label>
-                <label className="cursor-pointer inline-flex items-center gap-1.5 border border-graphite/20 px-2.5 py-1 text-xs font-semibold bg-paper hover:border-amber text-carbon">
+                <label className="cursor-pointer inline-flex items-center gap-1.5 border border-graphite/20 px-2.5 py-1 text-xs font-semibold bg-surface hover:border-amber text-carbon">
                   <Upload className="size-3" />
                   <span>{uploadingExtra ? "Uploading..." : "Upload Images"}</span>
                   <input
@@ -506,7 +506,7 @@ export default function AdminProjectsPage() {
                   {galleryImages.map((imgUrl, idx) => (
                     <div
                       key={idx}
-                      className="relative aspect-square border border-graphite/20 bg-graphite/10 group"
+                      className="relative aspect-square border border-graphite/20 bg-brand-deep/10 group"
                     >
                       <Image
                         src={imgUrl}
@@ -525,7 +525,7 @@ export default function AdminProjectsPage() {
                       </button>
                     </div>
                   ))}
-                  {galleryPreviews.map((preview, idx) => <div className="relative aspect-square border border-amber/50 bg-graphite/10" key={preview}><Image src={preview} alt={`Selected gallery preview ${idx + 1}`} fill className="object-cover" unoptimized/><span className="absolute inset-x-0 bottom-0 bg-carbon/80 px-1 py-0.5 text-center text-[9px] text-paper">Uploading</span></div>)}
+                  {galleryPreviews.map((preview, idx) => <div className="relative aspect-square border border-amber/50 bg-brand-deep/10" key={preview}><Image src={preview} alt={`Selected gallery preview ${idx + 1}`} fill className="object-cover" unoptimized/><span className="absolute inset-x-0 bottom-0 bg-brand-dark/80 px-1 py-0.5 text-center text-[9px] text-paper">Uploading</span></div>)}
                 </div>
               )}
             </div>
@@ -562,7 +562,7 @@ export default function AdminProjectsPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-2xl" titleId="project-details-title"><DialogHeader><DialogTitle id="project-details-title">{detailsTarget?.title} details</DialogTitle><DialogDescription>Complete project record and images.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4">{detailsTarget.coverImage ? <Image alt={detailsTarget.title} className="max-h-64 w-full object-cover" height={480} src={detailsTarget.coverImage} unoptimized width={960}/> : null}<dl className="grid gap-3 sm:grid-cols-2">{[["Title", detailsTarget.title], ["Slug", detailsTarget.slug], ["Project status", detailsTarget.status], ["Publication status", detailsTarget.publicationStatus], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Description", detailsTarget.description?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || ""]].filter(([, value]) => Boolean(value)).map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value}</dd></div>)}</dl>{detailsTarget.images?.length ? <div><p className="text-xs font-bold uppercase tracking-wide text-carbon/55">Additional images</p><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">{detailsTarget.images.map((src, index) => <Image key={src} alt={`${detailsTarget.title} photo ${index + 1}`} className="aspect-video w-full object-cover" height={180} src={src} unoptimized width={320}/>)}</div></div> : null}</div> : null}</DialogContent></Dialog>
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-5xl" titleId="project-details-title"><DialogHeader><DialogTitle id="project-details-title">{detailsTarget?.title} details</DialogTitle><DialogDescription>Complete project record and images.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4">{detailsTarget.coverImage ? <Image alt={detailsTarget.title} className="max-h-64 w-full object-cover" height={480} src={detailsTarget.coverImage} unoptimized width={960}/> : null}<dl className="grid gap-3 sm:grid-cols-2">{[["Title", detailsTarget.title], ["Slug", detailsTarget.slug], ["Project status", detailsTarget.status], ["Publication status", detailsTarget.publicationStatus], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Description", detailsTarget.description?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || ""]].filter(([, value]) => Boolean(value)).map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value}</dd></div>)}</dl>{detailsTarget.images?.length ? <div><p className="text-xs font-bold uppercase tracking-wide text-carbon/55">Additional images</p><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">{detailsTarget.images.map((src, index) => <Image key={src} alt={`${detailsTarget.title} photo ${index + 1}`} className="aspect-video w-full object-cover" height={180} src={src} unoptimized width={320}/>)}</div></div> : null}</div> : null}</DialogContent></Dialog>
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

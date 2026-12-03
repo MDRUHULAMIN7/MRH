@@ -42,7 +42,7 @@ export function FinalCta({
             {primaryCtaLabel}
           </LinkButton>
           <a
-            className="inline-flex min-h-12 items-center justify-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-carbon hover:text-paper"
+            className="inline-flex min-h-12 items-center justify-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-brand-dark hover:text-paper"
             download
             href={siteConfig.companyProfile.href}
           >

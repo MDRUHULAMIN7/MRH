@@ -46,7 +46,7 @@ export function PublicationFilter({
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
             <article
-              className="group overflow-hidden border border-carbon/14 bg-white/70 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-amber-deep/45 hover:shadow-hard"
+              className="group overflow-hidden border border-carbon/14 bg-surface/70 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-amber-deep/45 hover:shadow-hard"
               key={item.id}
             >
               <div className="relative aspect-[16/10] overflow-hidden">

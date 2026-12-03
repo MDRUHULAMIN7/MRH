@@ -83,10 +83,10 @@ export function MediaGallery({
       {visible.length > 0 ? (
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
-            <article key={item.id} className="overflow-hidden border border-carbon/14 bg-paper">
+            <article key={item.id} className="overflow-hidden border border-carbon/14 bg-surface">
               <button
                 aria-label={`Open ${item.title}`}
-                className="group relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-graphite text-left"
+                className="group relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-brand-deep text-left"
                 onClick={(event) => open(item.id, event.currentTarget)}
                 type="button"
               >
@@ -100,9 +100,9 @@ export function MediaGallery({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-carbon/85 via-transparent to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-brand-deep/85 via-transparent to-transparent"
                 />
-                <span className="absolute right-4 top-4 grid size-10 place-items-center bg-paper text-carbon">
+                <span className="absolute right-4 top-4 grid size-10 place-items-center bg-surface text-carbon">
                   {item.type === "video" ? (
                     <Play aria-hidden="true" className="size-5" />
                   ) : (
@@ -125,7 +125,7 @@ export function MediaGallery({
       ) : (
         <div
           aria-live="polite"
-          className="mt-10 border border-carbon/16 bg-white/50 p-8"
+          className="mt-10 border border-carbon/16 bg-surface/50 p-8"
         >
           <h2 className="font-heading text-2xl font-bold">
             No matching media is available yet.
@@ -141,7 +141,7 @@ export function MediaGallery({
         <div
           aria-label={`${active.title} media viewer`}
           aria-modal="true"
-          className="fixed inset-0 z-[100] grid place-items-center bg-carbon/96 p-4 text-paper"
+          className="fixed inset-0 z-[100] grid place-items-center bg-brand-dark/96 p-4 text-paper"
           onMouseDown={(event) =>
             event.currentTarget === event.target && close()
           }
@@ -150,7 +150,7 @@ export function MediaGallery({
           <button
             ref={closeRef}
             aria-label="Close media viewer"
-            className="absolute right-4 top-4 z-10 grid size-12 place-items-center border border-white/25 bg-carbon text-paper hover:border-amber hover:text-amber"
+            className="absolute right-4 top-4 z-10 grid size-12 place-items-center border border-white/25 bg-brand-dark text-paper hover:border-amber hover:text-amber"
             data-lightbox-control
             onClick={close}
             type="button"
@@ -182,7 +182,7 @@ export function MediaGallery({
           <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4">
             <button
               aria-label="Previous media"
-              className="grid size-12 place-items-center border border-white/25 bg-carbon hover:border-amber hover:text-amber disabled:opacity-40"
+              className="grid size-12 place-items-center border border-white/25 bg-brand-dark hover:border-amber hover:text-amber disabled:opacity-40"
               data-lightbox-control
               disabled={visible.length < 2}
               onClick={() => move(-1)}
@@ -199,7 +199,7 @@ export function MediaGallery({
             </div>
             <button
               aria-label="Next media"
-              className="grid size-12 place-items-center border border-white/25 bg-carbon hover:border-amber hover:text-amber disabled:opacity-40"
+              className="grid size-12 place-items-center border border-white/25 bg-brand-dark hover:border-amber hover:text-amber disabled:opacity-40"
               data-lightbox-control
               disabled={visible.length < 2}
               onClick={() => move(1)}

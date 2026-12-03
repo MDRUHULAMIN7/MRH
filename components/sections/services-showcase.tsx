@@ -6,7 +6,7 @@ import { services } from "@/data/services";
 
 export function ServicesShowcase() {
   return (
-    <section className="bg-paper py-16 md:py-20 lg:py-24">
+    <section className="bg-surface py-16 md:py-20 lg:py-24">
       <Container>
         <div className="grid gap-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>

@@ -53,7 +53,7 @@ export default function QuotationPage() {
         imageAlt="Organized procurement warehouse and inspection workflow"
         title="Start with a clear brief."
       />
-      <section className="bg-paper py-16 md:py-24">
+      <section className="bg-surface py-16 md:py-24">
         <Container className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 xl:gap-24">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <p className="section-label text-amber-deep">What Happens Next</p>

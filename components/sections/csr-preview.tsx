@@ -27,14 +27,14 @@ export function CsrPreview() {
             Explore CSR & Achievements
           </LinkButton>
         </div>
-        <div className="grid gap-px bg-carbon/15 sm:grid-cols-3 lg:grid-cols-1">
+        <div className="grid gap-px bg-brand-dark/15 sm:grid-cols-3 lg:grid-cols-1">
           {[
             { Icon: HandHeart, title: "Community coordination" },
             { Icon: ShieldCheck, title: "Responsible sourcing" },
             { Icon: Award, title: "Verified achievements only" },
           ].map(({ Icon, title }) => (
-            <div className="flex items-center gap-4 bg-paper p-5" key={title}>
-              <span className="grid size-11 place-items-center bg-carbon text-amber">
+            <div className="flex items-center gap-4 bg-surface p-5" key={title}>
+              <span className="grid size-11 place-items-center bg-brand-dark text-amber">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
               <p className="font-heading font-bold">{title}</p>
