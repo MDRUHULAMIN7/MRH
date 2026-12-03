@@ -396,7 +396,21 @@ export default function AdminGalleryPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-xl" titleId="gallery-details-title"><DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Photo record details.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4"><Image alt={detailsTarget.caption || "Gallery media"} className="max-h-72 w-full object-contain bg-brand-dark" height={480} src={detailsTarget.imageUrl} unoptimized width={960}/><dl className="grid gap-3 sm:grid-cols-2">{[["Caption", detailsTarget.caption || "No caption"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Image URL", detailsTarget.imageUrl]].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div> : null}</DialogContent></Dialog>
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}>
+        <DialogContent className="max-w-3xl" titleId="gallery-details-title">
+          <DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Photo record details.</DialogDescription></DialogHeader>
+          {detailsTarget ? <div className="space-y-4">
+            <div className="relative aspect-video w-full overflow-hidden bg-brand-dark">
+              <Image alt={detailsTarget.caption || "Gallery media"} className="object-contain" fill sizes="(max-width: 768px) 100vw, 800px" src={detailsTarget.imageUrl} unoptimized />
+            </div>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {[ ["Caption", detailsTarget.caption || "No caption"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()] ].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}>
+                <dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd>
+              </div>)}
+            </dl>
+          </div> : null}
+        </DialogContent>
+      </Dialog>
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

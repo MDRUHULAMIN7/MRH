@@ -1,6 +1,6 @@
 "use client";
 
-const fieldClass = "min-h-11 w-full border border-carbon/18 bg-white px-3 text-sm text-carbon outline-none";
+const fieldClass = "min-h-11 w-full border border-carbon/18 bg-canvas px-3 text-sm text-carbon outline-none";
 
 export function ProjectFilterSidebar({ action, category, categories, status, search, sortBy, direction, pageSize }: {
   action: string; category: string; categories: string[]; status: string; search: string; sortBy: string; direction: "asc" | "desc"; pageSize: number;

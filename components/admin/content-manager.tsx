@@ -230,6 +230,23 @@ export default function ContentManager({ type }: { type: ContentType }) {
   }
 
   const canUploadImages = IMAGE_TYPES.has(type);
+  const detailFields: Array<[string, string]> = entryDetails ? ([
+    ["Title", entryDetails.title],
+    ...(type === "gallery" || type === "certificate" ? [] : [["Slug", entryDetails.slug]]),
+    ...(type === "certificate" || type === "gallery" ? [] : [["Subtitle", entryDetails.subtitle]]),
+    ...(type === "gallery" ? [] : [["Category", entryDetails.category], ["Subcategory", entryDetails.subcategory]]),
+    ...(type === "product" ? [["Product type", entryDetails.productType]] : []),
+    ...(type !== "gallery" ? [["Company", entryDetails.companyName], ["Author", entryDetails.author]] : []),
+    ["Publication status", entryDetails.status],
+    ["Published", entryDetails.publishedAt ? new Date(entryDetails.publishedAt).toLocaleString() : ""],
+    ["Created", new Date(entryDetails.createdAt).toLocaleString()],
+    ["Updated", new Date(entryDetails.updatedAt).toLocaleString()],
+    ...(type !== "gallery" && type !== "certificate" && entryDetails.mediaUrl ? [["Attachment", "Available"]] : []),
+    ...(type !== "gallery" && type !== "certificate" ? [["Features", entryDetails.features.join(" · ")]] : []),
+  ] as Array<[string, string]>).filter(([, value]) => Boolean(value)) : [];
+  const certificatePdf = type === "certificate" && entryDetails
+    ? entryDetails.mediaUrl || entryDetails.images.find((url) => /\.pdf(?:$|\?|#)/i.test(url)) || ""
+    : "";
 
   return <div className="space-y-6">
     <header className="flex flex-col gap-4 border-b border-graphite/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
@@ -243,7 +260,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
       <TableHeader><TableRow><TableHead>{isContact ? "Subject / Sender" : "Record"}</TableHead><TableHead>Details</TableHead><TableHead>Status</TableHead><TableHead>Updated</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
       <TableBody>{entries.map((entry) => {
         const title = isContact ? entry.subject || "No subject" : entry.title || entry.companyName || "Untitled";
-        const details = isContact ? `${entry.email}\n${entry.message}` : type === "gallery" ? entry.images[0] || "No photo uploaded" : type === "certificate" ? entry.companyName || entry.mediaUrl || entry.images[0] || "No additional details" : entry.subtitle || entry.description?.replace(/<[^>]*>/g, " ").trim().slice(0, 180) || entry.category || entry.subcategory || entry.mediaUrl || "No additional details";
+        const details = isContact ? `${entry.email}\n${entry.message}` : type === "gallery" ? (entry.images[0] ? "Photo uploaded" : "No photo uploaded") : type === "certificate" ? (entry.companyName || (entry.mediaUrl || entry.images.length ? "Credential attached" : "No certificate file")) : entry.subtitle || entry.description?.replace(/<[^>]*>/g, " ").trim().slice(0, 180) || entry.category || entry.subcategory || entry.mediaUrl || "No additional details";
         const status = isContact ? entry.readStatus : entry.status;
         const actions: RowAction[] = isContact ? [{ label: "View details", onSelect: () => setContactDetails(entry) }, { label: entry.readStatus === "read" ? "Mark unread" : "Mark read", onSelect: () => void toggleRead(entry) }] : [{ label: "View details", onSelect: () => setEntryDetails(entry) }, { label: "Edit", icon: <Pencil className="size-4"/>, onSelect: () => openEdit(entry) }];
         actions.push({ label: "Delete", icon: <Trash2 className="size-4"/>, onSelect: () => void remove(entry), destructive: true });
@@ -273,7 +290,35 @@ export default function ContentManager({ type }: { type: ContentType }) {
       </form>
     </DialogContent></Dialog>
     <Dialog open={!!contactDetails} onOpenChange={(open) => { if (!open) setContactDetails(null); }}><DialogContent className="max-w-xl" titleId="contact-details-title"><DialogHeader><DialogTitle id="contact-details-title">Contact message details</DialogTitle><DialogDescription>Submitted {contactDetails ? new Date(contactDetails.createdAt).toLocaleString() : ""}</DialogDescription></DialogHeader>{contactDetails ? <dl className="grid gap-4 sm:grid-cols-2">{[["Name", contactDetails.name], ["Mobile number", contactDetails.phone], ["Email", contactDetails.email], ["Subject", contactDetails.subject], ["Message", contactDetails.message], ["Consent to respond", contactDetails.consent ? "Yes" : "No"]].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value || "—"}</dd></div>)}</dl> : null}</DialogContent></Dialog>
-    <Dialog open={!!entryDetails} onOpenChange={(open) => { if (!open) setEntryDetails(null); }}><DialogContent className="max-w-5xl" titleId="entry-details-title"><DialogHeader><DialogTitle id="entry-details-title">{entryDetails?.title || entryDetails?.subject || entryDetails?.companyName || section.title} details</DialogTitle><DialogDescription>Complete content record, including publication and media information.</DialogDescription></DialogHeader>{entryDetails ? <div className="space-y-4"><dl className="grid gap-3 sm:grid-cols-2">{[["Title", entryDetails.title], ["Slug", entryDetails.slug], ...(type === "certificate" || type === "gallery" ? [] : [["Subtitle", entryDetails.subtitle]]), ...(type === "gallery" ? [] : [["Category", entryDetails.category], ["Subcategory", entryDetails.subcategory]]), ...(type === "product" ? [["Product type", entryDetails.productType]] : []), ["Company", entryDetails.companyName], ["Author", entryDetails.author],  ["Publication status", entryDetails.status], ["Published", entryDetails.publishedAt ? new Date(entryDetails.publishedAt).toLocaleString() : ""], ["Created", entryDetails.createdAt ? new Date(entryDetails.createdAt).toLocaleString() : ""], ["Updated", entryDetails.updatedAt ? new Date(entryDetails.updatedAt).toLocaleString() : ""], ["Media URL", entryDetails.mediaUrl], ["Features", entryDetails.features.join(" · ")]].filter(([, value]) => Boolean(value)).map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value}</dd></div>)}</dl>{entryDetails.images.length ? <div><p className="text-xs font-bold uppercase tracking-wide text-carbon/55">Images</p><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">{entryDetails.images.map((url, index) => <a className="border border-carbon/10 bg-surface p-2 text-xs text-amber-deep underline" href={url} key={url} rel="noreferrer" target="_blank">Image {index + 1}: {url.split("/").pop()}</a>)}</div></div> : null}{entryDetails.description ? <div className="border border-carbon/10 bg-surface/70 p-4"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-carbon/55">Description</p><div className="prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: entryDetails.description }}/></div> : null}</div> : null}</DialogContent></Dialog>
+    <Dialog open={!!entryDetails} onOpenChange={(open) => { if (!open) setEntryDetails(null); }}>
+      <DialogContent className="max-w-5xl" titleId="entry-details-title">
+        <DialogHeader>
+          <DialogTitle id="entry-details-title">{entryDetails?.title || entryDetails?.subject || entryDetails?.companyName || section.title} details</DialogTitle>
+          <DialogDescription>Complete content record, including publication and media information.</DialogDescription>
+        </DialogHeader>
+        {entryDetails ? <div className="space-y-4">
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {detailFields.map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}>
+              <dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt>
+              <dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value}</dd>
+            </div>)}
+          </dl>
+          {entryDetails.images.some((url) => !/\.pdf(?:$|\?|#)/i.test(url)) ? <div>
+            <p className="text-xs font-bold uppercase tracking-wide text-carbon/55">Images</p>
+            <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {entryDetails.images.filter((url) => !/\.pdf(?:$|\?|#)/i.test(url)).map((url, index) => <div className="relative aspect-[4/3] overflow-hidden border border-carbon/10 bg-surface" key={url}>
+                <Image alt={`${entryDetails.title || "Content"} image ${index + 1}`} className="object-contain" fill sizes="(max-width: 640px) 50vw, 240px" src={url} unoptimized />
+              </div>)}
+            </div>
+          </div> : null}
+          {certificatePdf ? <a className="inline-flex min-h-10 items-center border border-carbon/18 bg-surface px-4 text-sm font-semibold text-amber-deep underline" href={certificatePdf} rel="noreferrer" target="_blank">View certificate PDF</a> : null}
+          {entryDetails.description && type !== "gallery" && type !== "certificate" ? <div className="border border-carbon/10 bg-surface/70 p-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-carbon/55">Description</p>
+            <div className="prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: entryDetails.description }} />
+          </div> : null}
+        </div> : null}
+      </DialogContent>
+    </Dialog>
     <ConfirmDialog open={!!deleteTarget} onOpenChange={(open) => { if (!open && !deleteLoading) setDeleteTarget(null); }} title={isContact ? "Delete message" : "Delete content"} description={`Delete “${deleteTarget?.title || deleteTarget?.subject || deleteTarget?.companyName || "this record"}”? This cannot be undone.`} onConfirm={confirmRemove} isLoading={deleteLoading} />
   </div>;
 }
