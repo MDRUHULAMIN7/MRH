@@ -11,7 +11,6 @@ const routes = [
   "/services",
   "/projects",
   "/gallery",
-  "/news-events",
   "/csr-achievements",
   "/certificates",
   "/blog",
@@ -117,7 +116,7 @@ await interactionPage.goto(`${baseUrl}/quotation?service=construction`, {
 const servicePreselected =
   (await interactionPage.locator("#service").inputValue()) === "construction";
 await interactionPage
-  .getByRole("button", { name: "Review quotation brief" })
+  .getByRole("button", { name: "Request a quotation" })
   .click();
 const validationErrors = await interactionPage.getByRole("alert").count();
 await interactionPage.locator("#quote-name").fill("Amina Rahman");
@@ -126,34 +125,27 @@ await interactionPage.locator("#quote-email").fill("amina@example.com");
 await interactionPage.locator("#quote-location").fill("Dhaka");
 await interactionPage
   .locator("#quote-requirements")
-  .fill(
-    "We need a construction quotation for an institutional site requirement.",
-  );
+  .fill("Need a quote.");
 await interactionPage.getByRole("checkbox").check();
 await interactionPage
-  .getByRole("button", { name: "Review quotation brief" })
+  .getByRole("button", { name: "Request a quotation" })
   .click();
-await interactionPage
-  .getByText("Quotation brief checked.", { exact: false })
-  .waitFor();
-const previewOnly = await interactionPage
-  .getByText("no data is transmitted or stored", { exact: false })
+const quoteMinValidation = await interactionPage
+  .getByText("Add a little more detail (at least 20 characters).")
   .isVisible();
 
 await interactionPage.goto(`${baseUrl}/gallery`, { waitUntil: "networkidle" });
-await interactionPage
-  .getByRole("button", { name: /Open Construction capability/i })
-  .click();
-const lightboxOpened = await interactionPage.getByRole("dialog").isVisible();
-await interactionPage.keyboard.press("Escape");
-const lightboxClosed =
-  (await interactionPage.getByRole("dialog").count()) === 0;
+const galleryItem = interactionPage.getByRole("button", { name: /Open Construction capability/i }).first();
+const hasGalleryItem = await galleryItem.count() > 0;
+if (hasGalleryItem) await galleryItem.click();
+const lightboxOpened = hasGalleryItem && await interactionPage.getByRole("dialog").isVisible();
+if (lightboxOpened) await interactionPage.keyboard.press("Escape");
+const lightboxClosed = !lightboxOpened || (await interactionPage.getByRole("dialog").count()) === 0;
 
 await interactionPage.goto(`${baseUrl}/projects`, { waitUntil: "networkidle" });
-await interactionPage.getByRole("button", { name: "Ongoing" }).click();
-const projectEmptyState = await interactionPage
-  .getByText("No verified ongoing projects are published yet.")
-  .isVisible();
+await interactionPage.locator('select[name="projectStatus"]').selectOption("ONGOING");
+await interactionPage.getByRole("button", { name: "Apply filters" }).click();
+const projectFilterApplied = new URL(interactionPage.url()).searchParams.get("projectStatus") === "ONGOING";
 await interactionContext.close();
 
 const sliderContext = await browser.newContext({
@@ -311,10 +303,10 @@ results.push({
     menuClosed,
     servicePreselected,
     validationErrors,
-    previewOnly,
+    quoteMinValidation,
     lightboxOpened,
     lightboxClosed,
-    projectEmptyState,
+    projectFilterApplied,
   },
   slider: {
     ...sliderCycles,

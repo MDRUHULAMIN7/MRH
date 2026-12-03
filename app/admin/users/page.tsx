@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { adminFetch } from "@/lib/admin-fetch";
 import { UserPlus, Trash2, AlertCircle, Loader2 } from "lucide-react";
 import {
   Table,
@@ -61,7 +62,7 @@ export default function AdminUsersPage() {
     setError("");
     const params = new URLSearchParams({ page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
     try {
-      const response = await fetch(`/api/admin/users?${params}`, { cache: "no-store" });
+      const response = await adminFetch(`/api/admin/users?${params}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load administrators.");
       setAdmins(data.admins || []);
@@ -83,7 +84,7 @@ export default function AdminUsersPage() {
     let ignore = false;
     async function initAdmins() {
       try {
-        const meRes = await fetch("/api/admin/me");
+        const meRes = await adminFetch("/api/admin/me");
         if (!meRes.ok) {
           router.push("/admin/login");
           return;
@@ -113,7 +114,7 @@ export default function AdminUsersPage() {
     setAddLoading(true);
 
     try {
-      const res = await fetch("/api/admin/users", {
+      const res = await adminFetch("/api/admin/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -149,7 +150,7 @@ export default function AdminUsersPage() {
     setDeleteLoading(true);
 
     try {
-      const res = await fetch(`/api/admin/users/${deleteTarget.id}`, {
+      const res = await adminFetch(`/api/admin/users/${deleteTarget.id}`, {
         method: "DELETE",
       });
 

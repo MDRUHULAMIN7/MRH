@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -22,11 +21,12 @@ function FieldError({ message }: { readonly message?: string }) {
 
 export function QuotationForm() {
   const searchParams = useSearchParams();
-  const [reviewed, setReviewed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const {
     register,
     handleSubmit,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<QuotationFormValues>({
     resolver: zodResolver(quotationFormSchema),
@@ -58,7 +58,18 @@ export function QuotationForm() {
     <form
       className="border border-carbon/18 bg-white/65 p-5 shadow-[12px_12px_0_rgb(11_13_15/.07)] sm:p-8 lg:p-10"
       noValidate
-      onSubmit={handleSubmit(() => setReviewed(true))}
+      onSubmit={handleSubmit(async (values) => {
+        setSubmitting(true);
+        try {
+          const response = await fetch("/api/quotation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Could not submit your quotation request.");
+          reset();
+          window.dispatchEvent(new CustomEvent("mrh-toast", { detail: { message: "Quotation request submitted successfully.", tone: "success" } }));
+        } catch (error) {
+          window.dispatchEvent(new CustomEvent("mrh-toast", { detail: { message: error instanceof Error ? error.message : "Could not submit your quotation request.", tone: "error" } }));
+        } finally { setSubmitting(false); }
+      })}
     >
       <div className="mb-8 border-b border-carbon/15 pb-7">
         <p className="section-label text-amber-deep">Quotation Brief</p>
@@ -221,29 +232,9 @@ export function QuotationForm() {
         </span>
       </label>
       <FieldError message={errors.consent?.message} />
-      {reviewed ? (
-        <div
-          aria-live="polite"
-          className="mt-6 flex gap-3 border border-amber-deep/25 bg-amber/12 p-4 text-sm leading-6"
-        >
-          <CheckCircle2
-            aria-hidden="true"
-            className="mt-0.5 size-5 shrink-0 text-amber-deep"
-          />
-          <p>
-            <strong>Quotation brief checked.</strong> It has not been submitted
-            because a secure endpoint is not connected. Please call or email MRH
-            to send the requirement.
-          </p>
-        </div>
-      ) : null}
-      <Button className="mt-7 w-full sm:w-auto" showArrow type="submit">
-        Review quotation brief
+      <Button className="mt-7 w-full sm:w-auto" showArrow type="submit" disabled={submitting}>
+        {submitting ? "Submitting…" : "Request a quotation"}
       </Button>
-      <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-graphite/68">
-        <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-        Preview mode — no data is transmitted or stored.
-      </p>
     </form>
   );
 }

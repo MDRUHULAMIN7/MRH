@@ -5,6 +5,7 @@ import { KeyRound, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { adminFetch } from "@/lib/admin-fetch";
 
 export default function AdminSettingsPage() {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -33,7 +34,7 @@ export default function AdminSettingsPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/admin/me/password", {
+      const res = await adminFetch("/api/admin/me/password", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -33,13 +32,12 @@ const subjects = [
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const [reviewed, setReviewed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
   const {
     register,
     handleSubmit,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -66,14 +64,14 @@ export function ContactForm() {
       noValidate
       onSubmit={handleSubmit(async (values) => {
         setSubmitting(true);
-        setSubmitError("");
         try {
           const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
           const result = await response.json();
           if (!response.ok) throw new Error(result.error || "Could not send your inquiry.");
-          setReviewed(true);
+          reset();
+          window.dispatchEvent(new CustomEvent("mrh-toast", { detail: { message: "Inquiry sent. The MRH team has received your message.", tone: "success" } }));
         } catch (error) {
-          setSubmitError(error instanceof Error ? error.message : "Could not send your inquiry.");
+          window.dispatchEvent(new CustomEvent("mrh-toast", { detail: { message: error instanceof Error ? error.message : "Could not send your inquiry.", tone: "error" } }));
         } finally { setSubmitting(false); }
       })}
     >
@@ -195,23 +193,7 @@ export function ContactForm() {
         id="contact-consent-error"
         message={errors.consent?.message}
       />
-      {reviewed ? (
-        <div
-          aria-live="polite"
-          className="mt-6 flex gap-3 border border-amber-deep/25 bg-amber/12 p-4 text-sm leading-6"
-        >
-          <CheckCircle2
-            aria-hidden="true"
-            className="mt-0.5 size-5 shrink-0 text-amber-deep"
-          />
-          <p>
-            <strong>Inquiry sent.</strong> The MRH team has received your message.
-          </p>
-        </div>
-      ) : null}
       <Button className="mt-7 w-full sm:w-auto" showArrow type="submit" disabled={submitting}>{submitting ? "Sending…" : "Send inquiry"}</Button>
-
-    {submitError ? <p className="mt-5 text-sm text-[#9d3429]" role="alert">{submitError}</p> : null}
     </form>
   );
 }

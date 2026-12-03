@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { adminFetch } from "@/lib/admin-fetch";
 import {
   Plus,
   Edit2,
@@ -91,7 +92,7 @@ export default function AdminProjectsPage() {
     if (statusFilter) params.set("publicationStatus", statusFilter);
     if (projectStatusFilter) params.set("status", projectStatusFilter);
     try {
-      const response = await fetch(`/api/projects?${params}`, { cache: "no-store" });
+      const response = await adminFetch(`/api/projects?${params}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Failed to load projects.");
       setProjects(data.projects || []);
@@ -155,7 +156,7 @@ export default function AdminProjectsPage() {
     formData.append("folder", "projects");
 
     try {
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const res = await adminFetch("/api/upload", { method: "POST", body: formData });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Image upload failed.");
       return data.url;
@@ -227,7 +228,7 @@ export default function AdminProjectsPage() {
       const url = editingId ? `/api/projects/${editingId}` : "/api/projects";
       const method = editingId ? "PATCH" : "POST";
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -257,7 +258,7 @@ export default function AdminProjectsPage() {
     setDeleteLoading(true);
 
     try {
-      const res = await fetch(`/api/projects/${deleteTarget._id}`, {
+      const res = await adminFetch(`/api/projects/${deleteTarget._id}`, {
         method: "DELETE",
       });
 

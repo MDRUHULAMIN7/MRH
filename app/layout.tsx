@@ -1,16 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
-
-const headingFont = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["600", "700", "800"],
-});
 
 const bodyFont = Inter({
   variable: "--font-inter",
@@ -91,7 +84,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
-        className={`${headingFont.variable} ${bodyFont.variable}`}
+        className={bodyFont.variable}
       >
         <SiteChrome>{children}</SiteChrome>
         <script

@@ -41,7 +41,6 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavigationItem[],
   footerNavigation: [
-    { label: "News & Events", href: "/news-events" },
     { label: "CSR & Achievements", href: "/csr-achievements" },
     { label: "Blog", href: "/blog" },
     { label: "Products", href: "/products" },

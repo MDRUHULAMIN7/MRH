@@ -120,10 +120,10 @@ export function MediaGallery({
               </button>
               {item.slug ? (
                 <Link
-                  className="mt-3 inline-flex min-h-10 items-center font-bold text-carbon underline decoration-amber decoration-2 underline-offset-4 hover:text-amber-deep"
+                  className="mt-3 inline-flex min-h-10 items-center border border-carbon px-4 py-2 text-sm font-bold text-carbon transition-colors hover:border-amber-deep hover:bg-amber hover:text-carbon"
                   href={`/gallery/${item.slug}`}
                 >
-                  View media details
+                  View Media
                 </Link>
               ) : null}
             </div>

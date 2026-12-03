@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { getPublishedContentBySlug } from "@/lib/public-content";
+import { ImageSlider } from "@/components/ui/image-slider";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -64,11 +64,11 @@ export default async function GalleryDetailsPage({ params }: Props) {
             ) : (
               <video className="aspect-video w-full bg-carbon" controls poster={image} src={media.mediaUrl} />
             )
-          ) : image ? (
-            <div className="relative aspect-[16/10] overflow-hidden bg-carbon">
-              <Image alt={media.title} className="object-contain" fill priority sizes="(max-width: 1024px) 100vw, 80vw" src={image} />
-            </div>
+          ) : media.images.length ? (
+            <ImageSlider images={media.images} title={media.title} />
           ) : null}
+          <h2 className="mt-8 font-heading text-2xl font-bold">{media.title}</h2>
+          {media.subtitle ? <p className="mt-2 text-base leading-7 text-graphite/75">{media.subtitle}</p> : null}
           {media.description ? <div className="prose mt-8 max-w-none text-graphite/75" dangerouslySetInnerHTML={{ __html: media.description }} /> : null}
         </Container>
       </section>

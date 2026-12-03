@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { ContactLauncher } from "@/components/ui/contact-launcher";
@@ -15,6 +15,17 @@ export function SiteChrome({ children }: { readonly children: ReactNode }) {
   const previousPathRef = useRef<string | null>(pathname);
   const lastScrollYRef = useRef(0);
   const isPopStateRef = useRef(false);
+  const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
+
+  useEffect(() => {
+    const onToast = (event: Event) => {
+      const detail = (event as CustomEvent<{ message: string; tone?: "success" | "error" }>).detail;
+      setToast({ message: detail.message, tone: detail.tone ?? "success" });
+      window.setTimeout(() => setToast(null), 4500);
+    };
+    window.addEventListener("mrh-toast", onToast);
+    return () => window.removeEventListener("mrh-toast", onToast);
+  }, []);
 
   useEffect(() => {
     const updateScroll = () => {
@@ -134,6 +145,7 @@ export function SiteChrome({ children }: { readonly children: ReactNode }) {
       <main id="main-content">{children}</main>
       <SiteFooter />
       <ContactLauncher />
+      {toast ? <div className={`fixed right-5 top-5 z-[120] max-w-sm border px-5 py-4 text-sm font-semibold shadow-lg ${toast.tone === "error" ? "border-red-300 bg-red-50 text-red-800" : "border-amber-deep bg-paper text-carbon"}`} role="status" aria-live="polite">{toast.message}</div> : null}
     </>
   );
 }

@@ -29,7 +29,6 @@ export function SiteHeader() {
     ...siteConfig.footerNavigation.filter(
       (item) =>
         item.href !== "/blog" &&
-        item.href !== "/news-events" &&
         item.href !== "/quotation",
     ),
     ...(contactNavigationItem ? [contactNavigationItem] : []),

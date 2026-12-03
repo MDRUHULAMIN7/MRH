@@ -10,6 +10,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DashboardAnalytics } from "@/components/admin/dashboard-analytics";
+import { adminFetch } from "@/lib/admin-fetch";
 
 type Metric = { total: number; published: number; draft: number };
 type DashboardData = {
@@ -69,7 +70,7 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/admin/dashboard", { signal: controller.signal, cache: "no-store" })
+    adminFetch("/api/admin/dashboard", { signal: controller.signal, cache: "no-store" })
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Could not load dashboard analytics.");

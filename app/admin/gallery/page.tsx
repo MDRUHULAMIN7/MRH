@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { adminFetch } from "@/lib/admin-fetch";
 import {
   Plus,
   Edit2,
@@ -70,7 +71,7 @@ export default function AdminGalleryPage() {
     const params = new URLSearchParams({ page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
     if (categoryFilter) params.set("category", categoryFilter);
     try {
-      const response = await fetch(`/api/gallery?${params}`, { cache: "no-store" });
+      const response = await adminFetch(`/api/gallery?${params}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Failed to load gallery items.");
       setItems(data.items || []);
@@ -127,7 +128,7 @@ export default function AdminGalleryPage() {
       formData.append("file", file);
       formData.append("folder", "gallery");
 
-      const res = await fetch("/api/upload", {
+      const res = await adminFetch("/api/upload", {
         method: "POST",
         body: formData,
       });
@@ -169,7 +170,7 @@ export default function AdminGalleryPage() {
       const url = editingItem ? `/api/gallery/${editingItem._id}` : "/api/gallery";
       const method = editingItem ? "PATCH" : "POST";
 
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -199,7 +200,7 @@ export default function AdminGalleryPage() {
     setDeleteLoading(true);
 
     try {
-      const res = await fetch(`/api/gallery/${deleteTarget._id}`, {
+      const res = await adminFetch(`/api/gallery/${deleteTarget._id}`, {
         method: "DELETE",
       });
 

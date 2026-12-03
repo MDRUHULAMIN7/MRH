@@ -28,6 +28,7 @@ export interface IContentEntry extends Document {
   subject: string;
   message: string;
   readStatus: string;
+  consent?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -54,7 +55,8 @@ const ContentEntrySchema = new Schema<IContentEntry>(
     email: { type: String, default: "" },
     phone: { type: String, default: "" },
     subject: { type: String, default: "" },
-    message: { type: String, maxlength: 200, default: "" },
+    message: { type: String, maxlength: 3000, default: "" },
+    consent: { type: Boolean, default: false },
     readStatus: { type: String, enum: ["unread", "read"], default: "unread" },
   },
   { timestamps: true },

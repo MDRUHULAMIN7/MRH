@@ -25,7 +25,7 @@ For Vercel, configure those values for the deployed environment and redeploy aft
 
 - `/`, `/about`, `/services`, `/services/[slug]`
 - `/projects`, `/projects/[slug]`
-- `/gallery`, `/news-events`, `/news-events/[slug]`
+- `/gallery`
 - `/csr-achievements`, `/certificates`
 - `/blog`, `/blog/[slug]`
 - `/contact`, `/quotation`

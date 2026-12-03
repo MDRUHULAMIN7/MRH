@@ -39,7 +39,6 @@ export function PageHero({
   breadcrumbSize = "default",
   showEyebrow = true,
   showDetails = true,
-  titleSize = "default",
   imageTreatment = "default",
   spacing = "default",
 }: PageHeroProps) {
@@ -154,11 +153,8 @@ export function PageHero({
             ) : null}
             <h1
               className={cn(
-                "display-heading max-w-5xl leading-[1.02]",
+                "display-heading max-w-5xl",
                 showEyebrow ? "mt-4" : "mt-5",
-                titleSize === "compact"
-                  ? "text-[clamp(2rem,3.4vw,3.1rem)]"
-                  : "text-[clamp(2.15rem,4vw,3.6rem)]",
               )}
               data-page-hero-copy
             >

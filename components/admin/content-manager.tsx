@@ -12,6 +12,7 @@ import { RowActionsMenu, type RowAction } from "@/components/admin/row-actions-m
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { adminFetch } from "@/lib/admin-fetch";
 
 type Entry = {
   _id: string;
@@ -35,6 +36,7 @@ type Entry = {
   phone: string;
   subject: string;
   message: string;
+  consent: boolean;
   readStatus: string;
   createdAt: string;
   updatedAt: string;
@@ -57,7 +59,7 @@ const SECTION: Record<ContentType, { title: string; subtitle: string; icon: type
 const EMPTY: FormValues = {
   title: "", slug: "", subtitle: "", description: "", features: [], images: [], mediaUrl: "", productType: "other",
   category: "Photos", subcategory: "Construction", companyName: "", author: "", projectStatus: "UPCOMING", status: "draft", publishedAt: "",
-  name: "", email: "", phone: "", subject: "", message: "", readStatus: "unread",
+  name: "", email: "", phone: "", subject: "", message: "", readStatus: "unread", consent: false,
 };
 
 const SUBCATEGORIES = ["All categories", "Construction", "Infrastructure", "Supply & Procurement", "Auctions & Asset Removal"];
@@ -87,6 +89,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
   const [formError, setFormError] = useState("");
   const [featureText, setFeatureText] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<Entry | null>(null);
+  const [contactDetails, setContactDetails] = useState<Entry | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
   const loadEntries = useCallback(async (showLoading = true, requestedPage = page) => {
@@ -98,7 +101,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
       const params = new URLSearchParams({ page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
       if (statusFilter) params.set("status", statusFilter);
       if (type === "project" && projectStatusFilter) params.set("projectStatus", projectStatusFilter);
-      const response = await fetch(`/api/content/${type}?${params}`, { cache: "no-store" });
+      const response = await adminFetch(`/api/content/${type}?${params}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load entries.");
       setEntries(data.entries ?? []);
@@ -148,7 +151,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
       const formData = new FormData();
       formData.set("file", file);
       formData.set("folder", type);
-      const response = await fetch("/api/upload", { method: "POST", body: formData });
+      const response = await adminFetch("/api/upload", { method: "POST", body: formData });
       const result = await response.json();
       if (!response.ok || typeof result.url !== "string") {
         throw new Error(result.error || "File upload failed.");
@@ -177,7 +180,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
       publishedAt: values.publishedAt || undefined,
     };
     try {
-      const response = await fetch(editing ? `/api/content/${type}/${editing._id}` : `/api/content/${type}`, {
+      const response = await adminFetch(editing ? `/api/content/${type}/${editing._id}` : `/api/content/${type}`, {
         method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
       });
       const data = await response.json();
@@ -201,7 +204,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
     if (!deleteTarget) return;
     setDeleteLoading(true);
     try {
-      const response = await fetch(`/api/content/${type}/${deleteTarget._id}`, { method: "DELETE" });
+      const response = await adminFetch(`/api/content/${type}/${deleteTarget._id}`, { method: "DELETE" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not delete entry.");
       setDeleteTarget(null);
@@ -216,7 +219,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
   async function toggleRead(entry: Entry) {
     const readStatus = entry.readStatus === "read" ? "unread" : "read";
     try {
-      const response = await fetch(`/api/content/${type}/${entry._id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ readStatus }) });
+      const response = await adminFetch(`/api/content/${type}/${entry._id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ readStatus }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not update message status.");
       setEntries((current) => current.map((item) => item._id === entry._id ? { ...item, readStatus } : item));
@@ -239,11 +242,11 @@ export default function ContentManager({ type }: { type: ContentType }) {
       <TableHeader><TableRow><TableHead>{isContact ? "Subject / Sender" : "Record"}</TableHead><TableHead>Details</TableHead><TableHead>Status</TableHead><TableHead>Updated</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
       <TableBody>{entries.map((entry) => {
         const title = isContact ? entry.subject || "No subject" : entry.title || entry.companyName || "Untitled";
-        const details = isContact ? `${entry.name} · ${entry.email}\n${entry.message}` : entry.subtitle || entry.description?.replace(/<[^>]*>/g, " ").trim().slice(0, 180) || entry.category || entry.subcategory || entry.mediaUrl || "No additional details";
+        const details = isContact ? `${entry.email}\n${entry.message}` : entry.subtitle || entry.description?.replace(/<[^>]*>/g, " ").trim().slice(0, 180) || entry.category || entry.subcategory || entry.mediaUrl || "No additional details";
         const status = isContact ? entry.readStatus : entry.status;
-        const actions: RowAction[] = isContact ? [{ label: entry.readStatus === "read" ? "Mark unread" : "Mark read", onSelect: () => void toggleRead(entry) }] : [{ label: "Edit", icon: <Pencil className="size-4"/>, onSelect: () => openEdit(entry) }];
+        const actions: RowAction[] = isContact ? [{ label: "View details", onSelect: () => setContactDetails(entry) }, { label: entry.readStatus === "read" ? "Mark unread" : "Mark read", onSelect: () => void toggleRead(entry) }] : [{ label: "Edit", icon: <Pencil className="size-4"/>, onSelect: () => openEdit(entry) }];
         actions.push({ label: "Delete", icon: <Trash2 className="size-4"/>, onSelect: () => void remove(entry), destructive: true });
-        return <TableRow key={entry._id}><TableCell className="min-w-44 max-w-64"><span className="block truncate font-semibold">{title}</span>{isContact && <span className="mt-1 block text-xs text-carbon/55">{entry.name}</span>}</TableCell><TableCell className="min-w-48 max-w-md"><span className="line-clamp-2 whitespace-pre-line text-xs text-carbon/65">{details}</span></TableCell><TableCell><span className={`inline-flex px-2 py-1 text-[10px] font-bold uppercase ${status === "published" || status === "read" ? "bg-green-100 text-green-800" : "bg-amber/20 text-carbon"}`}>{status || "draft"}</span>{type === "project" && <span className="mt-1 block text-[10px] font-semibold text-carbon/60">{entry.projectStatus}</span>}</TableCell><TableCell className="whitespace-nowrap text-xs text-carbon/60">{new Date(entry.updatedAt || entry.createdAt).toLocaleDateString()}</TableCell><TableCell className="text-right"><RowActionsMenu actions={actions}/></TableCell></TableRow>;
+        return <TableRow key={entry._id}><TableCell className="min-w-44 max-w-64"><span className="block truncate font-semibold">{title}</span>{isContact && <><span className="mt-1 block text-xs text-carbon/65">{entry.name}</span><span className="block text-xs text-carbon/55">{entry.phone}</span></>}</TableCell><TableCell className="min-w-48 max-w-md"><span className="line-clamp-2 whitespace-pre-line text-xs text-carbon/65">{details}</span></TableCell><TableCell><span className={`inline-flex px-2 py-1 text-[10px] font-bold uppercase ${status === "published" || status === "read" ? "bg-green-100 text-green-800" : "bg-amber/20 text-carbon"}`}>{status || "draft"}</span>{type === "project" && <span className="mt-1 block text-[10px] font-semibold text-carbon/60">{entry.projectStatus}</span>}</TableCell><TableCell className="whitespace-nowrap text-xs text-carbon/60">{new Date(entry.updatedAt || entry.createdAt).toLocaleDateString()}</TableCell><TableCell className="text-right"><RowActionsMenu actions={actions}/></TableCell></TableRow>;
       })}</TableBody>
     </Table>}
     {!loading && !loadError && <TablePagination page={page} totalPages={pagination.totalPages} total={pagination.total} onPage={setPage} pageSize={pageSize} onPageSize={setPageSize}/>}
@@ -270,6 +273,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
         <div className="flex justify-end gap-2 border-t border-graphite/10 pt-4"><Button type="button" variant="outline" size="sm" onClick={() => setDialogOpen(false)} disabled={saving}>Cancel</Button><Button type="submit" variant="primary" size="sm" disabled={saving || uploading}>{saving ? <><Loader2 className="size-4 animate-spin" /> Saving…</> : editing ? "Save changes" : "Create entry"}</Button></div>
       </form>
     </DialogContent></Dialog>
+    <Dialog open={!!contactDetails} onOpenChange={(open) => { if (!open) setContactDetails(null); }}><DialogContent className="max-w-xl" titleId="contact-details-title"><DialogHeader><DialogTitle id="contact-details-title">Contact message details</DialogTitle><DialogDescription>Submitted {contactDetails ? new Date(contactDetails.createdAt).toLocaleString() : ""}</DialogDescription></DialogHeader>{contactDetails ? <dl className="grid gap-4 sm:grid-cols-2">{[["Name", contactDetails.name], ["Mobile number", contactDetails.phone], ["Email", contactDetails.email], ["Subject", contactDetails.subject], ["Message", contactDetails.message], ["Consent to respond", contactDetails.consent ? "Yes" : "No"]].map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value || "—"}</dd></div>)}</dl> : null}</DialogContent></Dialog>
     <ConfirmDialog open={!!deleteTarget} onOpenChange={(open) => { if (!open && !deleteLoading) setDeleteTarget(null); }} title={isContact ? "Delete message" : "Delete content"} description={`Delete “${deleteTarget?.title || deleteTarget?.subject || deleteTarget?.companyName || "this record"}”? This cannot be undone.`} onConfirm={confirmRemove} isLoading={deleteLoading} />
   </div>;
 }

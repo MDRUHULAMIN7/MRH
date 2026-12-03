@@ -16,12 +16,14 @@ import {
   FileText,
   Newspaper,
   Mail,
+  ClipboardList,
   LogOut,
   Menu,
   X,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { adminFetch } from "@/lib/admin-fetch";
 
 interface UserProfile {
   id: string;
@@ -53,7 +55,7 @@ export default function AdminLayout({
       setLoading(true);
       setAuthError("");
       try {
-        const res = await fetch("/api/admin/me");
+        const res = await adminFetch("/api/admin/me");
         if (!ignore && res.ok) {
           const data = await res.json();
           setUser(data.user);
@@ -116,6 +118,7 @@ export default function AdminLayout({
     { href: "/admin/content/tender", label: "Notice / Tender", icon: FileText, active: pathname.startsWith("/admin/content/tender") },
     { href: "/admin/content/blog", label: "Blog", icon: Newspaper, active: pathname.startsWith("/admin/content/blog") },
     { href: "/admin/content/contact", label: "Contact Messages", icon: Mail, active: pathname.startsWith("/admin/content/contact") },
+    { href: "/admin/quotations", label: "Quotation Requests", icon: ClipboardList, active: pathname.startsWith("/admin/quotations") },
     ...(user?.role === "super_admin"
       ? [
           {

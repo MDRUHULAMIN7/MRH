@@ -102,7 +102,7 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              {services.slice(0, 3).map((service) => (
+              {services.filter((service) => !["construction", "infrastructure", "supply-procurement"].includes(service.id)).map((service) => (
                 <li key={service.id}>
                   <Link
                     className="transition-colors hover:text-amber"
