@@ -232,11 +232,11 @@ export function HomeHero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-20 bg-[linear-gradient(90deg,rgb(11_13_15/.94)_0%,rgb(11_13_15/.78)_38%,rgb(11_13_15/.34)_68%,rgb(11_13_15/.12)_100%)]"
+        className="hero-green-overlay absolute inset-0 z-20"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-20 bg-[linear-gradient(0deg,rgb(11_13_15/.82)_0%,transparent_36%)]"
+        className="hero-green-bottom-overlay absolute inset-0 z-20"
       />
       <div
         aria-hidden="true"
