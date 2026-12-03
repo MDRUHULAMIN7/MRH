@@ -159,18 +159,18 @@ p:not(.section-label):not(.label-mono) { font-size: 1rem !important; }
 .hero-green-overlay {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--mrh-dark-end) 96%, transparent) 0%,
-    color-mix(in srgb, var(--mrh-dark-end) 90%, transparent) 38%,
-    color-mix(in srgb, var(--mrh-dark-start) 62%, transparent) 68%,
-    color-mix(in srgb, var(--mrh-dark-start) 34%, transparent) 100%
+    color-mix(in srgb, var(--mrh-dark-end) 90%, transparent) 0%,
+    color-mix(in srgb, var(--mrh-dark-end) 82%, transparent) 38%,
+    color-mix(in srgb, var(--mrh-dark-start) 48%, transparent) 68%,
+    color-mix(in srgb, var(--mrh-dark-start) 22%, transparent) 100%
   );
 }
 
 .hero-green-bottom-overlay {
   background: linear-gradient(
     0deg,
-    color-mix(in srgb, var(--mrh-dark-end) 90%, transparent) 0%,
-    transparent 45%
+    color-mix(in srgb, var(--mrh-dark-end) 82%, transparent) 0%,
+    transparent 40%
   );
 }
 
