@@ -83,7 +83,7 @@ export function MediaGallery({
       {visible.length > 0 ? (
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
-            <div key={item.id}>
+            <article key={item.id} className="overflow-hidden border border-carbon/14 bg-paper">
               <button
                 aria-label={`Open ${item.title}`}
                 className="group relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-graphite text-left"
@@ -118,15 +118,8 @@ export function MediaGallery({
                   </span>
                 </span>
               </button>
-              {item.slug ? (
-                <Link
-                  className="mt-3 inline-flex min-h-10 items-center border border-carbon px-4 py-2 text-sm font-bold text-carbon transition-colors hover:border-amber-deep hover:bg-amber hover:text-carbon"
-                  href={`/gallery/${item.slug}`}
-                >
-                  View Media
-                </Link>
-              ) : null}
-            </div>
+              {item.slug ? <div className="px-4 py-3"><Link className="inline-flex min-h-10 items-center border border-carbon px-4 py-2 text-sm font-bold text-carbon transition-colors hover:border-amber-deep hover:bg-amber" href={`/gallery/${item.slug}`}>View Media</Link></div> : null}
+            </article>
           ))}
         </div>
       ) : (

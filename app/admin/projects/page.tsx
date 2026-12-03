@@ -83,6 +83,7 @@ export default function AdminProjectsPage() {
 
   // Delete state
   const [deleteTarget, setDeleteTarget] = useState<ProjectItem | null>(null);
+  const [detailsTarget, setDetailsTarget] = useState<ProjectItem | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
   const loadProjects = useCallback(async (requestedPage = page) => {
@@ -367,7 +368,7 @@ export default function AdminProjectsPage() {
                 <TableCell className="text-xs text-carbon/60">
                   {new Date(project.updatedAt).toLocaleDateString()}
                 </TableCell>
-                <TableCell className="text-right"><RowActionsMenu actions={[{ label: "Edit project", icon: <Edit2 className="size-4"/>, onSelect: () => handleOpenEdit(project) }, { label: "Delete project", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(project), destructive: true }]}/></TableCell>
+                <TableCell className="text-right"><RowActionsMenu actions={[{ label: "View details", onSelect: () => setDetailsTarget(project) }, { label: "Edit project", icon: <Edit2 className="size-4"/>, onSelect: () => handleOpenEdit(project) }, { label: "Delete project", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(project), destructive: true }]}/></TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -560,6 +561,8 @@ export default function AdminProjectsPage() {
           </form>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-2xl" titleId="project-details-title"><DialogHeader><DialogTitle id="project-details-title">{detailsTarget?.title} details</DialogTitle><DialogDescription>Complete project record and images.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4">{detailsTarget.coverImage ? <Image alt={detailsTarget.title} className="max-h-64 w-full object-cover" height={480} src={detailsTarget.coverImage} unoptimized width={960}/> : null}<dl className="grid gap-3 sm:grid-cols-2">{[["Title", detailsTarget.title], ["Slug", detailsTarget.slug], ["Project status", detailsTarget.status], ["Publication status", detailsTarget.publicationStatus], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Description", detailsTarget.description?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || ""]].filter(([, value]) => Boolean(value)).map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm">{value}</dd></div>)}</dl>{detailsTarget.images?.length ? <div><p className="text-xs font-bold uppercase tracking-wide text-carbon/55">Additional images</p><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">{detailsTarget.images.map((src, index) => <Image key={src} alt={`${detailsTarget.title} photo ${index + 1}`} className="aspect-video w-full object-cover" height={180} src={src} unoptimized width={320}/>)}</div></div> : null}</div> : null}</DialogContent></Dialog>
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

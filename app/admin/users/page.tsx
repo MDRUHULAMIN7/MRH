@@ -34,7 +34,9 @@ interface AdminUser {
   id: string;
   name: string;
   email: string;
+  role: "super_admin" | "admin";
   createdAt: string;
+  updatedAt: string;
 }
 
 export default function AdminUsersPage() {
@@ -55,6 +57,7 @@ export default function AdminUsersPage() {
 
   // Delete Admin Dialog state
   const [deleteTarget, setDeleteTarget] = useState<AdminUser | null>(null);
+  const [detailsTarget, setDetailsTarget] = useState<AdminUser | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
   const loadAdmins = useCallback(async (requestedPage = page) => {
@@ -244,7 +247,7 @@ export default function AdminUsersPage() {
                     day: "numeric",
                   })}
                 </TableCell>
-                <TableCell className="text-right"><RowActionsMenu actions={[{ label: "Delete administrator", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(admin), destructive: true }]}/></TableCell>
+                <TableCell className="text-right"><RowActionsMenu actions={[{ label: "View details", onSelect: () => setDetailsTarget(admin) }, { label: "Delete administrator", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(admin), destructive: true }]}/></TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -340,6 +343,7 @@ export default function AdminUsersPage() {
       </Dialog>
 
       {/* Delete Confirmation Dialog */}
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-md" titleId="admin-details-title"><DialogHeader><DialogTitle id="admin-details-title">Administrator details</DialogTitle><DialogDescription>Account information available to this dashboard.</DialogDescription></DialogHeader>{detailsTarget ? <dl className="grid gap-3">{[["Name", detailsTarget.name], ["Email", detailsTarget.email], ["Role", detailsTarget.role.replace("_", " ")], ["Added", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()]].map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl> : null}</DialogContent></Dialog>
       <ConfirmDialog
         open={!!deleteTarget}
         onOpenChange={(open) => {

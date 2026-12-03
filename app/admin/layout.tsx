@@ -21,7 +21,6 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { adminFetch } from "@/lib/admin-fetch";
 
@@ -156,7 +155,7 @@ export default function AdminLayout({
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-[min(18rem,86vw)] flex-col overflow-y-auto bg-carbon text-paper transition-transform duration-300 ease-out md:static md:h-auto md:w-64 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-[min(18rem,86vw)] flex-col overflow-y-auto bg-carbon text-paper transition-transform duration-300 ease-out md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:self-start md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -225,28 +224,6 @@ export default function AdminLayout({
           </div>
 
           <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-            {user ? (
-              <div className="flex items-center gap-3">
-                <div className="text-right hidden sm:block">
-                  <div className="text-xs font-bold text-carbon">{user.name}</div>
-                  <div className="text-[10px] text-carbon/50">{user.email}</div>
-                </div>
-                <Badge
-                  variant={user.role === "super_admin" ? "super_admin" : "admin"}
-                >
-                  {user.role === "super_admin" ? "Super Admin" : "Admin"}
-                </Badge>
-              </div>
-            ) : null}
-
-            <Link
-              href="/admin/settings"
-              className="text-xs font-semibold text-carbon/70 hover:text-amber hidden sm:flex items-center gap-1 transition-colors"
-            >
-              <KeyRound className="size-3.5" />
-              <span>Change Password</span>
-            </Link>
-
             <Button
               variant="outline"
               size="sm"

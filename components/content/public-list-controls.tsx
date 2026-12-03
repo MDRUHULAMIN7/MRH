@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import type { PublicContentPage } from "@/lib/public-content";
@@ -38,25 +40,22 @@ export function PublicListControls({
         <input className={`${fieldClass} pl-9`} defaultValue={search} name="search" placeholder="Search" />
       </label>
       {categories.length > 0 && (
-        <select aria-label="Filter by category" className={fieldClass} defaultValue={category} name="category">
+        <select aria-label="Filter by category" className={fieldClass} defaultValue={category} name="category" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
           <option value="">All categories</option>
           {categories.map((value) => <option key={value} value={value}>{value}</option>)}
         </select>
       )}
       {action === "/gallery" && (
-        <select aria-label="Filter gallery by media type" className={fieldClass} defaultValue={mediaType} name="mediaType">
+        <select aria-label="Filter gallery by media type" className={fieldClass} defaultValue={mediaType} name="mediaType" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
           <option value="">All media</option><option value="Photos">Photos</option><option value="Video">Videos</option>
         </select>
       )}
-      <select aria-label="Sort content" className={fieldClass} defaultValue={sortBy} name="sortBy">
+      <select aria-label="Sort content" className={fieldClass} defaultValue={sortBy} name="sortBy" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
         <option value="publishedAt">Sort: Recently published</option><option value="title">Sort: Title</option><option value="createdAt">Sort: Recently added</option>
       </select>
-      <select aria-label="Sort direction" className={fieldClass} defaultValue={direction} name="direction">
+      <select aria-label="Sort direction" className={fieldClass} defaultValue={direction} name="direction" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
         <option value="desc">Newest first</option><option value="asc">Oldest first</option>
       </select>
-      <button className={`min-h-11 cursor-pointer border px-5 text-sm font-bold transition-colors ${dark ? "border-amber bg-amber text-carbon hover:border-white hover:bg-white" : "border-amber bg-amber text-carbon hover:border-carbon hover:bg-carbon hover:text-paper"}`} type="submit">
-        Apply
-      </button>
     </form>
   );
 }
@@ -98,8 +97,7 @@ export function PublicPagination({
           <input name="search" type="hidden" value={search} /><input name="category" type="hidden" value={category} />
           <input name="projectStatus" type="hidden" value={projectStatus || ""} /><input name="mediaType" type="hidden" value={mediaType || ""} />
           <input name="sortBy" type="hidden" value={sortBy} /><input name="direction" type="hidden" value={direction} /><input name="page" type="hidden" value="1" />
-          <label className="flex items-center gap-2">Per page<select aria-label="Items per page" className={fieldClass} defaultValue={pageSize} name="pageSize">{[6, 9, 12, 24].map((size) => <option key={size} value={size}>{size}</option>)}</select></label>
-          <button className={`min-h-10 cursor-pointer border px-3 font-semibold transition-colors ${dark ? "border-white/20 text-paper hover:border-amber hover:text-amber" : "border-carbon/18 text-carbon hover:border-amber-deep"}`} type="submit">Apply</button>
+          <label className="flex items-center gap-2">Per page<select aria-label="Items per page" className={fieldClass} defaultValue={pageSize} name="pageSize" onChange={(event) => event.currentTarget.form?.requestSubmit()}>{[6, 9, 12, 24].map((size) => <option key={size} value={size}>{size}</option>)}</select></label>
         </form>
         <nav aria-label="Content pages" className="flex items-center gap-2">
           {pagination.page > 1 ? <Link className={linkClass} href={linkForPage(pagination.page - 1)}><ChevronLeft aria-hidden="true" className="size-4" />Previous</Link> : <span className={`inline-flex min-h-9 items-center gap-1 border px-3 ${dark ? "border-white/10 text-paper/35" : "border-carbon/10 text-carbon/35"}`}><ChevronLeft aria-hidden="true" className="size-4" />Previous</span>}

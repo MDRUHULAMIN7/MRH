@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { escapeSearchTerm, getPageParams, paginationResult } from "@/lib/admin-pagination";
 import { migrateProjectStatusFields } from "@/lib/migrate-project-status";
 import { invalidatePublicContentCache } from "@/lib/public-content";
+import { sanitizeRichText } from "@/lib/sanitizeRichText";
 
 function slugify(text: string): string {
   return text
@@ -95,7 +96,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
-    const data = result.data;
+    const data = { ...result.data, description: sanitizeRichText(result.data.description) };
     let finalSlug = data.slug ? slugify(data.slug) : slugify(data.title);
     if (!finalSlug) {
       finalSlug = `project-${Date.now()}`;

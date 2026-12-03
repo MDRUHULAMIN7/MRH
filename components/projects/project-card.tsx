@@ -46,7 +46,6 @@ export function ProjectCard({
         </span>
       </div>
       <div className="relative z-10 p-6">
-        <p className="section-label text-amber">{project.category}</p>
         <h3 className="mt-3 font-heading text-2xl font-bold leading-tight tracking-[-0.045em]">
           {project.title}
         </h3>

@@ -38,6 +38,7 @@ interface GalleryItem {
   category?: string;
   order: number;
   createdAt: string;
+  updatedAt: string;
 }
 
 export default function AdminGalleryPage() {
@@ -63,6 +64,7 @@ export default function AdminGalleryPage() {
 
   // Delete state
   const [deleteTarget, setDeleteTarget] = useState<GalleryItem | null>(null);
+  const [detailsTarget, setDetailsTarget] = useState<GalleryItem | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
   const loadGallery = useCallback(async (requestedPage = page) => {
@@ -293,7 +295,7 @@ export default function AdminGalleryPage() {
                   </p>
                 </div>
 
-                <div className="mt-3 flex justify-end border-t border-graphite/10 pt-2.5"><RowActionsMenu actions={[{ label: "Edit details", icon: <Edit2 className="size-4"/>, onSelect: () => handleOpenEdit(item) }, { label: "Delete image", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(item), destructive: true }]}/></div>
+                <div className="mt-3 flex justify-end border-t border-graphite/10 pt-2.5"><RowActionsMenu actions={[{ label: "View details", onSelect: () => setDetailsTarget(item) }, { label: "Edit details", icon: <Edit2 className="size-4"/>, onSelect: () => handleOpenEdit(item) }, { label: "Delete image", icon: <Trash2 className="size-4"/>, onSelect: () => setDeleteTarget(item), destructive: true }]}/></div>
               </div>
             </div>
           ))}
@@ -418,6 +420,8 @@ export default function AdminGalleryPage() {
           </form>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-xl" titleId="gallery-details-title"><DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Complete media record and image.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4"><Image alt={detailsTarget.caption || "Gallery media"} className="max-h-72 w-full object-contain bg-carbon" height={480} src={detailsTarget.imageUrl} unoptimized width={960}/><dl className="grid gap-3 sm:grid-cols-2">{[["Caption", detailsTarget.caption || "No caption"], ["Category", detailsTarget.category || "General"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Image URL", detailsTarget.imageUrl]].map(([label, value]) => <div className="border border-carbon/10 bg-white/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div> : null}</DialogContent></Dialog>
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog

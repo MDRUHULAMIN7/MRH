@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
       : "createdAt";
     const total = await User.countDocuments(query);
     const admins = await User.find(query)
-      .select("_id name email createdAt")
+      .select("_id name email role createdAt updatedAt")
       .sort({ [sortField]: pagination.direction })
       .skip(pagination.skip)
       .limit(pagination.pageSize);
@@ -47,7 +47,9 @@ export async function GET(request: NextRequest) {
       id: admin._id.toString(),
       name: admin.name,
       email: admin.email,
+      role: admin.role,
       createdAt: admin.createdAt,
+      updatedAt: admin.updatedAt,
     }));
 
     return NextResponse.json(

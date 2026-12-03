@@ -48,7 +48,7 @@ export function PublicContentGrid({
               {kind === "product" && entry.features.length > 0 ? <p className="mt-3 text-xs font-semibold text-graphite/65">{entry.features.slice(0, 3).join(" · ")}</p> : null}
               {kind === "certificate" && entry.companyName ? <p className="mt-3 text-sm text-graphite/65">{entry.companyName}</p> : null}
               {detailHref ? (
-                <Link className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-amber-deep" href={detailHref}>{kind === "blog" ? "Read article" : `View ${kind}`}<ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
+                <Link className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-amber-deep" href={detailHref}>{kind === "blog" ? "Read blog" : `View ${kind}`}<ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
               ) : documentUrl ? (
                 <a className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-amber-deep" href={documentUrl} rel="noreferrer" target="_blank">{kind === "notice" ? "Open attachment" : /\.pdf(?:$|\?)/i.test(documentUrl) ? "View PDF" : "View credential"}<ArrowDownToLine aria-hidden="true" className="size-4" /></a>
               ) : null}
@@ -71,7 +71,6 @@ export function PublishedProjectCard({ entry }: { entry: PublicContentEntry }) {
         <span className="section-label absolute left-4 top-4 z-10 border border-amber/55 bg-carbon/86 px-3 py-2 text-amber">{entry.projectStatus}</span>
       </div>
       <div className="relative z-10 p-6">
-        <p className="section-label text-amber">{entry.category || entry.subcategory || "Project"}</p>
         <h3 className="mt-3 font-heading text-2xl font-bold leading-tight tracking-[-0.045em]">{entry.title}</h3>
         <p className="mt-4 line-clamp-4 text-sm leading-6 text-steel">{summary(entry)}</p>
         <Link className="mt-6 inline-flex items-center gap-2 font-bold text-paper transition-colors hover:text-amber" href={`/projects/${entry.slug}`}>View Project Details<ArrowUpRight aria-hidden="true" className="size-4" /></Link>

@@ -6,6 +6,7 @@ import { Project } from "@/models/Project";
 import { getCurrentUser } from "@/lib/auth";
 import { migrateProjectStatusFields } from "@/lib/migrate-project-status";
 import { invalidatePublicContentCache } from "@/lib/public-content";
+import { sanitizeRichText } from "@/lib/sanitizeRichText";
 
 const updateProjectSchema = z.object({
   title: z.string().min(1, "Title cannot be empty").trim().optional(),
@@ -85,7 +86,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
     }
 
-    const data = result.data;
+    const data = { ...result.data, ...(result.data.description !== undefined ? { description: sanitizeRichText(result.data.description) } : {}) };
     if (data.slug && data.slug !== existing.slug) {
       const sanitizedSlug = slugify(data.slug);
       const duplicate = await Project.findOne({
