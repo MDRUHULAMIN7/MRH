@@ -38,6 +38,7 @@ export const siteConfig = {
     { label: "Projects", href: "/projects" },
     { label: "Gallery", href: "/gallery" },
     { label: "Certificates", href: "/certificates" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavigationItem[],
   footerNavigation: [
