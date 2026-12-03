@@ -82,7 +82,7 @@ export const siteConfig = {
   },
   // Replace these platform URLs with client-verified MRH profile URLs.
   socials: [
-    { label: "Facebook", href: "https://www.facebook.com/" },
+    { label: "Facebook", href: "https://www.facebook.com/p/MS-Md-Rakib-Hasan-61591953166378/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
     { label: "X", href: "https://x.com/" },
     { label: "Instagram", href: "https://www.instagram.com/" },
