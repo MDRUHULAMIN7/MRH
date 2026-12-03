@@ -43,29 +43,29 @@ const strengths = [
 
 export function WhyMrh() {
   return (
-    <section className="relative overflow-hidden bg-brand-dark py-16 text-paper md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-surface py-16 text-carbon md:py-20 lg:py-24">
       <div
         aria-hidden="true"
-        className="blueprint-grid-dark absolute inset-0"
+        className="blueprint-grid absolute inset-0 opacity-50"
       />
       <Container className="relative">
         <div>
           <p
-            className="section-label mb-5 flex items-center gap-3 text-amber"
+            className="section-label mb-5 flex items-center gap-3 text-amber-deep"
             style={{ fontSize: "clamp(1.05rem, 1.35vw, 1.15rem)" }}
           >
             <span aria-hidden="true" className="h-px w-8 bg-current" />
             Client Benefits
           </p>
-          <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-paper">
+          <h2 className="display-heading max-w-4xl text-[clamp(2.15rem,5vw,4.8rem)] leading-[0.98] text-carbon">
             Why Choose Us
           </h2>
         </div>
 
-        <div className="mt-16 grid gap-px border border-white/12 bg-surface/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <div className="mt-16 grid gap-px border border-carbon/12 bg-carbon/12 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {strengths.map(({ Icon, title, text }) => (
             <article
-              className="bg-brand-dark p-6 transition-colors hover:bg-brand-deep md:p-7"
+              className="bg-white p-6 text-carbon transition-colors hover:bg-surface md:p-7"
               key={title}
             >
               <Icon
@@ -75,7 +75,7 @@ export function WhyMrh() {
               <h3 className="mt-8 font-heading text-xl font-bold tracking-[-0.035em]">
                 {title}
               </h3>
-              <p className="mt-4 text-sm leading-6 text-steel">{text}</p>
+              <p className="mt-4 text-sm leading-6 text-graphite/75">{text}</p>
             </article>
           ))}
         </div>

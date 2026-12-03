@@ -78,7 +78,7 @@ export function ProcessLine() {
     <div className="relative" ref={rootRef}>
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-4 hidden h-px bg-surface/15 md:block"
+        className="absolute inset-x-0 top-4 hidden h-px bg-carbon/15 md:block"
       />
       <div
         ref={lineRef}
@@ -88,20 +88,20 @@ export function ProcessLine() {
       <ol className="grid gap-4 md:grid-cols-5 md:pt-16">
         {stages.map((stage, index) => (
           <li
-            className="group relative min-h-44 border border-white/14 bg-brand-dark/88 p-5 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-1 hover:border-amber/55 hover:bg-brand-deep"
+            className="group relative min-h-44 border border-carbon/14 bg-white p-5 text-carbon transition-[background-color,border-color,transform] duration-300 hover:-translate-y-1 hover:border-amber/55 hover:bg-surface"
             data-process-stage
             key={stage.title}
           >
-            <span className="grid size-9 place-items-center border border-amber bg-brand-dark text-xs font-bold text-amber md:absolute md:-top-16 md:left-1/2 md:-translate-x-1/2">
+            <span className="grid size-9 place-items-center border border-amber bg-surface text-xs font-bold text-amber-deep md:absolute md:-top-16 md:left-1/2 md:-translate-x-1/2">
               {String(index + 1).padStart(2, "0")}
             </span>
             <p className="section-label mt-6 text-amber md:mt-0">
               Step / {String(index + 1).padStart(2, "0")}
             </p>
-            <h3 className="mt-3 font-heading text-lg font-bold leading-tight text-paper">
+              <h3 className="mt-3 font-heading text-lg font-bold leading-tight text-carbon">
               {stage.title}
             </h3>
-            <p className="mt-4 text-sm leading-6 text-steel">{stage.text}</p>
+            <p className="mt-4 text-sm leading-6 text-graphite/75">{stage.text}</p>
           </li>
         ))}
       </ol>

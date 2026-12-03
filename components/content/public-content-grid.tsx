@@ -61,10 +61,11 @@ export function PublicContentGrid({
   );
 }
 
-export function PublishedProjectCard({ entry }: { entry: PublicContentEntry }) {
+export function PublishedProjectCard({ entry, tone = "dark" }: { entry: PublicContentEntry; tone?: "dark" | "light" }) {
+  const light = tone === "light";
   const image = entry.images[0] || "/media/construction-demo.avif";
   return (
-    <article className="group relative h-full overflow-hidden border border-white/14 bg-brand-dark text-paper shadow-[0_20px_60px_rgb(11_13_15/.16)]">
+    <article className={`group relative h-full overflow-hidden border shadow-[0_20px_60px_rgb(11_13_15/.12)] ${light ? "border-carbon/14 bg-white text-carbon" : "border-white/14 bg-brand-dark text-paper"}`}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image alt={entry.title} className="object-cover saturate-[.82] transition duration-700 group-hover:scale-[1.04]" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" src={image} />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-brand-deep via-brand-deep/10 to-transparent" />
@@ -72,8 +73,8 @@ export function PublishedProjectCard({ entry }: { entry: PublicContentEntry }) {
       </div>
       <div className="relative z-10 p-6">
         <h3 className="mt-3 font-heading text-2xl font-bold leading-tight tracking-[-0.045em]">{entry.title}</h3>
-        <p className="mt-4 line-clamp-4 text-sm leading-6 text-steel">{summary(entry)}</p>
-        <Link className="mt-6 inline-flex items-center gap-2 font-bold text-paper transition-colors hover:text-amber" href={`/projects/${entry.slug}`}>View Project Details<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+        <p className={`mt-4 line-clamp-4 text-sm leading-6 ${light ? "text-graphite/75" : "text-steel"}`}>{summary(entry)}</p>
+        <Link className={`mt-6 inline-flex items-center gap-2 font-bold transition-colors hover:text-amber-deep ${light ? "text-carbon" : "text-paper hover:text-amber"}`} href={`/projects/${entry.slug}`}>View Project Details<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
       </div>
     </article>
   );
