@@ -3,7 +3,6 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 export interface IGallery extends Document {
   imageUrl: string;
   caption?: string;
-  category?: string;
   order: number;
   createdAt: Date;
   updatedAt: Date;
@@ -19,11 +18,6 @@ const GallerySchema = new Schema<IGallery>(
     caption: {
       type: String,
       default: "",
-    },
-    category: {
-      type: String,
-      default: "General",
-      trim: true,
     },
     order: {
       type: Number,

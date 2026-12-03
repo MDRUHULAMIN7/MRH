@@ -61,7 +61,7 @@ function slugify(value: string) {
 
 function categoryField(type: PublicContentType) {
   if (type === "product") return "productType";
-  if (type === "gallery") return "subcategory";
+  if (type === "gallery") return "_id";
   return "category";
 }
 
@@ -70,7 +70,7 @@ async function queryPublishedContent(type: PublicContentType, queryJson: string,
   const query = JSON.parse(queryJson) as Record<string, unknown>;
   const [total, categoryValues, entries] = await Promise.all([
     ContentEntry.countDocuments(query),
-    ContentEntry.distinct(categoryKey, { type, status: "published" }),
+    type === "gallery" ? Promise.resolve([] as string[]) : ContentEntry.distinct(categoryKey, { type, status: "published" }),
     ContentEntry.find(query).sort({ [sortBy]: direction, createdAt: -1 }).skip((page - 1) * pageSize).limit(pageSize).lean(),
   ]);
   const items = entries.map((entry) => {
@@ -78,7 +78,7 @@ async function queryPublishedContent(type: PublicContentType, queryJson: string,
     const slug = entry.slug || slugify(title) || entry._id.toString();
     const createdAt = entry.createdAt?.toISOString?.() ?? "";
     return {
-      id: entry._id.toString(), type, slug, title, subtitle: entry.subtitle || "",
+      id: entry._id.toString(), type, slug, title, subtitle: type === "certificate" || type === "gallery" ? "" : entry.subtitle || "",
       description: entry.description || "", features: Array.isArray(entry.features) ? entry.features : [],
       images: Array.isArray(entry.images) ? entry.images : [], mediaUrl: entry.mediaUrl || "",
       productType: entry.productType || "other", category: entry.category || "", subcategory: entry.subcategory || "",
@@ -87,7 +87,13 @@ async function queryPublishedContent(type: PublicContentType, queryJson: string,
       createdAt, updatedAt: entry.updatedAt?.toISOString?.() ?? createdAt,
     };
   });
-  return { items, categories: categoryValues.filter((value): value is string => Boolean(value)).sort((a, b) => a.localeCompare(b)), pagination: { page, pageSize, total, totalPages: Math.ceil(total / pageSize) } };
+  const categories = Array.from(categoryValues as Iterable<unknown>)
+    .reduce<string[]>((values, value) => {
+      if (typeof value === "string" && value) values.push(value);
+      return values;
+    }, [])
+    .sort((a, b) => a.localeCompare(b));
+  return { items, categories, pagination: { page, pageSize, total, totalPages: Math.ceil(total / pageSize) } };
 }
 const cachedPublishedContent = unstable_cache(queryPublishedContent, ["mrh-cms-public-v3"], { tags: [PUBLIC_CONTENT_CACHE_TAG], revalidate: 300 });
 
@@ -115,8 +121,8 @@ export async function listPublishedContent(
       { productType: { $regex: term, $options: "i" } },
     ];
   }
-  if (options.category) query[entryCategoryField] = options.category;
-  if (type === "gallery" && options.mediaType) query.category = options.mediaType;
+  if (options.category && type !== "gallery") query[entryCategoryField] = options.category;
+  if (type === "gallery") query["images.0"] = { $exists: true, $not: /\.pdf(?:$|\?)/i };
   if (type === "project" && options.projectStatus) query.projectStatus = options.projectStatus;
 
   await connection();
@@ -152,7 +158,7 @@ async function queryPublishedBySlug(type: PublicContentType, slug: string) {
   const createdAt = entry.createdAt?.toISOString?.() ?? "";
   return {
     id: entry._id.toString(), type, slug: entry.slug || slug, title,
-    subtitle: entry.subtitle || "", description: entry.description || "",
+    subtitle: type === "certificate" || type === "gallery" ? "" : entry.subtitle || "", description: entry.description || "",
     features: Array.isArray(entry.features) ? entry.features : [],
     images: Array.isArray(entry.images) ? entry.images : [], mediaUrl: entry.mediaUrl || "",
     productType: entry.productType || "other", category: entry.category || "",

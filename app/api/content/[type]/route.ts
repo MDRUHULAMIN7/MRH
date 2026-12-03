@@ -95,15 +95,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (type === "client" && data.images.length > 1) return NextResponse.json({ error: "Clients can have one logo" }, { status: 400 });
     if (type === "certificate" && data.mediaUrl && !/\.pdf(?:\?|#|$)/i.test(data.mediaUrl)) return NextResponse.json({ error: "Certificate attachments must be PDF documents" }, { status: 400 });
     if (type === "certificate" && data.images.length !== 1 && !data.mediaUrl) return NextResponse.json({ error: "Upload one certificate image or PDF" }, { status: 400 });
+    if (type === "gallery" && data.images.length !== 1) return NextResponse.json({ error: "Upload exactly one gallery photo" }, { status: 400 });
     if (type === "client" && data.images.length !== 1) return NextResponse.json({ error: "Upload one client logo" }, { status: 400 });
     if (type === "tender" && !data.mediaUrl) return NextResponse.json({ error: "Upload a notice or tender attachment" }, { status: 400 });
-    if (type === "gallery" && !["Photos", "Video"].includes(data.category)) return NextResponse.json({ error: "Gallery type must be Photos or Video" }, { status: 400 });
-    if (type === "gallery" && data.category === "Video" && !/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(data.mediaUrl)) return NextResponse.json({ error: "Enter a valid YouTube video URL" }, { status: 400 });
     if (type === "tender" && data.mediaUrl && !/\.(pdf|png|jpe?g)(\?|#|$)/i.test(data.mediaUrl)) return NextResponse.json({ error: "Notices accept PDF, PNG, or JPEG files" }, { status: 400 });
     if (type === "project" || type === "product") {
       if (data.images.length > 5) return NextResponse.json({ error: "Use up to 5 images" }, { status: 400 });
     }
     await dbConnect();
+    if (type === "gallery") Object.assign(data, { subtitle: "", category: "", subcategory: "", mediaUrl: "" });
+    if (type === "certificate") data.subtitle = "";
     if (contentType !== "contact") {
       const slugBase = toSlug(data.slug || data.title || data.companyName);
       data.slug = slugBase;

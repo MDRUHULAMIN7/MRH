@@ -7,7 +7,6 @@ import { getCurrentUser } from "@/lib/auth";
 const updateGallerySchema = z.object({
   imageUrl: z.string().min(1).trim().optional(),
   caption: z.string().optional(),
-  category: z.string().optional(),
   order: z.coerce.number().optional(),
 });
 

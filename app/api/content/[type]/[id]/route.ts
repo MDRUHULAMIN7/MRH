@@ -36,10 +36,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     if (type === "blog" && (parsed.data.images?.length ?? 0) > 4) return NextResponse.json({ error: "Blog entries can have up to 4 additional photos" }, { status: 400 });
     if ((type === "certificate" || type === "client") && (parsed.data.images?.length ?? 0) > 1) return NextResponse.json({ error: "This section accepts one image" }, { status: 400 });
     if (type === "certificate" && parsed.data.mediaUrl && !/\.pdf(?:\?|#|$)/i.test(parsed.data.mediaUrl)) return NextResponse.json({ error: "Certificate attachments must be PDF documents" }, { status: 400 });
-    if (type === "gallery" && parsed.data.category !== undefined && !["Photos", "Video"].includes(parsed.data.category)) return NextResponse.json({ error: "Gallery type must be Photos or Video" }, { status: 400 });
-    if (type === "gallery" && parsed.data.category === "Video" && !/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(parsed.data.mediaUrl ?? "")) return NextResponse.json({ error: "Enter a valid YouTube video URL" }, { status: 400 });
+    if (type === "gallery" && parsed.data.images !== undefined && parsed.data.images.length !== 1) return NextResponse.json({ error: "Upload exactly one gallery photo" }, { status: 400 });
     await dbConnect();
     const updates = { ...parsed.data, ...(parsed.data.description !== undefined ? { description: sanitizeRichText(parsed.data.description) } : {}) };
+    if (type === "gallery") Object.assign(updates, { subtitle: "", category: "", subcategory: "", mediaUrl: "" });
+    if (type === "certificate") updates.subtitle = "";
     if (updates.slug !== undefined) updates.slug = updates.slug.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);
     if (contentType !== "contact" && updates.status === "published" && !updates.slug) {
       const current = await ContentEntry.findOne({ _id: id, type: contentType }).select("title companyName slug").lean();

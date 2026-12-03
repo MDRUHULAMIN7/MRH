@@ -45,11 +45,6 @@ export function PublicListControls({
           {categories.map((value) => <option key={value} value={value}>{value}</option>)}
         </select>
       )}
-      {action === "/gallery" && (
-        <select aria-label="Filter gallery by media type" className={fieldClass} defaultValue={mediaType} name="mediaType" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
-          <option value="">All media</option><option value="Photos">Photos</option><option value="Video">Videos</option>
-        </select>
-      )}
       <select aria-label="Sort content" className={fieldClass} defaultValue={sortBy} name="sortBy" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
         <option value="publishedAt">Sort: Recently published</option><option value="title">Sort: Title</option><option value="createdAt">Sort: Recently added</option>
       </select>

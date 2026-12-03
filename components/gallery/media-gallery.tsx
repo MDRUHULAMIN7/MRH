@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryItem } from "@/data/public-content";
@@ -110,15 +109,11 @@ export function MediaGallery({
                   )}
                 </span>
                 <span className="absolute inset-x-5 bottom-5 text-paper">
-                  <span className="section-label text-amber">
-                    {item.category}
-                  </span>
-                  <span className="mt-2 block font-heading text-xl font-bold">
+                  <span className="block font-heading text-xl font-bold">
                     {item.title}
                   </span>
                 </span>
               </button>
-              {item.slug ? <div className="px-4 py-3"><Link className="inline-flex min-h-10 items-center border border-carbon px-4 py-2 text-sm font-bold text-carbon transition-colors hover:border-amber-deep hover:bg-amber" href={`/gallery/${item.slug}`}>View Media</Link></div> : null}
             </article>
           ))}
         </div>
@@ -131,8 +126,7 @@ export function MediaGallery({
             No matching media is available yet.
           </h2>
           <p className="mt-3 text-sm leading-6 text-graphite/70">
-            Choose another media type or category above, or check back after
-            more gallery items are published.
+            New photos will appear here after they are published.
           </p>
         </div>
       )}

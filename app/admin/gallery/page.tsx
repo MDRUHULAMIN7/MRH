@@ -21,7 +21,6 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,7 +34,6 @@ interface GalleryItem {
   _id: string;
   imageUrl: string;
   caption?: string;
-  category?: string;
   order: number;
   createdAt: string;
   updatedAt: string;
@@ -45,8 +43,7 @@ export default function AdminGalleryPage() {
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const { search, filter: categoryFilter, sortBy, direction, page, pageSize, setSearch, setFilter: setCategoryFilter, setSortBy, setDirection, setPage, setPageSize } = useTableQuery(10, "category");
-  const [categories, setCategories] = useState<string[]>([]);
+  const { search, filter, setFilter, sortBy, direction, page, pageSize, setSearch, setSortBy, setDirection, setPage, setPageSize } = useTableQuery(10);
   const [pagination, setPagination] = useState<Pagination>({ page: 1, pageSize: 10, total: 0, totalPages: 0 });
 
   // Dialog state
@@ -55,7 +52,6 @@ export default function AdminGalleryPage() {
   const [imageUrl, setImageUrl] = useState("");
   const [imagePreview, setImagePreview] = useState("");
   const [caption, setCaption] = useState("");
-  const [category, setCategory] = useState("General");
   const [order, setOrder] = useState<number>(0);
 
   const [formLoading, setFormLoading] = useState(false);
@@ -71,13 +67,11 @@ export default function AdminGalleryPage() {
     setLoading(true);
     setError("");
     const params = new URLSearchParams({ page: String(requestedPage), pageSize: String(pageSize), search, sortBy, direction });
-    if (categoryFilter) params.set("category", categoryFilter);
     try {
       const response = await adminFetch(`/api/gallery?${params}`, { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Failed to load gallery items.");
       setItems(data.items || []);
-      setCategories(data.categories || []);
       setPagination(data.pagination);
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Could not load gallery. Check your connection and retry.");
@@ -85,7 +79,7 @@ export default function AdminGalleryPage() {
     } finally {
       setLoading(false);
     }
-  }, [categoryFilter, direction, page, pageSize, search, sortBy]);
+  }, [direction, page, pageSize, search, sortBy]);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => void loadGallery(), 220);
@@ -97,7 +91,6 @@ export default function AdminGalleryPage() {
     setImageUrl("");
     setImagePreview("");
     setCaption("");
-    setCategory("General");
     setOrder(0);
     setFormError("");
     setIsDialogOpen(true);
@@ -108,7 +101,6 @@ export default function AdminGalleryPage() {
     setImageUrl(item.imageUrl);
     setImagePreview("");
     setCaption(item.caption || "");
-    setCategory(item.category || "General");
     setOrder(item.order || 0);
     setFormError("");
     setIsDialogOpen(true);
@@ -165,7 +157,6 @@ export default function AdminGalleryPage() {
       const payload = {
         imageUrl,
         caption,
-        category,
         order: Number(order),
       };
 
@@ -248,7 +239,7 @@ export default function AdminGalleryPage() {
         </div>
       )}
 
-      {!loading && !error && <TableControls search={search} onSearch={setSearch} sortBy={sortBy} onSortBy={setSortBy} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "caption", label: "Caption" }, { value: "category", label: "Category" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={setDirection} filter={categoryFilter} onFilter={setCategoryFilter} filterOptions={[{ value: "", label: "All categories" }, ...categories.filter(Boolean).map((value) => ({ value, label: value }))]} />}
+      {!loading && !error && <TableControls search={search} onSearch={setSearch} sortBy={sortBy} onSortBy={setSortBy} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "caption", label: "Caption" }, { value: "order", label: "Display order" }]} direction={direction} onDirection={setDirection} filter={filter} onFilter={setFilter} />}
 
       {/* Media Grid */}
       {loading ? (
@@ -278,11 +269,6 @@ export default function AdminGalleryPage() {
                   className="object-cover"
                   unoptimized
                 />
-                <div className="absolute top-2 left-2">
-                  <Badge variant="outline" className="bg-surface/90 text-[10px]">
-                    {item.category || "General"}
-                  </Badge>
-                </div>
               </div>
 
               <div className="p-3.5 flex-1 flex flex-col justify-between">
@@ -311,7 +297,7 @@ export default function AdminGalleryPage() {
               {editingItem ? "Edit Gallery Item" : "Add Image to Gallery"}
             </DialogTitle>
             <DialogDescription>
-              Upload media to Cloudinary and set display categorizations.
+              Upload one photo to the gallery.
             </DialogDescription>
           </DialogHeader>
 
@@ -365,18 +351,7 @@ export default function AdminGalleryPage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="item-category">Category</Label>
-                <Input
-                  id="item-category"
-                  placeholder="e.g. Construction, Infrastructure"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  disabled={formLoading}
-                />
-              </div>
-
+            <div>
               <div>
                 <Label htmlFor="item-order">Display Order</Label>
                 <Input
@@ -421,7 +396,7 @@ export default function AdminGalleryPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-xl" titleId="gallery-details-title"><DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Complete media record and image.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4"><Image alt={detailsTarget.caption || "Gallery media"} className="max-h-72 w-full object-contain bg-brand-dark" height={480} src={detailsTarget.imageUrl} unoptimized width={960}/><dl className="grid gap-3 sm:grid-cols-2">{[["Caption", detailsTarget.caption || "No caption"], ["Category", detailsTarget.category || "General"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Image URL", detailsTarget.imageUrl]].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div> : null}</DialogContent></Dialog>
+      <Dialog open={!!detailsTarget} onOpenChange={(open) => { if (!open) setDetailsTarget(null); }}><DialogContent className="max-w-xl" titleId="gallery-details-title"><DialogHeader><DialogTitle id="gallery-details-title">Gallery item details</DialogTitle><DialogDescription>Photo record details.</DialogDescription></DialogHeader>{detailsTarget ? <div className="space-y-4"><Image alt={detailsTarget.caption || "Gallery media"} className="max-h-72 w-full object-contain bg-brand-dark" height={480} src={detailsTarget.imageUrl} unoptimized width={960}/><dl className="grid gap-3 sm:grid-cols-2">{[["Caption", detailsTarget.caption || "No caption"], ["Display order", String(detailsTarget.order)], ["Created", new Date(detailsTarget.createdAt).toLocaleString()], ["Updated", new Date(detailsTarget.updatedAt).toLocaleString()], ["Image URL", detailsTarget.imageUrl]].map(([label, value]) => <div className="border border-carbon/10 bg-surface/70 p-3" key={label}><dt className="text-xs font-bold uppercase tracking-wide text-carbon/55">{label}</dt><dd className="mt-1 break-words text-sm">{value}</dd></div>)}</dl></div> : null}</DialogContent></Dialog>
 
       {/* Delete Confirmation Dialog */}
       <ConfirmDialog
