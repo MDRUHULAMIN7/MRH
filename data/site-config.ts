@@ -22,7 +22,7 @@ export const siteConfig = {
   shortName: "MRH",
   descriptor: "Construction · Supply · Auctions",
   logo: {
-    src: "/media/logo.jpeg",
+    src: "/media/logo-mrh.jpeg",
     width: 168,
     height: 112,
     alt: "MRH official logo",

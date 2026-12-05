@@ -27,8 +27,8 @@ export function BrandLogo({
         className={cn(
           "relative shrink-0 overflow-hidden rounded-sm bg-[#f4f2ee] ring-1 ring-white/25 transition-[width,height] duration-300",
           prominent
-            ? "h-10 w-[3.75rem] sm:h-12 sm:w-[4.5rem]"
-            : "h-9 w-[3.4rem] sm:h-10 sm:w-[3.75rem]",
+            ? "h-11 w-[4.25rem] sm:h-12 sm:w-[5rem]"
+            : "h-10 w-[4rem] sm:h-12 sm:w-[5rem]",
         )}
       >
         <Image
@@ -36,7 +36,7 @@ export function BrandLogo({
           className="object-contain"
           fill
           priority
-          sizes={prominent ? "72px" : "60px"}
+          sizes={prominent ? "80px" : "80px"}
           src={siteConfig.logo.src}
         />
       </span>
