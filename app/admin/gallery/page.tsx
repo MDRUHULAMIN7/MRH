@@ -225,7 +225,7 @@ export default function AdminGalleryPage() {
             Manage site gallery photography, site documentation & asset showcases
           </p>
         </div>
-        <Button variant="primary" size="sm" onClick={handleOpenAdd}>
+        <Button variant="primary" onClick={handleOpenAdd}>
           <Plus className="size-3.5" />
           <span>Add Image</span>
         </Button>

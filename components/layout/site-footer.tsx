@@ -73,8 +73,9 @@ export function SiteFooter() {
             {siteConfig.companyProfile ? (
               <a
                 className="mt-6 inline-flex border-b border-amber pb-1 text-sm font-bold text-paper"
-                download
                 href={siteConfig.companyProfile.href}
+                rel="noreferrer"
+                target="_blank"
               >
                 {siteConfig.companyProfile.label}
               </a>

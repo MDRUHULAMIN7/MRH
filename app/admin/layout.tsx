@@ -226,11 +226,10 @@ export default function AdminLayout({
           <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             <Button
               variant="outline"
-              size="sm"
               onClick={handleLogout}
-              className="border-graphite/20 hover:border-red-600 hover:bg-red-50 hover:text-red-600 text-xs"
+              className="min-h-11 border-graphite/20 px-5 text-sm hover:border-red-600 hover:bg-red-50 hover:text-red-600"
             >
-              <LogOut className="size-3.5" />
+              <LogOut className="size-4" />
               <span>Logout</span>
             </Button>
           </div>

@@ -18,12 +18,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const siteConfig = {
   name: "M/S Md. Rakib Hasan",
+  brandName: "Md. Rakib Hasan",
   shortName: "MRH",
   descriptor: "Construction · Supply · Auctions",
   logo: {
     src: "/media/logo.jpeg",
-    width: 487,
-    height: 144,
+    width: 168,
+    height: 112,
     alt: "MRH official logo",
   },
   url: siteUrl,
@@ -42,11 +43,10 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavigationItem[],
   footerNavigation: [
-    { label: "CSR & Achievements", href: "/csr-achievements" },
-    { label: "Blog", href: "/blog" },
-    { label: "Products", href: "/products" },
     { label: "Notices & Tenders", href: "/notices" },
     { label: "Request a Quotation", href: "/quotation" },
+    { label: "Products", href: "/products" },
+    { label: "CSR & Achievements", href: "/csr-achievements" },
   ] satisfies readonly NavigationItem[],
   contact: {
     // TODO: confirm phone and email contact details with the client before production launch.
@@ -89,8 +89,8 @@ export const siteConfig = {
     { label: "Instagram", href: "https://www.instagram.com/" },
   ] as readonly SocialLink[],
   companyProfile: {
-    label: "Download Company Profile",
-    href: "/media/mrh-company-profile.pdf",
+    label: "View Company Profile",
+    href: "https://drive.google.com/drive/folders/1FS1JOCGllKL-gA_eSoMnNI0gQ4HvrTR9?usp=sharing",
   },
   contentStatus: "Contact details require client confirmation before launch.",
   copyrightStartYear: 2026,

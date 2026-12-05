@@ -291,7 +291,7 @@ export default function AdminProjectsPage() {
             Manage projects, publication status & showcase imagery
           </p>
         </div>
-        <Button variant="primary" size="sm" onClick={handleOpenCreate}>
+        <Button variant="primary" onClick={handleOpenCreate}>
           <Plus className="size-3.5" />
           <span>Add Project</span>
         </Button>

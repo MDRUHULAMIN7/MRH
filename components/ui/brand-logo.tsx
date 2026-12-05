@@ -27,8 +27,8 @@ export function BrandLogo({
         className={cn(
           "relative shrink-0 overflow-hidden rounded-sm bg-[#f4f2ee] ring-1 ring-white/25 transition-[width,height] duration-300",
           prominent
-            ? "h-6 w-[5.05rem] sm:h-7 sm:w-[5.9rem]"
-            : "h-5 w-[4.25rem] sm:h-6 sm:w-[5.05rem]",
+            ? "h-10 w-[3.75rem] sm:h-12 sm:w-[4.5rem]"
+            : "h-9 w-[3.4rem] sm:h-10 sm:w-[3.75rem]",
         )}
       >
         <Image
@@ -36,20 +36,21 @@ export function BrandLogo({
           className="object-contain"
           fill
           priority
-          sizes={prominent ? "94px" : "81px"}
+          sizes={prominent ? "72px" : "60px"}
           src={siteConfig.logo.src}
         />
       </span>
       {showName ? (
         <span
           className={cn(
-            "max-w-[8.25rem] whitespace-normal font-heading font-extrabold leading-[1.08] tracking-[-0.04em] text-paper transition-[font-size] duration-300 sm:max-w-none sm:whitespace-nowrap",
+            "max-w-[10rem] whitespace-normal font-medium leading-none tracking-[-0.035em] text-paper transition-[font-size] duration-300 sm:max-w-none sm:whitespace-nowrap",
             prominent
-              ? "text-base sm:text-[clamp(1.15rem,1.8vw,1.55rem)]"
-              : "text-sm sm:text-[1.05rem]",
+              ? "text-[1.35rem] sm:text-[clamp(1.65rem,2vw,2rem)]"
+              : "text-[1.2rem] sm:text-[clamp(1.35rem,1.6vw,1.65rem)]",
           )}
+          style={{ fontFamily: '"Arial Narrow", "Roboto Condensed", sans-serif' }}
         >
-          {siteConfig.name}
+          {siteConfig.brandName}
         </span>
       ) : null}
     </Link>

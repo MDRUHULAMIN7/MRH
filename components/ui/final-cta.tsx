@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/button";
@@ -43,11 +43,12 @@ export function FinalCta({
           </LinkButton>
           <a
             className="inline-flex min-h-12 items-center justify-center gap-3 border border-carbon/30 px-5 py-3 text-sm font-bold transition-colors hover:border-carbon hover:bg-brand-dark hover:text-paper"
-            download
             href={siteConfig.companyProfile.href}
+            rel="noreferrer"
+            target="_blank"
           >
-            <Download aria-hidden="true" className="size-4" />
-            Download Company Profile
+            <ExternalLink aria-hidden="true" className="size-4" />
+            View Company Profile
           </a>
         </div>
       </Container>

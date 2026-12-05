@@ -27,9 +27,7 @@ export function SiteHeader() {
   const mobileNavigation = [
     ...primaryNavigation,
     ...siteConfig.footerNavigation.filter(
-      (item) =>
-        item.href !== "/blog" &&
-        item.href !== "/quotation",
+      (item) => item.href !== "/quotation",
     ),
     ...(contactNavigationItem ? [contactNavigationItem] : []),
   ];

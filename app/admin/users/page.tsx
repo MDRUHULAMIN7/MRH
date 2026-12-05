@@ -188,7 +188,6 @@ export default function AdminUsersPage() {
         </div>
         <Button
           variant="primary"
-          size="sm"
           onClick={() => {
             setAddError("");
             setIsAddOpen(true);

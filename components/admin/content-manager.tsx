@@ -250,8 +250,8 @@ export default function ContentManager({ type }: { type: ContentType }) {
 
   return <div className="space-y-6">
     <header className="flex flex-col gap-4 border-b border-graphite/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-3"><span className="mt-1 flex size-10 items-center justify-center bg-brand-dark text-amber"><Icon className="size-5" /></span><div><h1 className="font-heading text-2xl font-bold uppercase tracking-tight text-carbon">{section.title}</h1><p className="mt-1 text-xs text-carbon/60">{section.subtitle}</p></div></div>
-      {!isContact && <Button variant="primary" size="sm" onClick={openCreate}><Plus className="size-4" /> Add {type === "tender" ? "Notice" : type}</Button>}
+      <div><h1 className="font-heading text-2xl font-bold uppercase tracking-tight text-carbon">{section.title}</h1><p className="mt-1 text-xs text-carbon/60">{section.subtitle}</p></div>
+      {!isContact && <Button variant="primary" onClick={openCreate}><Plus className="size-4" /> Add {type === "tender" ? "Notice" : type}</Button>}
     </header>
 
     {!loadError && <TableControls search={search} onSearch={setSearch} sortBy={sortBy} onSortBy={setSortBy} sortOptions={[{ value: "createdAt", label: "Created date" }, { value: "title", label: "Title" }, ...(type === "project" ? [{ value: "projectStatus", label: "Project status" }] : []), { value: "status", label: isContact ? "Message status" : "Publication status" }]} direction={direction} onDirection={setDirection} filter={statusFilter} onFilter={setStatusFilter} filterOptions={isContact ? [{ value: "", label: "All messages" }, { value: "unread", label: "Unread" }, { value: "read", label: "Read" }] : [{ value: "", label: "All publication statuses" }, { value: "published", label: "Published" }, { value: "draft", label: "Draft" }]} extraFilter={projectStatusFilter} onExtraFilter={setProjectStatusFilter} extraFilterOptions={type === "project" ? [{ value: "", label: "All project statuses" }, { value: "ONGOING", label: "Ongoing" }, { value: "COMPLETED", label: "Completed" }, { value: "UPCOMING", label: "Upcoming" }] : undefined} />}

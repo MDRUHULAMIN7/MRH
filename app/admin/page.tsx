@@ -110,8 +110,8 @@ export default function AdminDashboardPage() {
           <p className="mt-1 text-sm text-carbon/60">Content performance and publishing health at a glance.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/admin/content/project"><Button variant="primary" size="sm"><Plus aria-hidden="true" className="size-3.5" />New project</Button></Link>
-          <Link href="/admin/content/gallery"><Button variant="outline" size="sm"><Plus aria-hidden="true" className="size-3.5" />Add media</Button></Link>
+          <Link href="/admin/content/project"><Button variant="primary"><Plus aria-hidden="true" className="size-4" />New project</Button></Link>
+          <Link href="/admin/content/gallery"><Button variant="outline"><Plus aria-hidden="true" className="size-4" />Add media</Button></Link>
         </div>
       </header>
 

@@ -104,6 +104,8 @@ export default function ContactPage() {
                 <a
                   className="mt-6 inline-flex font-bold text-amber-deep underline underline-offset-4"
                   href={siteConfig.companyProfile.href}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   {siteConfig.companyProfile.label}
                 </a>
