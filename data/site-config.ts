@@ -93,7 +93,7 @@ export const siteConfig = {
     href: "https://drive.google.com/drive/folders/1FS1JOCGllKL-gA_eSoMnNI0gQ4HvrTR9?usp=sharing",
   },
   contentStatus: "Contact details require client confirmation before launch.",
-  copyrightStartYear: 2026,
+  copyrightStartYear: 2015,
 } as const;
 
 export type SiteConfig = typeof siteConfig;
