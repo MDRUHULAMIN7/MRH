@@ -91,6 +91,7 @@ export type GalleryItem = {
   readonly category?: string;
   readonly title: string;
   readonly photoCount?: number;
+  readonly images?: readonly string[];
   readonly src: string;
   readonly alt: string;
   readonly poster?: string;

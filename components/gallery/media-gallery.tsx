@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Expand, FolderOpen, Play, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GalleryItem } from "@/data/public-content";
 
 function youtubeEmbed(url: string) {
@@ -24,21 +24,31 @@ export function MediaGallery({
   readonly items: readonly GalleryItem[];
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const visible = items;
-  const activeIndex = visible.findIndex((item) => item.id === activeId);
-  const active = activeIndex >= 0 ? visible[activeIndex] : null;
+  const activeItem = visible.find((item) => item.id === activeId) ?? null;
+  const activeSlides = useMemo(
+    () => activeItem?.type === "photo" && activeItem.images?.length
+      ? activeItem.images.map((src, index) => ({
+          ...activeItem,
+          id: `${activeItem.id}::photo-${index}`,
+          src,
+          alt: `${activeItem.alt} ${index + 1}`,
+        }))
+      : activeItem ? [activeItem] : [],
+    [activeItem],
+  );
+  const active = activeSlides[activeSlideIndex] ?? null;
 
   const close = () => setActiveId(null);
   const move = useCallback(
     (direction: -1 | 1) => {
-      if (visible.length < 2 || activeIndex < 0) return;
-      setActiveId(
-        visible[(activeIndex + direction + visible.length) % visible.length].id,
-      );
+      if (activeSlides.length < 2) return;
+      setActiveSlideIndex((index) => (index + direction + activeSlides.length) % activeSlides.length);
     },
-    [activeIndex, visible],
+    [activeSlides.length],
   );
 
   useEffect(() => {
@@ -75,6 +85,7 @@ export function MediaGallery({
 
   const open = (id: string, opener: HTMLElement) => {
     openerRef.current = opener;
+    setActiveSlideIndex(0);
     setActiveId(id);
   };
 
@@ -211,7 +222,7 @@ export function MediaGallery({
               aria-label="Previous media"
               className="grid size-12 place-items-center border border-white/25 bg-brand-dark hover:border-amber hover:text-amber disabled:opacity-40"
               data-lightbox-control
-              disabled={visible.length < 2}
+              disabled={activeSlides.length < 2}
               onClick={() => move(-1)}
               type="button"
             >
@@ -220,7 +231,7 @@ export function MediaGallery({
             <div className="max-w-xl text-center">
               <p className="font-heading text-lg font-bold">{active.title}</p>
               <p className="mt-1 text-xs text-steel">
-                {activeIndex + 1} / {visible.length}
+                {activeSlideIndex + 1} / {activeSlides.length}
                 {active.isPresentationAsset ? " • Presentation imagery" : ""}
               </p>
             </div>
@@ -228,7 +239,7 @@ export function MediaGallery({
               aria-label="Next media"
               className="grid size-12 place-items-center border border-white/25 bg-brand-dark hover:border-amber hover:text-amber disabled:opacity-40"
               data-lightbox-control
-              disabled={visible.length < 2}
+              disabled={activeSlides.length < 2}
               onClick={() => move(1)}
               type="button"
             >
