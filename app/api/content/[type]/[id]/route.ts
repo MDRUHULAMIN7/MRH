@@ -8,7 +8,7 @@ import { sanitizeRichText } from "@/lib/sanitizeRichText";
 import { invalidatePublicContentCache } from "@/lib/public-content";
 
 function isGalleryImageUrl(value: string) {
-  try { const url = new URL(value); return /\.(avif|jpe?g|png|webp)$/i.test(url.pathname) || /\/image\/upload\//i.test(url.pathname); } catch { return false; }
+  try { const url = new URL(value); return /\.(avif|jpe?g|png|webp)$/i.test(url.pathname) || /\/image\/upload\//i.test(url.pathname) || (url.hostname === "images.unsplash.com" && url.pathname.startsWith("/photo-") && url.searchParams.get("fm") === "jpg"); } catch { return false; }
 }
 
 function isGalleryVideoUrl(value: string) {
