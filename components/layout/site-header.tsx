@@ -18,12 +18,17 @@ export function SiteHeader() {
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prominent = pathname === "/" && !scrolled && !menuOpen;
-  const contactNavigationItem = siteConfig.navigation.find(
+  const headerNavigation = siteConfig.navigation.filter(
+    (item) => item.href !== "/blog",
+  );
+  const contactNavigationItem = headerNavigation.find(
     (item) => item.href === "/contact",
   );
-  const primaryNavigation = siteConfig.navigation.filter(
+  const primaryNavigation = headerNavigation.filter(
     (item) => item.href !== "/contact",
   );
+  const leftNavigation = headerNavigation.slice(0, 5);
+  const rightNavigation = headerNavigation.slice(5);
   const mobileNavigation = [
     ...primaryNavigation,
     ...siteConfig.footerNavigation.filter(
@@ -95,27 +100,49 @@ export function SiteHeader() {
     >
       <div
         className={cn(
-          "site-container flex items-center justify-between gap-4 transition-[height] duration-300",
+          "site-container flex items-center justify-between gap-4 transition-[height] duration-300 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
           prominent ? "h-20 md:h-24" : "h-20",
         )}
       >
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center justify-start xl:flex"
+        >
+          {leftNavigation.map((item) => (
+            <Link
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className="group relative px-2.5 py-3 text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg"
+              href={item.href}
+              key={item.href}
+            >
+              {item.label}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute inset-x-2.5 bottom-1 h-0.5 origin-left bg-[#174579] transition-transform duration-200 group-hover:scale-x-100",
+                  isActive(item.href) ? "scale-x-100" : "scale-x-0",
+                )}
+              />
+            </Link>
+          ))}
+        </nav>
         <BrandLogo
-          className="min-w-0 flex-1 xl:max-w-124 xl:flex-none"
+          className="min-w-0 flex-1 xl:flex-none xl:justify-self-center"
           onClick={() => setMenuOpen(false)}
           prominent={prominent}
           tone="light"
         />
 
         <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-0.5 xl:flex"
+          aria-label="More navigation"
+          className="hidden items-center justify-end xl:flex"
         >
-          {siteConfig.navigation.map((item) => (
+          {rightNavigation.map((item) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "group relative px-3 py-3 text-sm font-semibold text-[#174579] transition-colors hover:text-[#15803d]",
-                isActive(item.href) && "font-bold text-[#15803d]",
+                "group relative px-2.5 py-3 text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg",
+                isActive(item.href) && "font-semibold",
               )}
               href={item.href}
               key={item.href}
@@ -124,14 +151,14 @@ export function SiteHeader() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute inset-x-3 bottom-1 h-0.5 origin-left bg-[#15803d] transition-transform duration-200 group-hover:scale-x-100",
+                  "absolute inset-x-2.5 bottom-1 h-0.5 origin-left bg-[#174579] transition-transform duration-200 group-hover:scale-x-100",
                   isActive(item.href) ? "scale-x-100" : "scale-x-0",
                 )}
               />
             </Link>
           ))}
           <Link
-            className="ml-3 inline-flex min-h-11 items-center border border-[#174579] bg-[#174579] px-4 text-sm font-extrabold text-white transition-colors hover:border-[#15803d] hover:bg-[#15803d]"
+            className="ml-3 inline-flex min-h-11 items-center whitespace-nowrap rounded-md border-2 border-[#174579] bg-transparent px-3 text-sm font-extrabold text-[#174579] transition-colors hover:bg-[#174579] hover:text-white 2xl:text-base"
             href="/quotation"
           >
             Request a Quotation
@@ -178,7 +205,7 @@ export function SiteHeader() {
           {mobileNavigation.map((item, index) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
-              className="group flex items-center justify-between gap-5 border-t border-white/12 py-4 font-heading text-[clamp(1.25rem,5.2vw,2rem)] font-bold leading-[1.18] tracking-[-0.035em]"
+              className="group flex items-center justify-between gap-5 border-t border-white/12 py-4 font-heading text-[clamp(1.25rem,5.2vw,2rem)] font-semibold leading-[1.18] tracking-[-0.035em]"
               href={item.href}
               key={item.href}
               onClick={() => setMenuOpen(false)}

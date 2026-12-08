@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { BrandLogo } from "@/components/ui/brand-logo";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/data/site-config";
 
@@ -9,7 +8,8 @@ function SocialIcon({ label }: { readonly label: string }) {
   if (label === "Facebook") {
     return (
       <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M13.6 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V4a23 23 0 0 0-2.4-.1c-2.4 0-4.1 1.5-4.1 4.2V10H8v3h2.5v8h3.1Z" />
+        <circle cx="12" cy="12" r="10" />
+        <path d="M13.6 20v-7h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5H17V4.4a23 23 0 0 0-2.4-.1c-2.4 0-4.1 1.5-4.1 4.2V10H8v3h2.5v7h3.1Z" fill="#103a2a" />
       </svg>
     );
   }
@@ -63,7 +63,12 @@ export function SiteFooter() {
       <Container className="relative z-10">
         <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.2fr_0.7fr_0.75fr_1.1fr]">
           <div>
-            <BrandLogo prominent />
+            <Link
+              className="inline-block font-heading text-2xl font-bold leading-tight tracking-[0.06em] text-paper transition-colors hover:text-amber"
+              href="/"
+            >
+              {siteConfig.brandName}
+            </Link>
             <p className="mt-6 max-w-md text-sm leading-7 text-steel">
               {siteConfig.summary}
             </p>
@@ -142,18 +147,18 @@ export function SiteFooter() {
               </a>
             </address>
             {siteConfig.socials.length > 0 ? (
-              <ul className="mt-7 flex flex-wrap gap-2.5">
+              <ul className="mt-7 flex flex-wrap items-center gap-1">
                 {siteConfig.socials.map((social) => (
                   <li key={social.label}>
                     <a
                       aria-label={`Visit MRH on ${social.label}`}
-                      className="grid size-10 place-items-center border border-white/18 text-steel transition-[background-color,border-color,color,transform] hover:-translate-y-0.5 hover:border-amber hover:bg-amber hover:text-carbon"
+                      className="grid size-10 place-items-center text-white transition-[opacity,transform] hover:-translate-y-0.5 hover:opacity-70"
                       href={social.href}
                       rel="noreferrer"
                       target="_blank"
                       title={social.label}
                     >
-                      <span className="size-4">
+                      <span className="size-7">
                         <SocialIcon label={social.label} />
                       </span>
                     </a>

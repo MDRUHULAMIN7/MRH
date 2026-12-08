@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { FolderOpen } from "lucide-react";
 import { MediaGallery } from "@/components/gallery/media-gallery";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
@@ -79,50 +77,7 @@ export default async function GalleryPage({ searchParams }: Props) {
                 mediaType={options.mediaType}
               />
 
-              {page.categories.length > 0 && (
-                <div
-                  className="mb-6 flex flex-wrap items-center gap-2"
-                  aria-label="Project folders"
-                >
-                  <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-carbon/60">
-                    <FolderOpen
-                      aria-hidden="true"
-                      className="size-4 text-amber-deep"
-                    />
-                    Project Folders:
-                  </span>
-                  <Link
-                    href={
-                      options.mediaType
-                        ? `/gallery?mediaType=${encodeURIComponent(options.mediaType)}`
-                        : "/gallery"
-                    }
-                    className={`inline-flex min-h-9 items-center border px-3 text-xs font-bold transition-colors ${!options.category ? "border-carbon bg-carbon text-paper" : "border-carbon/18 bg-surface text-carbon hover:border-amber-deep"}`}
-                  >
-                    All Folders
-                  </Link>
-                  {page.categories.map((folder) => {
-                    const params = new URLSearchParams();
-                    params.set("category", folder);
-                    if (options.mediaType) {
-                      params.set("mediaType", options.mediaType);
-                    }
-                    const active = options.category === folder;
-                    return (
-                      <Link
-                        key={folder}
-                        href={`/gallery?${params.toString()}`}
-                        className={`inline-flex min-h-9 items-center gap-1.5 border px-3 text-xs font-bold transition-colors ${active ? "border-amber-deep bg-amber text-carbon" : "border-carbon/18 bg-surface text-carbon hover:border-amber-deep"}`}
-                      >
-                        <FolderOpen aria-hidden="true" className="size-3.5" />
-                        {folder}
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-
-              {items.length ? <MediaGallery items={items} /> : <ContentUnavailable />}
+              {items.length ? <MediaGallery items={items} folderCards /> : <ContentUnavailable />}
 
               <PublicPagination
                 action="/gallery"

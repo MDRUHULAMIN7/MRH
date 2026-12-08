@@ -31,8 +31,8 @@ export function BrandLogo({
           "relative shrink-0 overflow-hidden transition-[width,height] duration-300",
           isLight ? "bg-white" : "rounded-sm bg-white px-1 ring-1 ring-white/25",
           prominent
-            ? "h-11 w-[4.75rem] sm:h-12 sm:w-[5.4rem]"
-            : "h-10 w-[4.4rem] sm:h-12 sm:w-[5.4rem]",
+            ? "h-12 w-[5.25rem] sm:h-14 sm:w-[6.1rem]"
+            : "h-11 w-[4.8rem] sm:h-13 sm:w-[5.8rem]",
         )}
       >
         <Image
@@ -40,16 +40,16 @@ export function BrandLogo({
           className="object-contain"
           fill
           priority
-          sizes="88px"
+          sizes="98px"
           src={siteConfig.logo.src}
         />
       </span>
       {showName ? (
         <span
           className={cn(
-            "max-w-[10rem] whitespace-normal font-medium leading-none tracking-[-0.035em] transition-[font-size,color] duration-200 sm:max-w-none sm:whitespace-nowrap",
+            "max-w-[10rem] whitespace-normal font-semibold leading-none tracking-[-0.035em] transition-[font-size,color] duration-200 sm:max-w-none sm:whitespace-nowrap",
             isLight
-              ? "text-[#174579] group-hover:text-[#15803d]"
+              ? "text-[#174579]"
               : "text-paper",
             prominent
               ? "text-[1.35rem] sm:text-[clamp(1.65rem,2vw,2rem)]"
