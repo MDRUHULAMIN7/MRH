@@ -90,7 +90,6 @@ export type GalleryItem = {
   readonly type: "photo" | "video";
   readonly category?: string;
   readonly title: string;
-  readonly subtitle?: string;
   readonly photoCount?: number;
   readonly src: string;
   readonly alt: string;

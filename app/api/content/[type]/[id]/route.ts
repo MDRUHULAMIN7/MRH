@@ -18,10 +18,6 @@ function isGalleryVideoUrl(value: string) {
   } catch { return false; }
 }
 
-function galleryDescriptionLength(value: string) {
-  return value.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim().length;
-}
-
 const updateSchema = z.object({
   title: z.string().max(180).optional(), slug: z.string().max(180).optional(), subtitle: z.string().max(300).optional(), description: z.string().max(100_000).optional(),
   features: z.array(z.string().max(300)).max(30).optional(), images: z.array(z.string().url()).max(500).optional(),
@@ -62,16 +58,15 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       const mediaUrl = parsed.data.mediaUrl ?? current.mediaUrl ?? "";
       const title = parsed.data.title ?? current.title ?? "";
       const subcategory = parsed.data.subcategory ?? current.subcategory ?? title;
-      const subtitle = parsed.data.subtitle ?? current.subtitle ?? "";
-      const description = parsed.data.description ?? current.description ?? "";
-      if (title.length > 120 || subcategory.trim().length > 60 || subtitle.length > 160) return NextResponse.json({ error: "Gallery title, folder name, or subtitle is too long" }, { status: 400 });
-      if (galleryDescriptionLength(description) > 500) return NextResponse.json({ error: "Gallery description must be 500 characters or fewer" }, { status: 400 });
+      if (title.length > 120 || subcategory.trim().length > 60) return NextResponse.json({ error: "Gallery title or folder name is too long" }, { status: 400 });
       if (category === "Photos" && (!images.length || mediaUrl || !images.every(isGalleryImageUrl))) return NextResponse.json({ error: "Photo folders need one or more image files and cannot include video" }, { status: 400 });
       if (category === "Video" && (!isGalleryVideoUrl(mediaUrl) || images.length > 0)) return NextResponse.json({ error: "Video posts need one video URL and cannot include photos" }, { status: 400 });
     }
     const updates = { ...parsed.data, ...(parsed.data.description !== undefined ? { description: sanitizeRichText(parsed.data.description) } : {}) };
-    if (type === "gallery" && updates.subcategory !== undefined) {
-      updates.subcategory = updates.subcategory.trim() || updates.title?.trim() || "";
+    if (type === "gallery") {
+      updates.subtitle = "";
+      updates.description = "";
+      if (updates.subcategory !== undefined) updates.subcategory = updates.subcategory.trim() || updates.title?.trim() || "";
     }
     if (type === "certificate") updates.subtitle = "";
     if (updates.slug !== undefined) updates.slug = updates.slug.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);

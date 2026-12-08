@@ -53,10 +53,6 @@ function isGalleryVideoUrl(value: string) {
   } catch { return false; }
 }
 
-function galleryDescriptionLength(value: string) {
-  return value.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim().length;
-}
-
 export async function GET(request: NextRequest, { params }: { params: Promise<{ type: string }> }) {
   if (!(await authorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { type } = await params;
@@ -120,8 +116,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       if (!["Photos", "Video"].includes(mediaType)) return NextResponse.json({ error: "Gallery type must be Photos or Video" }, { status: 400 });
       data.category = mediaType;
       data.subcategory = data.subcategory.trim() || data.title.trim();
-      if (data.title.length > 120 || data.subcategory.length > 60 || data.subtitle.length > 160) return NextResponse.json({ error: "Gallery title, folder name, or subtitle is too long" }, { status: 400 });
-      if (galleryDescriptionLength(data.description) > 500) return NextResponse.json({ error: "Gallery description must be 500 characters or fewer" }, { status: 400 });
+      data.subtitle = "";
+      data.description = "";
+      if (data.title.length > 120 || data.subcategory.length > 60) return NextResponse.json({ error: "Gallery title or folder name is too long" }, { status: 400 });
       if (mediaType === "Photos" && (!data.images.length || data.mediaUrl || !data.images.every(isGalleryImageUrl))) return NextResponse.json({ error: "Photo folders need one or more image files and cannot include video" }, { status: 400 });
       if (mediaType === "Video" && (!isGalleryVideoUrl(data.mediaUrl) || data.images.length > 0)) return NextResponse.json({ error: "Video posts need one video URL and cannot include photos" }, { status: 400 });
     }

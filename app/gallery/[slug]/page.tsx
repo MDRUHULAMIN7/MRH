@@ -22,15 +22,11 @@ function youtubeEmbed(url: string) {
   }
 }
 
-function excerpt(value: string) {
-  return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const media = await getPublishedContentBySlug("gallery", slug);
   return media
-    ? { title: media.title, description: media.subtitle || excerpt(media.description), alternates: { canonical: `/gallery/${slug}` } }
+    ? { title: media.title, alternates: { canonical: `/gallery/${slug}` } }
     : { title: "Gallery Item Not Found" };
 }
 
@@ -60,13 +56,12 @@ export default async function GalleryDetailsPage({ params }: Props) {
           ...(folderName !== media.title ? [{ label: folderName, href: `/gallery?category=${encodeURIComponent(folderName)}` }] : []),
           { label: media.title },
         ]}
-        description={media.subtitle || excerpt(media.description)}
         eyebrow={folderName}
         image={!isVideo ? image || "/media/infrastructure-demo.avif" : undefined}
         video={isVideo ? media.mediaUrl : undefined}
         imageAlt={media.title}
         imageTreatment="light"
-        showDetails={Boolean(media.subtitle || excerpt(media.description))}
+        showDetails={false}
         showEyebrow={false}
         spacing="roomy"
         title={media.title}
@@ -115,8 +110,6 @@ export default async function GalleryDetailsPage({ params }: Props) {
           ) : null}
 
           <h2 className="mt-8 font-heading text-2xl font-bold">{media.title}</h2>
-          {media.subtitle ? <p className="mt-2 text-base leading-7 text-graphite/75">{media.subtitle}</p> : null}
-          {media.description ? <div className="prose mt-6 max-w-none text-graphite/75" dangerouslySetInnerHTML={{ __html: media.description }} /> : null}
 
           {!isVideo && folderPhotos.length > 1 ? (
             <div className="mt-12 border-t border-carbon/12 pt-10">

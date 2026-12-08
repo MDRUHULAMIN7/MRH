@@ -78,8 +78,8 @@ async function queryPublishedContent(type: PublicContentType, queryJson: string,
     const slug = entry.slug || slugify(title) || entry._id.toString();
     const createdAt = entry.createdAt?.toISOString?.() ?? "";
     return {
-      id: entry._id.toString(), type, slug, title, subtitle: type === "certificate" ? "" : entry.subtitle || "",
-      description: entry.description || "", features: Array.isArray(entry.features) ? entry.features : [],
+      id: entry._id.toString(), type, slug, title, subtitle: type === "certificate" || type === "gallery" ? "" : entry.subtitle || "",
+      description: type === "gallery" ? "" : entry.description || "", features: Array.isArray(entry.features) ? entry.features : [],
       images: Array.isArray(entry.images) ? entry.images : [], mediaUrl: entry.mediaUrl || "",
       productType: entry.productType || "other", category: entry.category || "", subcategory: entry.subcategory || "",
       companyName: entry.companyName || "", author: entry.author || "", projectStatus: entry.projectStatus || "UPCOMING",
@@ -164,7 +164,7 @@ async function queryPublishedBySlug(type: PublicContentType, slug: string) {
   const createdAt = entry.createdAt?.toISOString?.() ?? "";
   return {
     id: entry._id.toString(), type, slug: entry.slug || slug, title,
-    subtitle: type === "certificate" ? "" : entry.subtitle || "", description: entry.description || "",
+    subtitle: type === "certificate" || type === "gallery" ? "" : entry.subtitle || "", description: type === "gallery" ? "" : entry.description || "",
     features: Array.isArray(entry.features) ? entry.features : [],
     images: Array.isArray(entry.images) ? entry.images : [], mediaUrl: entry.mediaUrl || "",
     productType: entry.productType || "other", category: entry.category || "",

@@ -144,11 +144,6 @@ export function MediaGallery({
                         ? `Open Folder (${item.photoCount})`
                         : "View Media"}
                   </Link>
-                  {item.subtitle ? (
-                    <span className="truncate text-xs text-graphite/65">
-                      {item.subtitle}
-                    </span>
-                  ) : null}
                 </div>
               ) : null}
             </article>

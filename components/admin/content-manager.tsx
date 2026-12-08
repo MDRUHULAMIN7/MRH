@@ -254,14 +254,8 @@ export default function ContentManager({ type }: { type: ContentType }) {
     setSaving(true);
     setFormError("");
     if (type === "gallery") {
-      const plainDescription = values.description.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim();
-      if (values.title.length > 120 || values.subcategory.trim().length > 60 || values.subtitle.length > 160) {
-        setFormError("Gallery title must be 120 characters, folder name 60, and subtitle 160 or fewer.");
-        setSaving(false);
-        return;
-      }
-      if (plainDescription.length > 500) {
-        setFormError("Gallery description must be 500 characters or fewer.");
+      if (values.title.length > 120 || values.subcategory.trim().length > 60) {
+        setFormError("Gallery title must be 120 characters and folder name 60 or fewer.");
         setSaving(false);
         return;
       }
@@ -341,7 +335,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
   const detailFields: Array<[string, string]> = entryDetails ? ([
     ["Title", entryDetails.title],
     ...(type === "certificate" ? [] : [["Slug", entryDetails.slug]]),
-    ...(type === "certificate" ? [] : [["Subtitle", entryDetails.subtitle]]),
+    ...(type === "certificate" || type === "gallery" ? [] : [["Subtitle", entryDetails.subtitle]]),
     ...(type === "gallery"
       ? [["Media type", entryDetails.category || "Photos"], ["Project folder", entryDetails.subcategory || entryDetails.title]]
       : [["Category", entryDetails.category], ["Subcategory", entryDetails.subcategory]]),
@@ -386,7 +380,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
       <form onSubmit={save} className="space-y-4">
         {(type === "certificate" || type === "project" || type === "product" || type === "gallery" || type === "tender" || type === "blog") && <TextField label={type === "gallery" ? "Post / Folder title *" : "Title *"} value={values.title} maxLength={type === "gallery" ? 120 : undefined} onChange={(value) => update("title", value)} />}
         {(type === "project" || type === "product" || type === "blog") && <TextField label="Page URL slug" value={values.slug} onChange={(value) => update("slug", value)} placeholder="Auto-generated from the title when blank" />}
-        {(type === "product" || type === "gallery") && <TextField label="Subtitle" value={values.subtitle} maxLength={type === "gallery" ? 160 : undefined} onChange={(value) => update("subtitle", value)} />}
+        {type === "product" && <TextField label="Subtitle" value={values.subtitle} onChange={(value) => update("subtitle", value)} />}
         {type === "gallery" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-1.5">
@@ -438,7 +432,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
             </label>
           </div>
         )}
-        {(type === "project" || type === "product" || type === "gallery" || type === "tender" || type === "blog") && <><RichTextEditor value={values.description} onChange={(value) => update("description", value)} disabled={saving} />{type === "gallery" && <p className="text-xs text-carbon/55">Gallery descriptions are limited to 500 characters.</p>}</>}
+        {(type === "project" || type === "product" || type === "tender" || type === "blog") && <RichTextEditor value={values.description} onChange={(value) => update("description", value)} disabled={saving} />}
         {type === "project" && <label className="block space-y-1.5"><span className="text-xs font-semibold text-carbon">Project Status</span><select value={values.projectStatus} onChange={(event) => update("projectStatus", event.target.value as Entry["projectStatus"])} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm"><option value="ONGOING">Ongoing</option><option value="COMPLETED">Completed</option><option value="UPCOMING">Upcoming</option></select></label>}
         {(type === "project" || type === "product") && <div className="space-y-1.5"><label className="block text-xs font-semibold text-carbon">Features (one per line)</label><textarea rows={5} value={featureText} onChange={(event) => setFeatureText(event.target.value)} placeholder="Durable construction\nReliable delivery" className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm" /></div>}
         {type === "product" && <label className="block space-y-1.5"><span className="text-xs font-semibold">Product type</span><select value={values.productType} onChange={(event) => update("productType", event.target.value)} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm">{PRODUCT_TYPES.map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}</select></label>}
@@ -474,7 +468,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
             </div>
           </div> : null}
           {certificatePdf ? <a className="inline-flex min-h-10 items-center border border-carbon/18 bg-surface px-4 text-sm font-semibold text-amber-deep underline" href={certificatePdf} rel="noreferrer" target="_blank">View certificate PDF</a> : null}
-          {entryDetails.description && type !== "certificate" ? <div className="border border-carbon/10 bg-surface/70 p-4">
+          {entryDetails.description && type !== "certificate" && type !== "gallery" ? <div className="border border-carbon/10 bg-surface/70 p-4">
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-carbon/55">Description</p>
             <div className="prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: entryDetails.description }} />
           </div> : null}

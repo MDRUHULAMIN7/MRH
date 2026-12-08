@@ -37,7 +37,6 @@ export default async function GalleryPage({ searchParams }: Props) {
         type: isVideo ? ("video" as const) : ("photo" as const),
         category: entry.subcategory || entry.title,
         title: entry.title,
-        subtitle: entry.subtitle,
         photoCount: entry.images.length,
         alt: entry.title,
         src,
