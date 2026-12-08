@@ -88,10 +88,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 text-paper transition-[background-color,border-color,box-shadow] duration-300",
-        prominent
-          ? "bg-linear-to-b from-brand-deep/80 to-transparent"
-          : "forest-gradient-glass border-b border-white/10 shadow-[0_10px_35px_rgb(0_0_0/.18)] backdrop-blur-xl",
+        "fixed inset-x-0 top-0 z-50 border-b border-[#174579]/12 bg-white text-[#174579] transition-[background-color,border-color,box-shadow] duration-300",
+        !prominent && "shadow-[0_10px_35px_rgb(23_69_121/.1)]",
       )}
       data-scrolled={!prominent}
     >
@@ -105,6 +103,7 @@ export function SiteHeader() {
           className="min-w-0 flex-1 xl:max-w-124 xl:flex-none"
           onClick={() => setMenuOpen(false)}
           prominent={prominent}
+          tone="light"
         />
 
         <nav
@@ -115,8 +114,8 @@ export function SiteHeader() {
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "relative px-3 py-3 text-sm font-semibold text-paper/72 transition-colors hover:text-paper",
-                isActive(item.href) && "text-paper",
+                "group relative px-3 py-3 text-sm font-semibold text-[#174579] transition-colors hover:text-[#15803d]",
+                isActive(item.href) && "font-bold text-[#15803d]",
               )}
               href={item.href}
               key={item.href}
@@ -125,14 +124,14 @@ export function SiteHeader() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute inset-x-3 bottom-1 h-0.5 origin-left bg-amber transition-transform",
+                  "absolute inset-x-3 bottom-1 h-0.5 origin-left bg-[#15803d] transition-transform duration-200 group-hover:scale-x-100",
                   isActive(item.href) ? "scale-x-100" : "scale-x-0",
                 )}
               />
             </Link>
           ))}
           <Link
-            className="ml-3 inline-flex min-h-11 items-center border border-amber bg-amber px-4 text-sm font-extrabold text-carbon transition-colors hover:border-paper hover:bg-surface"
+            className="ml-3 inline-flex min-h-11 items-center border border-[#174579] bg-[#174579] px-4 text-sm font-extrabold text-white transition-colors hover:border-[#15803d] hover:bg-[#15803d]"
             href="/quotation"
           >
             Request a Quotation
@@ -146,7 +145,7 @@ export function SiteHeader() {
           aria-label={
             menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
-          className="grid size-12 shrink-0 cursor-pointer place-items-center border border-white/25 text-paper transition-colors hover:border-amber hover:text-amber xl:hidden"
+          className="grid size-12 shrink-0 cursor-pointer place-items-center border border-[#174579]/25 text-[#174579] transition-colors hover:border-[#15803d] hover:text-[#15803d] xl:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
         >
