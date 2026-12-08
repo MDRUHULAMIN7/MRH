@@ -19,21 +19,29 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prominent = pathname === "/" && !scrolled && !menuOpen;
   const headerNavigation = siteConfig.navigation.filter(
-    (item) => item.href !== "/blog",
+    (item) => item.href !== "/blog" && item.href !== "/about",
   );
   const contactNavigationItem = headerNavigation.find(
     (item) => item.href === "/contact",
   );
+  const aboutNavigationItem = siteConfig.navigation.find(
+    (item) => item.href === "/about",
+  );
   const primaryNavigation = headerNavigation.filter(
     (item) => item.href !== "/contact",
   );
-  const leftNavigation = headerNavigation.slice(0, 5);
-  const rightNavigation = headerNavigation.slice(5);
+  const leftNavigation = headerNavigation.filter(
+    (item) => item.href !== "/contact",
+  );
+  const rightNavigation = [aboutNavigationItem, contactNavigationItem].filter(
+    (item) => item !== undefined,
+  );
   const mobileNavigation = [
     ...primaryNavigation,
     ...siteConfig.footerNavigation.filter(
       (item) => item.href !== "/quotation",
     ),
+    ...(aboutNavigationItem ? [aboutNavigationItem] : []),
     ...(contactNavigationItem ? [contactNavigationItem] : []),
   ];
 
@@ -111,7 +119,7 @@ export function SiteHeader() {
           {leftNavigation.map((item) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
-              className="group relative px-2.5 py-3 text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg"
+              className="group relative px-2.5 py-3 font-sans text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg"
               href={item.href}
               key={item.href}
             >
@@ -141,7 +149,7 @@ export function SiteHeader() {
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "group relative px-2.5 py-3 text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg",
+                "group relative px-2.5 py-3 font-sans text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg",
                 isActive(item.href) && "font-semibold",
               )}
               href={item.href}

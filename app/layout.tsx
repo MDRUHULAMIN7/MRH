@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Hind_Siliguri, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { siteConfig } from "@/data/site-config";
@@ -8,6 +8,13 @@ import "./globals.css";
 const bodyFont = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const brandFont = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["latin", "bengali"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
@@ -83,7 +90,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
-        className={bodyFont.variable}
+        className={`${bodyFont.variable} ${brandFont.variable}`}
       >
         <SiteChrome>{children}</SiteChrome>
         <script

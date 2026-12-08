@@ -47,7 +47,7 @@ export function BrandLogo({
       {showName ? (
         <span
           className={cn(
-            "max-w-[10rem] whitespace-normal text-[1.1rem] font-semibold leading-none tracking-[-0.035em] transition-[font-size,color] duration-200 sm:max-w-none sm:whitespace-nowrap",
+            "max-w-[10rem] whitespace-normal font-[var(--font-hind-siliguri)] text-[1.1rem] font-semibold leading-none tracking-[-0.035em] transition-[font-size,color] duration-200 sm:max-w-none sm:whitespace-nowrap",
             isLight
               ? "text-[#174579]"
               : "text-paper",
@@ -55,7 +55,6 @@ export function BrandLogo({
               ? "sm:text-[clamp(1.65rem,2vw,2rem)]"
               : "sm:text-[clamp(1.35rem,1.6vw,1.65rem)]",
           )}
-          style={{ fontFamily: '"Arial Narrow", "Roboto Condensed", sans-serif' }}
         >
           {siteConfig.brandName}
         </span>
