@@ -119,7 +119,7 @@ export function SiteHeader() {
           {leftNavigation.map((item) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
-              className="group relative px-2.5 py-3 font-sans text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg"
+              className="group relative px-2.5 py-3 font-sans text-[0.9375rem] font-normal text-carbon transition-colors hover:text-[#174579] 2xl:text-base"
               href={item.href}
               key={item.href}
             >
@@ -149,8 +149,8 @@ export function SiteHeader() {
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "group relative px-2.5 py-3 font-sans text-base font-medium text-carbon transition-colors hover:text-[#174579] 2xl:text-lg",
-                isActive(item.href) && "font-semibold",
+                "group relative px-2.5 py-3 font-sans text-[0.9375rem] font-normal text-carbon transition-colors hover:text-[#174579] 2xl:text-base",
+                isActive(item.href) && "font-medium",
               )}
               href={item.href}
               key={item.href}
@@ -213,7 +213,7 @@ export function SiteHeader() {
           {mobileNavigation.map((item, index) => (
             <Link
               aria-current={isActive(item.href) ? "page" : undefined}
-              className="group flex items-center justify-between gap-5 border-t border-white/12 py-4 font-heading text-[clamp(1.25rem,5.2vw,2rem)] font-semibold leading-[1.18] tracking-[-0.035em]"
+              className="group flex items-center justify-between gap-5 border-t border-white/12 py-4 font-heading text-[clamp(1.125rem,4.8vw,1.75rem)] font-medium leading-[1.18] tracking-[-0.035em]"
               href={item.href}
               key={item.href}
               onClick={() => setMenuOpen(false)}
