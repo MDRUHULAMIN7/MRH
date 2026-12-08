@@ -17,6 +17,7 @@ type PageHeroProps = {
   readonly title: string;
   readonly description?: string;
   readonly image?: string;
+  readonly video?: string;
   readonly imageAlt?: string;
   readonly coordinate?: string;
   readonly breadcrumbs?: readonly BreadcrumbItem[];
@@ -28,11 +29,26 @@ type PageHeroProps = {
   readonly spacing?: "default" | "roomy";
 };
 
+function youtubeEmbedUrl(value: string) {
+  try {
+    const url = new URL(value);
+    const id = /(^|\.)youtu\.be$/i.test(url.hostname)
+      ? url.pathname.slice(1)
+      : /(^|\.)youtube\.com$/i.test(url.hostname)
+        ? url.searchParams.get("v") || url.pathname.split("/").filter(Boolean).at(-1)
+        : null;
+    return id && /^[\w-]+$/.test(id)
+      ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1`
+      : null;
+  } catch { return null; }
+}
+
 export function PageHero({
   eyebrow,
   title,
   description,
   image,
+  video,
   imageAlt,
   coordinate,
   breadcrumbs,
@@ -100,7 +116,22 @@ export function PageHero({
           : "pb-10 pt-[calc(var(--header-height)+3rem)] md:pb-14 md:pt-[calc(var(--header-height)+4rem)]",
       )}
     >
-      {image ? <Image
+      {video && youtubeEmbedUrl(video) ? <iframe
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 opacity-55"
+        src={youtubeEmbedUrl(video) ?? undefined}
+        title="Gallery video banner"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        tabIndex={-1}
+      /> : video ? <video
+        aria-hidden="true"
+        autoPlay
+        className="absolute inset-0 size-full object-cover opacity-55"
+        loop
+        muted
+        playsInline
+        src={video}
+      /> : image ? <Image
         ref={imageRef}
         alt={imageAlt ?? ""}
         className={cn(

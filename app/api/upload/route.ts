@@ -5,11 +5,17 @@ import { getCurrentUser } from "@/lib/auth";
 export const runtime = "nodejs";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_VIDEO_SIZE = 50 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = new Set([
   "image/avif",
   "image/jpeg",
   "image/png",
   "image/webp",
+]);
+const ALLOWED_VIDEO_TYPES = new Set([
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
 ]);
 
 function safeFileName(fileName: string) {
@@ -42,18 +48,21 @@ export async function POST(request: NextRequest) {
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Choose a file to upload." }, { status: 400 });
     }
-    if (file.size === 0 || file.size > MAX_FILE_SIZE) {
+
+    const isPdf = file.type === "application/pdf";
+    const isVideo = ALLOWED_VIDEO_TYPES.has(file.type);
+    if (!isPdf && !isVideo && !ALLOWED_IMAGE_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: "File must be between 1 byte and 10 MB." },
-        { status: 400 },
+        { error: "Upload a PNG, JPEG, WebP, AVIF, MP4/WebM/MOV video, or PDF file." },
+        { status: 415 },
       );
     }
 
-    const isPdf = file.type === "application/pdf";
-    if (!isPdf && !ALLOWED_IMAGE_TYPES.has(file.type)) {
+    const maxSize = isVideo ? MAX_VIDEO_SIZE : MAX_FILE_SIZE;
+    if (file.size === 0 || file.size > maxSize) {
       return NextResponse.json(
-        { error: "Upload a PNG, JPEG, WebP, AVIF, or PDF file." },
-        { status: 415 },
+        { error: isVideo ? "Video must be between 1 byte and 50 MB." : "File must be between 1 byte and 10 MB." },
+        { status: 400 },
       );
     }
 
@@ -84,7 +93,7 @@ export async function POST(request: NextRequest) {
     cloudinaryForm.set("public_id", publicId);
     cloudinaryForm.set("signature", signature);
 
-    const resourceType = isPdf ? "raw" : "image";
+    const resourceType = isPdf ? "raw" : isVideo ? "video" : "image";
     const uploadResponse = await fetch(
       `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/${resourceType}/upload`,
       { method: "POST", body: cloudinaryForm },

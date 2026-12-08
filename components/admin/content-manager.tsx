@@ -49,7 +49,7 @@ const SECTION: Record<ContentType, { title: string; subtitle: string; icon: type
   certificate: { title: "Certificates", subtitle: "Manage certificate titles and image files.", icon: Award },
   project: { title: "Projects", subtitle: "Manage project descriptions, features, and photos.", icon: Building2 },
   product: { title: "Products", subtitle: "Manage product details, categories, and photos.", icon: Package },
-  gallery: { title: "Gallery", subtitle: "Manage one photo per gallery entry.", icon: ImageIcon },
+  gallery: { title: "Gallery", subtitle: "Manage project photo folders (unlimited photos) and video posts.", icon: ImageIcon },
   client: { title: "Our Clients", subtitle: "Manage client names and brand logos.", icon: Building2 },
   tender: { title: "Notice / Tender", subtitle: "Manage notices, tender details, and attachments up to 10 MB.", icon: FileText },
   blog: { title: "Blog", subtitle: "Write, edit, and publish blog posts.", icon: Newspaper },
@@ -58,15 +58,15 @@ const SECTION: Record<ContentType, { title: string; subtitle: string; icon: type
 
 const EMPTY: FormValues = {
   title: "", slug: "", subtitle: "", description: "", features: [], images: [], mediaUrl: "", productType: "other",
-  category: "Photos", subcategory: "Construction", companyName: "", author: "", projectStatus: "UPCOMING", status: "draft", publishedAt: "",
+  category: "Photos", subcategory: "", companyName: "", author: "", projectStatus: "UPCOMING", status: "draft", publishedAt: "",
   name: "", email: "", phone: "", subject: "", message: "", readStatus: "unread", consent: false,
 };
 
 const PRODUCT_TYPES = ["equipment", "materials", "safety", "electrical", "other"];
 const IMAGE_TYPES = new Set<ContentType>(["certificate", "project", "product", "gallery", "client", "blog"]);
 
-function TextField({ label, value, onChange, placeholder, type = "text" }: { label: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: string }) {
-  return <label className="block space-y-1.5"><span className="text-xs font-semibold text-carbon">{label}</span><input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm outline-none" /></label>;
+function TextField({ label, value, onChange, placeholder, type = "text", list, maxLength }: { label: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: string; list?: string; maxLength?: number }) {
+  return <label className="block space-y-1.5"><span className="text-xs font-semibold text-carbon">{label}</span><input type={type} list={list} maxLength={maxLength} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm outline-none" /></label>;
 }
 
 export default function ContentManager({ type }: { type: ContentType }) {
@@ -84,7 +84,9 @@ export default function ContentManager({ type }: { type: ContentType }) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState("");
   const [uploadPreview, setUploadPreview] = useState("");
+  const [projectFolders, setProjectFolders] = useState<string[]>([]);
   const [formError, setFormError] = useState("");
   const [featureText, setFeatureText] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<Entry | null>(null);
@@ -119,7 +121,33 @@ export default function ContentManager({ type }: { type: ContentType }) {
     return () => window.clearTimeout(timeout);
   }, [loadEntries]);
 
-  const itemLimit = type === "blog" ? 4 : type === "certificate" || type === "client" || type === "gallery" ? 1 : 5;
+  useEffect(() => {
+    if (type !== "gallery") return;
+    let ignore = false;
+    async function loadProjectFolders() {
+      try {
+        const res = await adminFetch("/api/content/project?pageSize=100", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (ignore) return;
+        const titles = (Array.isArray(data.entries) ? data.entries : [])
+          .map((item: { title?: string }) => (item.title ?? "").trim())
+          .filter(Boolean);
+        setProjectFolders(titles);
+      } catch {
+        // Folder autocomplete suggestions are optional
+      }
+    }
+    void loadProjectFolders();
+    return () => { ignore = true; };
+  }, [type]);
+
+  const folderSuggestions = useMemo(() => {
+    const existing = entries.map((entry) => entry.subcategory.trim()).filter(Boolean);
+    return Array.from(new Set([...projectFolders, ...existing])).sort((a, b) => a.localeCompare(b));
+  }, [entries, projectFolders]);
+
+  const itemLimit = type === "blog" ? 4 : type === "certificate" || type === "client" ? 1 : type === "gallery" ? Number.POSITIVE_INFINITY : 5;
   const imageFieldLabel = useMemo(() => type === "client" ? "Brand logo" : type === "certificate" ? "Certificate image" : "Photos", [type]);
 
   function openCreate() {
@@ -133,35 +161,86 @@ export default function ContentManager({ type }: { type: ContentType }) {
   function openEdit(entry: Entry) {
     setEditing(entry);
     const legacyCertificatePdf = type === "certificate" && Boolean(entry.images?.[0]?.split("?")[0].toLowerCase().endsWith(".pdf"));
-    setValues({ ...EMPTY, ...entry, images: legacyCertificatePdf ? [] : entry.images, mediaUrl: legacyCertificatePdf ? entry.images[0] : entry.mediaUrl, publishedAt: entry.publishedAt ? entry.publishedAt.slice(0, 10) : "" });
+    setValues({
+      ...EMPTY,
+      ...entry,
+      category: type === "gallery" ? (entry.category === "Video" ? "Video" : "Photos") : entry.category,
+      images: legacyCertificatePdf ? [] : entry.images,
+      mediaUrl: legacyCertificatePdf ? entry.images[0] : entry.mediaUrl,
+      publishedAt: entry.publishedAt ? entry.publishedAt.slice(0, 10) : "",
+    });
     setFeatureText(entry.features.join("\n"));
     setFormError("");
     setDialogOpen(true);
   }
 
-  async function uploadFile(file: File, onUploaded: (url: string) => void) {
-    if (file.size > 10 * 1024 * 1024) { setFormError("File size must be 10 MB or less."); return; }
+  async function uploadSingleFile(file: File, allowVideo = false): Promise<string> {
     const isPdf = (type === "tender" || type === "certificate") && file.type === "application/pdf";
-    if (!isPdf && !["image/png", "image/jpeg", "image/webp", "image/avif"].includes(file.type)) { setFormError("Upload a PNG, JPEG, WebP, or AVIF image, or a PDF for notices and tenders."); return; }
-    const localPreview = isPdf ? "" : URL.createObjectURL(file);
+    const isVideo = allowVideo && ["video/mp4", "video/webm", "video/quicktime"].includes(file.type);
+    const isImage = ["image/png", "image/jpeg", "image/webp", "image/avif"].includes(file.type);
+    if (!isPdf && !isVideo && !isImage) {
+      throw new Error(allowVideo ? "Upload an MP4, WebM, or MOV video file." : "Upload a PNG, JPEG, WebP, or AVIF image, or a PDF for notices and certificates.");
+    }
+    const maxBytes = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      throw new Error(isVideo ? "Video size must be 50 MB or less." : "File size must be 10 MB or less.");
+    }
+    const formData = new FormData();
+    formData.set("file", file);
+    formData.set("folder", type);
+    const response = await adminFetch("/api/upload", { method: "POST", body: formData });
+    const result = await response.json();
+    if (!response.ok || typeof result.url !== "string") {
+      throw new Error(result.error || "File upload failed.");
+    }
+    return result.url;
+  }
+
+  async function uploadFile(file: File, onUploaded: (url: string) => void, allowVideo = false) {
+    const isPdf = (type === "tender" || type === "certificate") && file.type === "application/pdf";
+    const isVideo = allowVideo && ["video/mp4", "video/webm", "video/quicktime"].includes(file.type);
+    const localPreview = isPdf || isVideo ? "" : URL.createObjectURL(file);
     setUploadPreview(localPreview);
     setUploading(true);
+    setUploadStatus(isVideo ? "Uploading video…" : "Uploading…");
     setFormError("");
     try {
-      const formData = new FormData();
-      formData.set("file", file);
-      formData.set("folder", type);
-      const response = await adminFetch("/api/upload", { method: "POST", body: formData });
-      const result = await response.json();
-      if (!response.ok || typeof result.url !== "string") {
-        throw new Error(result.error || "File upload failed.");
-      }
-      onUploaded(result.url);
+      const url = await uploadSingleFile(file, allowVideo);
+      onUploaded(url);
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "File upload failed.");
     } finally {
       if (localPreview) URL.revokeObjectURL(localPreview);
       setUploadPreview("");
+      setUploadStatus("");
+      setUploading(false);
+    }
+  }
+
+  async function uploadMultiplePhotos(fileList: FileList) {
+    const files = Array.from(fileList);
+    if (!files.length) return;
+    const remaining = Number.isFinite(itemLimit) ? Math.max(0, itemLimit - values.images.length) : files.length;
+    const queue = files.slice(0, remaining);
+    if (!queue.length) return;
+
+    setUploading(true);
+    setFormError("");
+    const uploadedUrls: string[] = [];
+    try {
+      for (let i = 0; i < queue.length; i += 1) {
+        setUploadStatus(`Uploading ${i + 1} of ${queue.length}…`);
+        const url = await uploadSingleFile(queue[i], false);
+        uploadedUrls.push(url);
+      }
+      setValues((current) => ({ ...current, images: [...current.images, ...uploadedUrls] }));
+    } catch (error) {
+      if (uploadedUrls.length) {
+        setValues((current) => ({ ...current, images: [...current.images, ...uploadedUrls] }));
+      }
+      setFormError(error instanceof Error ? error.message : "One or more photos failed to upload.");
+    } finally {
+      setUploadStatus("");
       setUploading(false);
     }
   }
@@ -174,9 +253,38 @@ export default function ContentManager({ type }: { type: ContentType }) {
     event.preventDefault();
     setSaving(true);
     setFormError("");
+    if (type === "gallery") {
+      const plainDescription = values.description.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim();
+      if (values.title.length > 120 || values.subcategory.trim().length > 60 || values.subtitle.length > 160) {
+        setFormError("Gallery title must be 120 characters, folder name 60, and subtitle 160 or fewer.");
+        setSaving(false);
+        return;
+      }
+      if (plainDescription.length > 500) {
+        setFormError("Gallery description must be 500 characters or fewer.");
+        setSaving(false);
+        return;
+      }
+      if (values.category === "Photos" && (!values.images.length || values.mediaUrl.trim())) {
+        setFormError("Photo folders need one or more photos and cannot include a video.");
+        setSaving(false);
+        return;
+      }
+      if (values.category === "Video" && (!values.mediaUrl.trim() || values.images.length)) {
+        setFormError("Video posts need one video and cannot include photos.");
+        setSaving(false);
+        return;
+      }
+    }
     const payload = {
       ...values,
-      ...(type === "gallery" ? { subtitle: "", category: "", subcategory: "", mediaUrl: "" } : {}),
+      ...(type === "gallery"
+        ? {
+            category: values.category || "Photos",
+            subcategory: values.subcategory.trim() || values.title.trim(),
+            mediaUrl: values.category === "Video" ? values.mediaUrl.trim() : "",
+          }
+        : {}),
       features: type === "project" || type === "product" ? featureText.split("\n").map((line) => line.trim()).filter(Boolean) : values.features,
       publishedAt: values.publishedAt || undefined,
     };
@@ -232,15 +340,18 @@ export default function ContentManager({ type }: { type: ContentType }) {
   const canUploadImages = IMAGE_TYPES.has(type);
   const detailFields: Array<[string, string]> = entryDetails ? ([
     ["Title", entryDetails.title],
-    ...(type === "gallery" || type === "certificate" ? [] : [["Slug", entryDetails.slug]]),
-    ...(type === "certificate" || type === "gallery" ? [] : [["Subtitle", entryDetails.subtitle]]),
-    ...(type === "gallery" ? [] : [["Category", entryDetails.category], ["Subcategory", entryDetails.subcategory]]),
+    ...(type === "certificate" ? [] : [["Slug", entryDetails.slug]]),
+    ...(type === "certificate" ? [] : [["Subtitle", entryDetails.subtitle]]),
+    ...(type === "gallery"
+      ? [["Media type", entryDetails.category || "Photos"], ["Project folder", entryDetails.subcategory || entryDetails.title]]
+      : [["Category", entryDetails.category], ["Subcategory", entryDetails.subcategory]]),
     ...(type === "product" ? [["Product type", entryDetails.productType]] : []),
     ...(type !== "gallery" ? [["Company", entryDetails.companyName], ["Author", entryDetails.author]] : []),
     ["Publication status", entryDetails.status],
     ["Published", entryDetails.publishedAt ? new Date(entryDetails.publishedAt).toLocaleString() : ""],
     ["Created", new Date(entryDetails.createdAt).toLocaleString()],
     ["Updated", new Date(entryDetails.updatedAt).toLocaleString()],
+    ...(type === "gallery" && entryDetails.mediaUrl ? [["Video link", entryDetails.mediaUrl]] : []),
     ...(type !== "gallery" && type !== "certificate" && entryDetails.mediaUrl ? [["Attachment", "Available"]] : []),
     ...(type !== "gallery" && type !== "certificate" ? [["Features", entryDetails.features.join(" · ")]] : []),
   ] as Array<[string, string]>).filter(([, value]) => Boolean(value)) : [];
@@ -260,7 +371,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
       <TableHeader><TableRow><TableHead>{isContact ? "Subject / Sender" : "Record"}</TableHead><TableHead>Details</TableHead><TableHead>Status</TableHead><TableHead>Updated</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
       <TableBody>{entries.map((entry) => {
         const title = isContact ? entry.subject || "No subject" : entry.title || entry.companyName || "Untitled";
-        const details = isContact ? `${entry.email}\n${entry.message}` : type === "gallery" ? (entry.images[0] ? "Photo uploaded" : "No photo uploaded") : type === "certificate" ? (entry.companyName || (entry.mediaUrl || entry.images.length ? "Credential attached" : "No certificate file")) : entry.subtitle || entry.description?.replace(/<[^>]*>/g, " ").trim().slice(0, 180) || entry.category || entry.subcategory || entry.mediaUrl || "No additional details";
+        const details = isContact ? `${entry.email}\n${entry.message}` : type === "gallery" ? `${entry.category || "Photos"} · Folder: ${entry.subcategory || entry.title} (${entry.category === "Video" ? (entry.mediaUrl ? "Video link attached" : "No video") : `${entry.images.length} photo${entry.images.length === 1 ? "" : "s"}`})` : type === "certificate" ? (entry.companyName || (entry.mediaUrl || entry.images.length ? "Credential attached" : "No certificate file")) : entry.subtitle || entry.description?.replace(/<[^>]*>/g, " ").trim().slice(0, 180) || entry.category || entry.subcategory || entry.mediaUrl || "No additional details";
         const status = isContact ? entry.readStatus : entry.status;
         const actions: RowAction[] = isContact ? [{ label: "View details", onSelect: () => setContactDetails(entry) }, { label: entry.readStatus === "read" ? "Mark unread" : "Mark read", onSelect: () => void toggleRead(entry) }] : [{ label: "View details", onSelect: () => setEntryDetails(entry) }, { label: "Edit", icon: <Pencil className="size-4"/>, onSelect: () => openEdit(entry) }];
         actions.push({ label: "Delete", icon: <Trash2 className="size-4"/>, onSelect: () => void remove(entry), destructive: true });
@@ -273,10 +384,61 @@ export default function ContentManager({ type }: { type: ContentType }) {
       <DialogHeader><DialogTitle id="content-dialog-title" className="pr-10 uppercase">{editing ? `Edit ${type}` : `Add ${type}`}</DialogTitle><DialogDescription>Created and updated times are tracked automatically.</DialogDescription></DialogHeader>
       {formError && <div className="mb-4 border border-red-200 bg-red-50 p-3 text-sm text-red-700">{formError}</div>}
       <form onSubmit={save} className="space-y-4">
-        {(type === "certificate" || type === "project" || type === "product" || type === "gallery" || type === "tender" || type === "blog") && <TextField label="Title *" value={values.title} onChange={(value) => update("title", value)} />}
+        {(type === "certificate" || type === "project" || type === "product" || type === "gallery" || type === "tender" || type === "blog") && <TextField label={type === "gallery" ? "Post / Folder title *" : "Title *"} value={values.title} maxLength={type === "gallery" ? 120 : undefined} onChange={(value) => update("title", value)} />}
         {(type === "project" || type === "product" || type === "blog") && <TextField label="Page URL slug" value={values.slug} onChange={(value) => update("slug", value)} placeholder="Auto-generated from the title when blank" />}
-        {type === "product" && <TextField label="Subtitle" value={values.subtitle} onChange={(value) => update("subtitle", value)} />}
-        {(type === "project" || type === "product" || type === "tender" || type === "blog") && <RichTextEditor value={values.description} onChange={(value) => update("description", value)} disabled={saving} />}
+        {(type === "product" || type === "gallery") && <TextField label="Subtitle" value={values.subtitle} maxLength={type === "gallery" ? 160 : undefined} onChange={(value) => update("subtitle", value)} />}
+        {type === "gallery" && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-carbon">Post type</span>
+              <select value={values.category || "Photos"} onChange={(event) => { const category = event.target.value; setValues((current) => ({ ...current, category, images: [], mediaUrl: "" })); }} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm">
+                <option value="Photos">Photos (Project folder)</option>
+                <option value="Video">Video</option>
+              </select>
+            </label>
+            <div>
+              <TextField
+                label="Project folder name"
+                list="gallery-project-folders"
+                maxLength={60}
+                placeholder="Select a project or type a folder name"
+                value={values.subcategory}
+                onChange={(value) => update("subcategory", value)}
+              />
+              <datalist id="gallery-project-folders">
+                {folderSuggestions.map((folder) => (
+                  <option key={folder} value={folder} />
+                ))}
+              </datalist>
+            </div>
+          </div>
+        )}
+        {type === "gallery" && values.category === "Video" && (
+          <div className="space-y-2">
+            <TextField
+              label="YouTube link or video URL *"
+              placeholder="https://www.youtube.com/watch?v=... or upload a video below"
+              value={values.mediaUrl}
+              onChange={(value) => update("mediaUrl", value)}
+            />
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-graphite/20 bg-surface px-3 py-2 text-xs font-semibold transition-colors hover:border-amber">
+              {uploading ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+              {uploading ? uploadStatus || "Uploading…" : "Upload video file (MP4 / WebM / MOV, max 50 MB)"}
+              <input
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime"
+                className="hidden"
+                disabled={uploading}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void uploadFile(file, (url) => update("mediaUrl", url), true);
+                  event.currentTarget.value = "";
+                }}
+              />
+            </label>
+          </div>
+        )}
+        {(type === "project" || type === "product" || type === "gallery" || type === "tender" || type === "blog") && <><RichTextEditor value={values.description} onChange={(value) => update("description", value)} disabled={saving} />{type === "gallery" && <p className="text-xs text-carbon/55">Gallery descriptions are limited to 500 characters.</p>}</>}
         {type === "project" && <label className="block space-y-1.5"><span className="text-xs font-semibold text-carbon">Project Status</span><select value={values.projectStatus} onChange={(event) => update("projectStatus", event.target.value as Entry["projectStatus"])} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm"><option value="ONGOING">Ongoing</option><option value="COMPLETED">Completed</option><option value="UPCOMING">Upcoming</option></select></label>}
         {(type === "project" || type === "product") && <div className="space-y-1.5"><label className="block text-xs font-semibold text-carbon">Features (one per line)</label><textarea rows={5} value={featureText} onChange={(event) => setFeatureText(event.target.value)} placeholder="Durable construction\nReliable delivery" className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm" /></div>}
         {type === "product" && <label className="block space-y-1.5"><span className="text-xs font-semibold">Product type</span><select value={values.productType} onChange={(event) => update("productType", event.target.value)} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm">{PRODUCT_TYPES.map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}</select></label>}
@@ -285,7 +447,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
         {type === "blog" && <div className="space-y-2"><span className="block text-xs font-semibold text-carbon">Featured image {values.mediaUrl ? "uploaded" : "(1200 × 630 recommended)"}</span>{uploadPreview && <Image alt="Selected featured image preview" className="aspect-[1200/630] h-20 w-40 border border-graphite/15 bg-surface object-contain" height={80} src={uploadPreview} unoptimized width={160}/>}{values.mediaUrl && <Image alt="Featured image preview" className="aspect-[1200/630] h-20 w-40 border border-graphite/15 bg-surface object-contain" height={80} src={values.mediaUrl} unoptimized width={160}/>}<label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-graphite/20 bg-surface px-3 py-2 text-xs font-semibold transition-colors hover:border-amber"><Upload className="size-3.5 shrink-0" />{uploading ? "Uploading…" : values.mediaUrl ? "Replace featured image" : "Upload featured image"}<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" className="hidden" disabled={uploading} onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadFile(file, (url) => update("mediaUrl", url)); event.currentTarget.value = ""; }} /></label></div>}
         {!isContact && <label className="block space-y-1.5"><span className="text-xs font-semibold text-carbon">Publication status</span><select value={values.status} onChange={(event) => update("status", event.target.value)} className="w-full border border-graphite/20 bg-surface px-3 py-2.5 text-sm"><option value="draft">Draft — hidden from the public website</option><option value="published">Published — visible on the website</option></select></label>}
         {type === "tender" && <div className="space-y-1"><p className="text-xs font-semibold text-carbon">Notice or tender attachment</p><p className="text-xs text-carbon/55">{values.mediaUrl ? "Attachment uploaded to Cloudinary. Upload another file to replace it." : "Upload a PDF, PNG, or JPEG file to Cloudinary."}</p></div>}
-        {(canUploadImages || type === "tender")  && <div className="space-y-2"><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold text-carbon">{type === "tender" ? "Attachment" : `${imageFieldLabel} (${values.images.length} of ${itemLimit})`}</span><label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-graphite/20 bg-surface px-3 py-2 text-xs font-semibold transition-colors hover:border-amber">{uploading ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}{uploading ? "Uploading…" : type === "certificate" ? "Upload image or PDF" : "Upload file"}<input type="file" accept={type === "tender" ? ".pdf,image/png,image/jpeg" : type === "certificate" ? ".pdf,image/png,image/jpeg,image/webp,image/avif" : "image/png,image/jpeg,image/webp,image/avif"} className="hidden" disabled={uploading || (type !== "tender" && type !== "gallery" && values.images.length >= itemLimit)} onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadFile(file, (url) => { if (type === "tender") update("mediaUrl", url); else if (type === "gallery") update("images", [url]); else if (type === "certificate" && file.type === "application/pdf") { update("mediaUrl", url); update("images", []); } else { if (type === "certificate") update("mediaUrl", ""); update("images", [...values.images, url]); } }); event.currentTarget.value = ""; }} /></label></div>{uploadPreview && <Image alt="Selected image preview" className="h-20 w-28 border border-graphite/15 object-cover" height={80} src={uploadPreview} unoptimized width={112}/>}{type === "certificate" && values.mediaUrl && <a className="inline-flex min-h-10 items-center gap-2 border border-graphite/15 bg-surface px-3 text-xs font-semibold text-amber-deep underline" href={values.mediaUrl} rel="noreferrer" target="_blank">Open certificate PDF</a>}<div className="flex flex-wrap gap-2">{values.images.map((url, index) => <div key={url} className="flex max-w-full items-center gap-2 border border-graphite/15 bg-surface p-1 text-xs"><Image alt={`Uploaded ${imageFieldLabel.toLowerCase()} ${index + 1}`} className="size-14 object-cover" height={56} src={url} unoptimized width={56}/><span className="max-w-48 truncate">{url.split("/").pop()}</span><button className="cursor-pointer p-1" type="button" onClick={() => update("images", values.images.filter((_, itemIndex) => itemIndex !== index))} aria-label="Remove file"><X className="size-3.5" /></button></div>)}</div>{type === "blog" && <p className="text-xs text-carbon/50">Add up to 4 additional photos. The featured image should be 1200 × 630.</p>}{type === "tender" && <p className="text-xs text-carbon/50">Maximum file size: 10 MB.</p>}</div>}
+        {(canUploadImages && (type !== "gallery" || values.category !== "Video") || type === "tender") && <div className="space-y-2"><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold text-carbon">{type === "tender" ? "Attachment" : Number.isFinite(itemLimit) ? `${imageFieldLabel} (${values.images.length} of ${itemLimit})` : `${imageFieldLabel} (${values.images.length} uploaded · unlimited)`}</span><label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-graphite/20 bg-surface px-3 py-2 text-xs font-semibold transition-colors hover:border-amber">{uploading ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}{uploading ? uploadStatus || "Uploading…" : type === "certificate" ? "Upload image or PDF" : type === "gallery" && values.category !== "Video" ? "Upload photos (select multiple)" : "Upload file"}<input type="file" multiple={type === "gallery" && values.category !== "Video"} accept={type === "tender" ? ".pdf,image/png,image/jpeg" : type === "certificate" ? ".pdf,image/png,image/jpeg,image/webp,image/avif" : "image/png,image/jpeg,image/webp,image/avif"} className="hidden" disabled={uploading || (type !== "tender" && type !== "gallery" && values.images.length >= itemLimit)} onChange={(event) => { if (type === "gallery" && values.category !== "Video" && event.target.files?.length) { void uploadMultiplePhotos(event.target.files); } else { const file = event.target.files?.[0]; if (file) void uploadFile(file, (url) => { if (type === "tender") update("mediaUrl", url); else if (type === "gallery") update("images", [url]); else if (type === "certificate" && file.type === "application/pdf") { update("mediaUrl", url); update("images", []); } else { if (type === "certificate") update("mediaUrl", ""); update("images", [...values.images, url]); } }); } event.currentTarget.value = ""; }} /></label></div>{uploadPreview && <Image alt="Selected image preview" className="h-20 w-28 border border-graphite/15 object-cover" height={80} src={uploadPreview} unoptimized width={112}/>}{type === "certificate" && values.mediaUrl && <a className="inline-flex min-h-10 items-center gap-2 border border-graphite/15 bg-surface px-3 text-xs font-semibold text-amber-deep underline" href={values.mediaUrl} rel="noreferrer" target="_blank">Open certificate PDF</a>}<div className="flex flex-wrap gap-2">{values.images.map((url, index) => <div key={`${url}-${index}`} className="flex max-w-full items-center gap-2 border border-graphite/15 bg-surface p-1 text-xs"><Image alt={`Uploaded ${imageFieldLabel.toLowerCase()} ${index + 1}`} className="size-14 object-cover" height={56} src={url} unoptimized width={56}/><span className="max-w-48 truncate">{url.split("/").pop()}</span><button className="cursor-pointer p-1" type="button" onClick={() => update("images", values.images.filter((_, itemIndex) => itemIndex !== index))} aria-label="Remove file"><X className="size-3.5" /></button></div>)}</div>{type === "blog" && <p className="text-xs text-carbon/50">Add up to 4 additional photos. The featured image should be 1200 × 630.</p>}{type === "tender" && <p className="text-xs text-carbon/50">Maximum file size: 10 MB.</p>}</div>}
         <div className="flex justify-end gap-2 border-t border-graphite/10 pt-4"><Button type="button" variant="outline" size="sm" onClick={() => setDialogOpen(false)} disabled={saving}>Cancel</Button><Button type="submit" variant="primary" size="sm" disabled={saving || uploading}>{saving ? <><Loader2 className="size-4 animate-spin" /> Saving…</> : editing ? "Save changes" : "Create entry"}</Button></div>
       </form>
     </DialogContent></Dialog>
@@ -312,7 +474,7 @@ export default function ContentManager({ type }: { type: ContentType }) {
             </div>
           </div> : null}
           {certificatePdf ? <a className="inline-flex min-h-10 items-center border border-carbon/18 bg-surface px-4 text-sm font-semibold text-amber-deep underline" href={certificatePdf} rel="noreferrer" target="_blank">View certificate PDF</a> : null}
-          {entryDetails.description && type !== "gallery" && type !== "certificate" ? <div className="border border-carbon/10 bg-surface/70 p-4">
+          {entryDetails.description && type !== "certificate" ? <div className="border border-carbon/10 bg-surface/70 p-4">
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-carbon/55">Description</p>
             <div className="prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: entryDetails.description }} />
           </div> : null}

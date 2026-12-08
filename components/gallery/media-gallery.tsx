@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Expand, FolderOpen, Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryItem } from "@/data/public-content";
 
@@ -101,19 +102,55 @@ export function MediaGallery({
                   aria-hidden="true"
                   className="absolute inset-0 bg-linear-to-t from-brand-deep/85 via-transparent to-transparent"
                 />
-                <span className="absolute right-4 top-4 grid size-10 place-items-center bg-surface text-carbon">
+                <span className="absolute right-4 top-4 flex items-center gap-2">
                   {item.type === "video" ? (
-                    <Play aria-hidden="true" className="size-5" />
-                  ) : (
-                    <Expand aria-hidden="true" className="size-5" />
-                  )}
+                    <span className="bg-amber px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-carbon">
+                      Video
+                    </span>
+                  ) : item.photoCount && item.photoCount > 1 ? (
+                    <span className="inline-flex items-center gap-1.5 bg-surface/95 px-2.5 py-1 text-[11px] font-bold text-carbon">
+                      <FolderOpen aria-hidden="true" className="size-3.5 text-amber-deep" />
+                      {item.photoCount} Photos
+                    </span>
+                  ) : null}
+                  <span className="grid size-10 place-items-center bg-surface text-carbon">
+                    {item.type === "video" ? (
+                      <Play aria-hidden="true" className="size-5" />
+                    ) : (
+                      <Expand aria-hidden="true" className="size-5" />
+                    )}
+                  </span>
                 </span>
                 <span className="absolute inset-x-5 bottom-5 text-paper">
-                  <span className="block font-heading text-xl font-bold">
+                  {item.category ? (
+                    <span className="section-label block text-amber">
+                      {item.category}
+                    </span>
+                  ) : null}
+                  <span className="mt-1.5 block font-heading text-xl font-bold">
                     {item.title}
                   </span>
                 </span>
               </button>
+              {item.slug ? (
+                <div className="flex items-center justify-between gap-3 px-4 py-3">
+                  <Link
+                    className="inline-flex min-h-10 items-center border border-carbon px-4 py-2 text-sm font-bold text-carbon transition-colors hover:border-amber-deep hover:bg-amber"
+                    href={`/gallery/${item.slug}`}
+                  >
+                    {item.type === "video"
+                      ? "Watch Video"
+                      : item.photoCount && item.photoCount > 1
+                        ? `Open Folder (${item.photoCount})`
+                        : "View Media"}
+                  </Link>
+                  {item.subtitle ? (
+                    <span className="truncate text-xs text-graphite/65">
+                      {item.subtitle}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
             </article>
           ))}
         </div>
@@ -126,7 +163,8 @@ export function MediaGallery({
             No matching media is available yet.
           </h2>
           <p className="mt-3 text-sm leading-6 text-graphite/70">
-            New photos will appear here after they are published.
+            Choose another media type or project folder above, or check back after
+            more gallery items are published.
           </p>
         </div>
       )}

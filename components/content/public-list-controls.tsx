@@ -40,9 +40,16 @@ export function PublicListControls({
         <input className={`${fieldClass} pl-9`} defaultValue={search} name="search" placeholder="Search" />
       </label>
       {categories.length > 0 && (
-        <select aria-label="Filter by category" className={fieldClass} defaultValue={category} name="category" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
-          <option value="">All categories</option>
+        <select aria-label={action === "/gallery" ? "Filter by project folder" : "Filter by category"} className={fieldClass} defaultValue={category} name="category" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
+          <option value="">{action === "/gallery" ? "All project folders" : "All categories"}</option>
           {categories.map((value) => <option key={value} value={value}>{value}</option>)}
+        </select>
+      )}
+      {action === "/gallery" && (
+        <select aria-label="Filter gallery by media type" className={fieldClass} defaultValue={mediaType} name="mediaType" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
+          <option value="">All media (Photos &amp; Videos)</option>
+          <option value="Photos">Photos</option>
+          <option value="Video">Videos</option>
         </select>
       )}
       <select aria-label="Sort content" className={fieldClass} defaultValue={sortBy} name="sortBy" onChange={(event) => event.currentTarget.form?.requestSubmit()}>
