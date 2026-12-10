@@ -1,22 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
-const bodyFont = Inter({
+const bodyFont = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
-const brandFont = Hind_Siliguri({
+const brandFont = localFont({
+  src: [
+    { path: "./fonts/hind-siliguri-latin-400.woff2", weight: "400" },
+    { path: "./fonts/hind-siliguri-latin-500.woff2", weight: "500" },
+    { path: "./fonts/hind-siliguri-latin-600.woff2", weight: "600" },
+    { path: "./fonts/hind-siliguri-latin-700.woff2", weight: "700" },
+  ],
   variable: "--font-hind-siliguri",
-  subsets: ["latin", "bengali"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 const metadataBase = new URL(siteConfig.url);

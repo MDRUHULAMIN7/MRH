@@ -64,7 +64,7 @@ export function SiteFooter() {
         <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.2fr_0.7fr_0.75fr_1.1fr]">
           <div>
             <Link
-              className="inline-block font-heading text-2xl font-bold leading-tight tracking-[0.06em] text-paper transition-colors hover:text-amber"
+              className="inline-block font-heading text-2xl font-bold leading-tight tracking-[0.06em] text-amber transition-colors hover:text-paper"
               href="/"
             >
               {siteConfig.brandName}
@@ -88,7 +88,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="section-label mb-6 text-paper">Explore</h2>
+            <h2 className="section-label mb-6 text-amber">Explore</h2>
             <ul className="space-y-3 text-sm text-steel">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href}>
@@ -104,7 +104,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="section-label mb-6 text-paper">Resources</h2>
+            <h2 className="section-label mb-6 text-amber">Resources</h2>
             <ul className="space-y-3 text-sm text-steel">
               {siteConfig.footerNavigation.map((item) => (
                 <li key={item.href}>
@@ -120,7 +120,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="section-label mb-6 text-paper">Contact</h2>
+            <h2 className="section-label mb-6 text-amber">Contact</h2>
             <address className="space-y-4 text-sm not-italic leading-6 text-steel">
               <a
                 className="flex gap-3 transition-colors hover:text-amber"
